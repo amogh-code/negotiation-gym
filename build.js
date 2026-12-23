@@ -5,5 +5,5 @@ const face = fs.existsSync(font) ? `@font-face{font-family:Archivo;src:url(data:
 const js = ['signature', 'art', 'scenarios', 'engine', 'analysis', 'speech', 'lessons', 'ui'].map(f => r('src/' + f + '.js')).join('\n');
 const out = r('src/index.html').replace('<!--STYLE-->', () => '<style>' + face + r('src/style.css') + '</style>').replace('<!--SCRIPT-->', () => '<script>' + js.replace(/<\/script/g, '<\\/script') + '</script>');
 fs.mkdirSync(path.join(__dirname, 'docs'), { recursive: true });
-fs.writeFileSync(path.join(__dirname, 'docs/index.html'), out); fs.writeFileSync(path.join(__dirname, 'docs/.nojekyll'), '');
-console.log('docs/index.html', (out.length / 1024).toFixed(0) + ' KB', face ? '' : '(no font file, using system fonts)');
+fs.writeFileSync(path.join(__dirname, 'docs/play.html'), out); fs.writeFileSync(path.join(__dirname, 'docs/.nojekyll'), '');
+console.log('docs/play.html', (out.length / 1024).toFixed(0) + ' KB', face ? '' : '(no font file, using system fonts)');

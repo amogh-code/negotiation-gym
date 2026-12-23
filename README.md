@@ -66,7 +66,7 @@ The map plots every possible deal, the efficient frontier, and the Nash bargaini
 | `src/speech.js` | Opponent lines and scorecard sentences |
 | `src/lessons.js` | The course and its interactive examples |
 | `src/ui.js`, `src/style.css` | Screens |
-| `build.js` | Joins everything into `docs/index.html` |
+| `build.js` | Joins everything into `docs/play.html` |
 
 Plain JavaScript, no dependencies.
 
@@ -91,3 +91,7 @@ node test/bench.js 4               # simple strategies against every opponent
 - Thompson, L. and Hastie, R. (1990). Social perception in negotiation. *Organizational Behavior and Human Decision Processes*, 47(1).
 
 The typeface is Archivo, under the SIL Open Font License (`fonts/OFL.txt`).
+
+## The start page
+
+`index.html` is the start page: what this is, how to use it, then Start. The project itself is `play.html` beside it. The start page is written by [`start/make.mjs`](https://github.com/amogh-code/amogh-code.github.io/tree/main/start) in the home page repo, so change it there. Links with a `?` or `#` skip straight to `play.html`.

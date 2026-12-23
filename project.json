@@ -1,6 +1,7 @@
 {
   "title": "Negotiation Gym",
   "words": "Haggling gym",
+  "play": "play.html",
   "what": [
     "Haggle with seven opponents who play by game theory, then see what every move cost you. Eight short lessons teach the ideas with examples you can play with. When a match ends, every move you made is priced, so you can see where you gave away value.",
     "There are five deals: a motorbike, a flat, a freelance project, a job offer and a seed round. There is no server, no account and no language model, and your record stays in your browser."
