@@ -59,6 +59,7 @@ The map plots every possible deal, the efficient frontier, and the Nash bargaini
 | File | Job |
 |---|---|
 | `src/art.js` | The drawings: opponents and their moods, deals, lessons |
+| `src/signature.js` | The orange dot, credit and ending shared by all my projects (a copy of the one on the home site) |
 | `src/scenarios.js` | The five deals and the seven opponents’ parameters |
 | `src/engine.js` | Dealing, beliefs, decision rules, one round of play |
 | `src/analysis.js` | Pricing of moves, frontier, missed trades |

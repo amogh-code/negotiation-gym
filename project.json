@@ -2,8 +2,26 @@
   "title": "Negotiation Gym",
   "words": "Haggling gym",
   "what": [
-    "Negotiation Gym is a place to learn bargaining by doing it. Eight short lessons teach the ideas with examples you can play with, and seven opponents that follow published game theory and negotiation models let you test them. When a match ends, every move you made is priced, so you can see where you gave away value.",
+    "Haggle with seven opponents who play by game theory, then see what every move cost you. Eight short lessons teach the ideas with examples you can play with. When a match ends, every move you made is priced, so you can see where you gave away value.",
     "There are five deals: a motorbike, a flat, a freelance project, a job offer and a seed round. There is no server, no account and no language model, and your record stays in your browser."
+  ],
+  "pictures": [
+    {
+      "src": "shots/home.jpg",
+      "say": "Pick a deal and a fight"
+    },
+    {
+      "src": "shots/match.jpg",
+      "say": "Both offers on one line of money"
+    },
+    {
+      "src": "shots/scorecard.jpg",
+      "say": "What each round cost you"
+    },
+    {
+      "src": "shots/lesson.jpg",
+      "say": "Greed, tested on ten people"
+    }
   ],
   "use": [
     "New to negotiation? Start with lesson 1. Each lesson has an idea, something to play with, and a match with a goal.",
@@ -113,5 +131,10 @@
     "The opponents are adaptations. The papers give the shape of each rule, but the parameters were set by hand and tuned by simulation, not fitted to human data.",
     "The scoring uses hindsight, with the other side's cards face up, so 100% is not a realistic target.",
     "The search covers a fixed family of lines, so the true best could be slightly higher."
+  ],
+  "know": [
+    "A deal is only good if it beats walking away.",
+    "People turn down free money when the split feels unfair.",
+    "Meeting in the middle on everything wastes money. Trade instead."
   ]
 }

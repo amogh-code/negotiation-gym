@@ -49,13 +49,13 @@ a{color:inherit;text-underline-offset:3px}
 .home-head{display:flex;justify-content:space-between;gap:1rem 3rem;align-items:center;flex-wrap:wrap;padding-top:1.5rem;padding-bottom:1.5rem}
 .home-head h1{font-size:clamp(3.2rem,8vw,6.2rem);line-height:.82}
 .home-head p{font-size:1.25rem;margin-bottom:.8rem;font-weight:600}
-.poster{display:grid;grid-template-columns:1fr 1fr;color:#fff}
+form{display:flex;flex-direction:column;min-height:calc(100vh - 125px)}.poster{flex:1;display:grid;grid-template-columns:1fr 1fr;color:#fff}
 .side{padding:1.7rem clamp(1rem,4vw,2.5rem) 1.6rem;display:flex;flex-direction:column}
 .side.b{background:var(--blue);align-items:flex-end}.side.r{background:var(--red)}
 .side>div{width:100%;max-width:510px}
 .side h2{margin-bottom:.9rem}
 .tiles{display:grid;gap:10px}.deals{grid-template-columns:repeat(6,1fr)}.deals .tile{grid-column:span 2}.deals .tile:nth-child(n+4){grid-column:span 3}.opps{grid-template-columns:repeat(4,1fr)}
-.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.45rem;padding:.8rem .5rem .6rem;border:2px solid rgba(255,255,255,.45);border-radius:4px;cursor:pointer;text-align:center;line-height:1.15;background:none;color:inherit;transition:transform .12s}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.45rem;padding:.8rem .5rem .6rem;border:2px solid rgba(255,255,255,.45);border-radius:4px;cursor:pointer;text-align:center;line-height:1.15;background:none;color:inherit}
 .tile b{font-weight:650;font-size:.9375rem}
 .tile input{position:absolute;opacity:0;width:1px;height:1px}
 .tile .face{width:min(84px,100%)}.tile .art{width:min(104px,100%)}
@@ -67,11 +67,10 @@ a{color:inherit;text-underline-offset:3px}
 .signs{background:var(--ink);color:#fff}.signs ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:.8rem 2rem;padding-top:1rem;padding-bottom:.2rem}
 .signs li{display:flex;align-items:center;gap:.8rem;font-weight:600}.sg{width:62px;flex:none;display:block}
 .start{background:var(--ink);color:#fff;position:sticky;bottom:0;z-index:3}
-.start .wrap{display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;padding-top:.9rem;padding-bottom:.9rem}
+.start .wrap{display:flex;gap:1rem 2rem;align-items:center;justify-content:flex-end;padding-top:.9rem;padding-bottom:.9rem}
 .start .big{font-size:1.75rem}.start .big+.face{margin-left:1.2rem}.start .face{background:#fff;border-radius:50%}
-.start .acts{margin:0;align-items:center;flex:none}
+.start .bill{margin-right:auto;margin-left:clamp(0px,calc(250px - max(4vw,(100vw - 1180px)/2 + 2.5rem)),220px)}.start .acts{margin:0;align-items:center;flex:none}
 .start .btn{background:#fff;color:var(--ink);border-color:#fff;font-size:1.125rem;padding:.8rem 1.8rem}.start .btn:hover{background:#D5DCE3}
-.start .txt{color:#fff}
 .under{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:2.5rem clamp(2rem,5vw,4rem);padding-top:2.4rem;padding-bottom:3rem}
 .under h2{margin-bottom:.9rem}
 .course{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -112,7 +111,7 @@ a{color:inherit;text-underline-offset:3px}
 .track .tick{position:absolute;top:17px;width:2px;height:12px;background:var(--rope);transform:translateX(-1px)}
 .track .was{position:absolute;top:34px;width:7px;height:7px;border-radius:50%;transform:translateX(-50%);background:var(--blue)}
 .track .was.t{background:var(--red);top:5px}
-.track .ask{position:absolute;top:8px;width:14px;height:30px;background:var(--red);transform:translateX(-50%);border:2px solid var(--paper);transition:left .35s ease-out}
+.track .ask{position:absolute;top:8px;width:14px;height:30px;background:var(--red);transform:translateX(-50%);border:2px solid var(--paper)}
 .track input{position:absolute;inset:0;width:100%;height:46px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-y}
 .track input:focus-visible{outline:0}
 .track input::-webkit-slider-runnable-track{background:none;height:46px}
@@ -126,8 +125,8 @@ a{color:inherit;text-underline-offset:3px}
 .gauge .line{position:absolute;left:0;right:0;top:40px;height:30px}.gauge .line i{position:absolute;top:0;bottom:0;transition:width .15s}
 .gauge .bad{left:0;background:var(--rope)}.gauge .good{background:#F2B705}.gauge .gone{right:0}
 .gauge .zero{position:absolute;top:32px;height:46px;width:4px;margin-left:-2px;background:var(--ink)}
-.pin{position:absolute;width:4px;margin-left:-2px;transition:left .15s}.pin.b{top:26px;height:44px;background:var(--blue)}.pin.t{top:40px;height:44px;background:var(--red)}
-.flag{position:absolute;color:#fff;padding:.15rem .6rem;white-space:nowrap;line-height:1.35;transition:left .15s,transform .15s}.flag.b{top:0;background:var(--blue)}.flag.t{top:82px;background:var(--red)}.flag b{font-weight:750}
+.pin{position:absolute;width:4px;margin-left:-2px}.pin.b{top:26px;height:44px;background:var(--blue)}.pin.t{top:40px;height:44px;background:var(--red)}
+.flag{position:absolute;color:#fff;padding:.15rem .6rem;white-space:nowrap;line-height:1.35}.flag.b{top:0;background:var(--blue)}.flag.t{top:82px;background:var(--red)}.flag b{font-weight:750}
 .zl,.ml{position:absolute;top:44px;font-size:.875rem;font-weight:650;line-height:22px;text-align:center;overflow:hidden;white-space:nowrap}
 .ml{right:0;top:84px;font-weight:500}
 .corners{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem clamp(2rem,5vw,4rem);padding-top:1rem;padding-bottom:1.8rem}
@@ -149,7 +148,7 @@ a{color:inherit;text-underline-offset:3px}
 .log li{padding:.7rem 0;display:flex;flex-direction:column;gap:.4rem;align-items:flex-start}
 .log li p{background:var(--blue);color:#fff;border-radius:12px;padding:.4rem .9rem;max-width:min(68ch,88%)}.log li .t{background:#fff;color:var(--ink);align-self:flex-end;border:2px solid var(--red)}
 .dock{display:none}
-.wait{padding:14vh 1rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.4rem}.wait .face{width:190px}.wait .big{font-size:4rem}
+.over{padding:14vh 1rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.4rem}.over .face{width:190px}.over .big{font-size:4rem}
 .bye::before{left:calc(50% - 11px);top:-17px;border:11px solid transparent;border-bottom-color:var(--ink);border-top:0;border-bottom-width:16px}.bye::after{left:calc(50% - 8px);top:-11px;border:8px solid transparent;border-bottom-color:#fff;border-top:0;border-bottom-width:12px}
 
 /* lessons */
@@ -222,21 +221,24 @@ a{color:inherit;text-underline-offset:3px}
 .next .big{font-size:2rem}.next p{max-width:56ch}.next .acts{margin:0}.next .face{width:74px;background:#fff;border-radius:50%}.next .bill>div{margin-left:.5rem}
 .next .btn{border-color:#fff}.next .btn:hover:not(:disabled){background:#fff;color:var(--ink)}
 .next .solid{background:#fff;color:var(--ink)}.next .btn.solid:hover:not(:disabled){background:#D5DCE3}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 2rem;padding:1.1rem clamp(1rem,4vw,2.5rem);background:var(--ink);color:#fff;border-top:1px solid #34404C}
+.foot{background:var(--ink);color:#fff;border-top:1px solid #34404C;padding:2rem 0 86px}.foot p{font-size:1.25rem;font-weight:600}
+[data-at=lesson] .foot now-you-know,[data-at=match] .foot now-you-know{display:none}[data-at=lesson] .foot,[data-at=match] .foot{padding:62px 0 0}[data-at=match] .foot{background:none;border:0;padding:0}
+.fall .keep,.fall .lost{transform-origin:bottom;animation:rise var(--amogh-spring-time) var(--amogh-spring) backwards}.fall li:nth-child(n+4) i{animation-delay:.08s}.fall li:nth-child(n+7) i{animation-delay:.16s}@keyframes rise{from{scale:1 .2}}
+.talk figure .face{animation:land var(--amogh-spring-time) var(--amogh-spring)}@keyframes land{from{transform:translateY(-14px) rotate(-5deg)}}
 
 @media (min-width:1080px){.next .wrap{flex-wrap:nowrap}.next .acts{flex:none}}
 @media (max-width:820px){
   .poster,.under,.corners,.mapgrid,.score,.less{grid-template-columns:minmax(0,1fr)}
-  .home-head{display:block}.home-head p{margin-top:.9rem}.about{min-height:0}
+  .home-head{display:block}.foot p{font-size:1.0625rem}.home-head p{margin-top:.9rem}.about{min-height:0}
   .tile{padding:.6rem .3rem .5rem}.tile b{font-size:.8125rem}.tiles{gap:7px}
   .signs ul{grid-template-columns:1fr 1fr 1fr;gap:.8rem}.signs li{flex-direction:column;text-align:center;font-size:.875rem;line-height:1.25;gap:.4rem}
-  .start .big{display:none}.start .face{width:44px}.start .big+.face{margin-left:0}.start .btn{padding:.6rem 1.1rem;font-size:1rem}.start .wrap{padding-top:.6rem;padding-bottom:.6rem}.start .txt{font-size:.875rem;max-width:6.5rem;line-height:1.2}.start .acts{flex-wrap:nowrap}
+  .start .bill,.start .btn span{display:none}form{min-height:0}.start .btn{padding:.6rem 1.1rem;font-size:1rem}.start .wrap{padding-top:.6rem;padding-bottom:.6rem}.start .acts{flex-wrap:nowrap}
   .course{grid-template-columns:1fr 1fr}
   .bar .art{width:62px}.melting i{width:12px;border-width:1.5px}.melting{height:36px;gap:3px;overflow:hidden}.bar{gap:.6rem 1rem}.ttl{gap:.7rem}.rounds b{font-size:.9375rem}
   .rope{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.1rem 1rem}.rope .track{grid-column:1/3;grid-row:2}.ends div:first-child,.ends div:last-child{display:none}.ends{grid-template-columns:1fr}
   .corner.t{order:-1}.talk{grid-template-columns:96px 1fr;gap:1.3rem}.quote{font-size:1.0625rem;padding:.7rem .9rem}
   .flag{font-size:.9375rem}.ml{display:none}
-  .dock{display:flex;position:sticky;bottom:0;z-index:3;background:var(--paper);border-top:3px solid var(--ink);margin:0 12px;padding:.6rem .9rem;gap:.8rem;align-items:center;justify-content:space-between;font-weight:650;line-height:1.25}.dock .btn{flex:none}
+  .dock{display:flex;position:sticky;bottom:0;z-index:3;background:var(--paper);border-top:3px solid var(--ink);margin:0 12px;padding:.6rem .9rem .6rem 46px;gap:.8rem;align-items:center;justify-content:space-between;font-weight:650;line-height:1.25}.dock .btn{flex:none}
   .less .pic{max-width:170px}.hun{grid-template-columns:repeat(10,1fr);max-width:270px}.who{grid-template-columns:repeat(3,1fr)}
   .score{gap:1.4rem}.who2x{grid-template-columns:52px minmax(0,1fr) 52px;gap:.7rem}
   .sec .guess{grid-template-columns:repeat(4,1fr)}
@@ -255,11 +257,250 @@ a{color:inherit;text-underline-offset:3px}
 <a class="skip" href="#app">Skip to the match</a>
 <main id="app" tabindex="-1"></main>
 <footer class="foot">
-  <span>Built by Amogh Sai Krishnan</span>
-  <a href="https://amogh-code.github.io/">All my cool projects</a>
+  <now-you-know class="wrap">
+    <p>A deal is only good if it beats walking away.</p>
+    <p>People turn down free money when the split feels unfair.</p>
+    <p>Meeting in the middle on everything wastes money. Trade instead.</p>
+  </now-you-know>
 </footer>
 <div id="live" class="sr" aria-live="polite"></div>
-<script>/* Every picture in the gym, drawn as small SVGs from the same few colours. */
+<script>/*
+  The marks every project by Amogh Sai Krishnan shares.
+  Add this one line to a page and the dot, the credit and the ending are done:
+
+    <script src="https://amogh-code.github.io/signature.js" defer><\/script>
+
+  Optional attributes on that script tag:
+    data-ink="light | dark"     text colour, when the automatic choice is wrong
+    data-corner="right"         only if real controls already live in the bottom left
+    data-credit="off"           only the dot, when the page already shows the credit
+
+  In the page:
+    <now-you-know><p>One.</p><p>Two.</p><p>Three.</p></now-you-know>   the ending
+    data-solid                  the dot bounces off this element, which gets an "amogh:hit" event
+    data-touch                  the element squashes when pressed and springs back
+    data-busy                   put this on a picture or canvas that ignores the pointer, so the credit gets a plate over it
+
+  From code: Amogh.tuck(true) leaves only the dot (during play), Amogh.spring({...}) moves anything with weight.
+*/
+(function () {
+  if (window.Amogh) return;
+
+  const ORANGE = '#FF5A1F', HOME = 'https://amogh-code.github.io/';
+  const R = 13, EDGE = 18, GRAVITY = 2400, BOUNCE = 0.74, FASTEST = 2600;
+  const opts = (document.currentScript && document.currentScript.dataset) || {};
+  const right = opts.corner === 'right';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // ---------- weight and spring, for anything a project wants to move ----------
+
+  // Amogh.spring({ from, to, onUpdate, onDone, stiffness, damping }) returns { to(value), stop() }.
+  function spring({ from = 0, to = 1, onUpdate, onDone, stiffness = 210, damping = 15 }) {
+    let x = from, v = 0, goal = to, last = 0, id = 0;
+    function step(now) {
+      const dt = Math.min(0.032, last ? (now - last) / 1000 : 0.016); last = now;
+      for (let i = 0; i < 4; i++) { v += ((goal - x) * stiffness - v * damping) * dt / 4; x += v * dt / 4; }
+      const size = Math.max(1e-3, Math.abs(goal - from));
+      if (calm.matches || (Math.abs(goal - x) < size / 1000 && Math.abs(v) < size / 100)) { x = goal; v = 0; id = last = 0; onUpdate(x); if (onDone) onDone(); return; }
+      onUpdate(x); id = requestAnimationFrame(step);
+    }
+    const run = () => { if (!id) id = requestAnimationFrame(step); };
+    run();
+    return { to(value) { from = x; goal = value; run(); }, stop() { cancelAnimationFrame(id); id = last = 0; } };
+  }
+
+  // The same spring as a CSS easing: var(--amogh-spring), over var(--amogh-spring-time).
+  function easing() {
+    const out = []; let x = 0, v = 0;
+    for (let i = 0; i <= 40; i++) { out.push(x.toFixed(3)); for (let k = 0; k < 20; k++) { v += ((1 - x) * 210 - v * 15) * 0.0008; x += v * 0.0008; } }
+    out[40] = '1';
+    return `linear(${out.join(',')})`;
+  }
+
+  const css = document.createElement('style');
+  css.textContent = `
+    :root{--amogh-orange:${ORANGE};--amogh-spring:cubic-bezier(.34,1.56,.64,1);--amogh-spring-time:.64s}
+    @supports (transition-timing-function:linear(0,1)){:root{--amogh-spring:${easing()}}}
+    :where([data-touch]){transition:scale var(--amogh-spring-time) var(--amogh-spring);touch-action:manipulation}
+    :where([data-touch]:active){scale:.92;transition-duration:.07s;transition-timing-function:ease-out}
+    :where(now-you-know){display:block}
+    now-you-know>p{position:relative;padding-left:1.4em;margin:.7em 0 0}
+    now-you-know>p::before{content:"";position:absolute;left:0;top:.42em;width:.62em;height:.62em;border-radius:50%;background:${ORANGE};scale:var(--dot,1);transition:scale var(--amogh-spring-time) var(--amogh-spring)}
+    now-you-know.wait>p{--dot:0}
+    now-you-know>p:nth-of-type(2)::before{transition-delay:.12s}
+    now-you-know>p:nth-of-type(3)::before{transition-delay:.24s}
+    @media (prefers-reduced-motion:reduce){:where([data-touch]),now-you-know>p::before{transition:none}}`;
+  document.head.prepend(css);
+
+  // ---------- the ending ----------
+
+  customElements.define('now-you-know', class extends HTMLElement {
+    connectedCallback() {
+      if (this.ready) return; this.ready = true;
+      if (!this.querySelector('h1,h2,h3')) { const h = document.createElement('h2'); h.textContent = 'Now you know:'; this.prepend(h); }
+      if (calm.matches || !('IntersectionObserver' in window)) return;
+      this.classList.add('wait');
+      const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { this.classList.remove('wait'); io.disconnect(); } }, { threshold: 0.35 });
+      io.observe(this);
+    }
+  });
+
+  // ---------- the dot and the credit ----------
+
+  const host = document.createElement('div');
+  host.id = 'amogh-signature';
+  host.style.cssText = 'all:initial;position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:block';
+  const root = host.attachShadow({ mode: 'open' });
+  root.innerHTML = `<style>
+    *{box-sizing:border-box;margin:0}
+    .spot,.dot,.credit{position:absolute}
+    .spot{width:${R * 2}px;height:${R * 2}px;${right ? 'right' : 'left'}:calc(${EDGE}px + env(safe-area-inset-${right ? 'right' : 'left'}, 0px));bottom:calc(${EDGE}px + env(safe-area-inset-bottom, 0px));border-radius:50%;border:1.5px dashed var(--ink);opacity:0}
+    .away .spot{opacity:.5}
+    .dot{left:0;top:0;width:${R * 2}px;height:${R * 2}px;padding:0;border:0;border-radius:50%;background:${ORANGE};cursor:grab;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;will-change:transform}
+    .dot::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+    .dot:active{cursor:grabbing}
+    .ring .dot{box-shadow:0 0 0 2px var(--ink)}
+    .credit{${right ? 'right' : 'left'}:calc(${EDGE + R * 2 + 10}px + env(safe-area-inset-${right ? 'right' : 'left'}, 0px));bottom:calc(${EDGE + R}px + env(safe-area-inset-bottom, 0px));transform:translateY(50%);text-align:${right ? 'right' : 'left'};font:600 13px/1.3 AmoghSign,system-ui,sans-serif;color:var(--ink);white-space:nowrap;pointer-events:auto;transition:opacity .18s,visibility .18s}
+    .plate .credit{background:var(--paper);padding:5px 10px;border-radius:9px;margin-${right ? 'right' : 'left'}:-4px}
+    .credit a{color:inherit;text-underline-offset:.18em}
+    .tucked .credit:not(:focus-within){opacity:0;visibility:hidden}
+    .tucked.peek .credit{opacity:1;visibility:visible}
+    :focus{outline:none}
+    :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+    .dot:focus-visible{border-radius:50%}
+    @media print{:host{display:none!important}}
+  </style><div class="box"><i class="spot"></i>${opts.credit === 'off' ? '' : `<div class="credit">Built by Amogh Sai Krishnan<br><a href="${HOME}" target="_top">All my cool projects</a></div>`}<button class="dot" type="button" aria-label="Throw the orange dot"></button></div>`;
+  const box = root.querySelector('.box'), dot = root.querySelector('.dot'), spot = root.querySelector('.spot'), credit = root.querySelector('.credit');
+
+  // Reads what is behind the credit, so the text can always be read.
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  function rgba(colour) {
+    probe.canvas.width = 1; probe.fillStyle = 'rgba(0,0,0,0)'; probe.fillStyle = colour; probe.fillRect(0, 0, 1, 1);
+    const d = probe.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255];
+  }
+  const light = c => { const f = c.slice(0, 3).map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+  function look() {
+    const y = innerHeight - EDGE - R; let busy = false, paper = null;
+    for (const far of [R, 60, 180]) {
+      const x = clamp(right ? innerWidth - EDGE - far : EDGE + far, 0, innerWidth - 1); let found = null;
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (el === host) continue;
+        const s = getComputedStyle(el);
+        if (el.hasAttribute('data-busy') || /^(canvas|video|img|iframe|image|path|text|picture)$/i.test(el.tagName) || (s.backgroundImage !== 'none' && el !== document.documentElement)) busy = true;
+        const c = rgba(s.backgroundColor);
+        if (c[3] > 0.6) { found = c; break; }
+      }
+      if (paper && found && String(paper) !== String(found)) busy = true;
+      paper = paper || found;
+    }
+    // A page colour set on body or html fills the window even where neither element reaches.
+    for (const el of [document.documentElement, document.body]) { const c = rgba(getComputedStyle(el).backgroundColor); if (!paper && c[3] > 0.6) paper = c; }
+    if (!paper) paper = getComputedStyle(document.documentElement).colorScheme === 'dark' ? [18, 18, 18, 1] : [255, 255, 255, 1];
+    const l = light(paper), ink = opts.ink === 'light' ? '#fff' : opts.ink === 'dark' ? '#000' : l > 0.18 ? '#000' : '#fff';
+    const orange = light(rgba(ORANGE)), ratio = (Math.max(l, orange) + 0.05) / (Math.min(l, orange) + 0.05);
+    box.style.setProperty('--ink', ink);
+    box.style.setProperty('--paper', opts.ink ? (ink === '#fff' ? '#000' : '#fff') : `rgb(${paper.slice(0, 3)})`);
+    box.classList.toggle('plate', busy);
+    box.classList.toggle('ring', !busy && ratio < 1.9);
+  }
+
+  // The dot has weight: it swings behind your hand, squashes when it lands, and finds its way home.
+  let x = 0, y = 0, vx = 0, vy = 0, state = 'home', last = 0, still = 0, age = 0, trip = null, hand = null, solids = [];
+  let squash = 0, vs = 0, angle = 0;
+  const home = () => { const b = spot.getBoundingClientRect(); return { x: b.left + R, y: b.top + R }; };
+  function paint() {
+    const speed = Math.hypot(vx, vy), run = state === 'home' ? 0 : clamp(speed / 9000, 0, 0.22), q = clamp(squash, -0.35, 0.35);
+    const a = Math.abs(q) > run ? angle : Math.atan2(vy, vx), k = Math.abs(q) > run ? -q : run;
+    dot.style.transform = `translate(${x - R}px,${y - R}px) rotate(${a}rad) scale(${1 + k},${1 - k}) rotate(${-a}rad)`;
+  }
+  function settle() { const h = home(); x = h.x; y = h.y; vx = vy = 0; state = 'home'; box.classList.remove('away'); paint(); }
+  function wake() { box.classList.add('away'); if (!last) { last = performance.now(); requestAnimationFrame(step); } }
+  function release(a, b) { vx = clamp(a, -FASTEST, FASTEST); vy = clamp(b, -FASTEST, FASTEST); state = 'free'; still = age = 0; solids = [...document.querySelectorAll('[data-solid]')]; wake(); }
+  function hit(nx, ny, speed, el) {
+    angle = Math.atan2(ny, nx); vs += clamp(speed / 90, 0, 14);
+    if (speed > 200) (el || document).dispatchEvent(new CustomEvent('amogh:hit', { bubbles: true, detail: { x: x - nx * R, y: y - ny * R, speed } }));
+  }
+  function wall(nx, ny, depth, el) {
+    x += nx * depth; y += ny * depth;
+    const into = vx * nx + vy * ny;
+    if (into < 0) { const k = into < -80 ? 1 + BOUNCE : 1; vx -= k * into * nx; vy -= k * into * ny; if (into < -80) hit(nx, ny, -into, el); }
+    return ny < -0.7;
+  }
+  function against(el) {
+    const b = el.getBoundingClientRect(); if (!b.width) return false;
+    const cx = clamp(x, b.left, b.right), cy = clamp(y, b.top, b.bottom), dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
+    if (d >= R) return false;
+    if (d > 1e-6) return wall(dx / d, dy / d, R - d, el);
+    const side = [[x - b.left, -1, 0], [b.right - x, 1, 0], [y - b.top, 0, -1], [b.bottom - y, 0, 1]].sort((p, q) => p[0] - q[0])[0];
+    return wall(side[1], side[2], side[0] + R, el);
+  }
+  function step(now) {
+    const dt = clamp((now - last) / 1000, 0.001, 0.033); last = now;
+    if (state === 'held') {
+      for (let i = 0; i < 4; i++) { const h = dt / 4; vx += ((hand.x - x) * 900 - vx * 34) * h; vy += ((hand.y - y) * 900 - vy * 34) * h; x += vx * h; y += vy * h; }
+    } else if (state === 'free') {
+      let down = false; age += dt;
+      for (let i = 0; i < 6; i++) {
+        const h = dt / 6; vy += GRAVITY * h; x += vx * h; y += vy * h;
+        if (x < R) wall(1, 0, R - x); if (x > innerWidth - R) wall(-1, 0, x - innerWidth + R);
+        if (y > innerHeight - R && wall(0, -1, y - innerHeight + R)) down = true;
+        for (const el of solids) if (against(el)) down = true;
+      }
+      if (down) vx *= Math.exp(-dt * 1.1);
+      still = down && Math.hypot(vx, vy) < 50 ? still + dt : 0;
+      if (still > 0.9 || age > 7) { trip = { x, y, t: 0 }; state = 'trip'; }
+    } else if (state === 'trip') {
+      const h = home(), k = trip.t = Math.min(1, trip.t + dt / 0.7), e = k * k * (3 - 2 * k);
+      x = trip.x + (h.x - trip.x) * e; y = trip.y + (h.y - trip.y) * e - Math.sin(k * Math.PI) * 70; vx = vy = 0;
+      if (k === 1) { settle(); angle = Math.PI / 2; vs += 7; state = 'landed'; }
+    }
+    for (let i = 0; i < 4; i++) { vs += (-squash * 620 - vs * 17) * dt / 4; squash += vs * dt / 4; }
+    if (state === 'landed' && Math.abs(squash) < 0.004 && Math.abs(vs) < 0.05) { squash = vs = 0; settle(); last = 0; return; }
+    paint(); requestAnimationFrame(step);
+  }
+  const hop = () => { if (!calm.matches) release((right ? -1 : 1) * (240 + Math.random() * 380), -(760 + Math.random() * 380)); };
+
+  let moved = 0;
+  dot.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation(); dot.setPointerCapture(e.pointerId);
+    hand = { x: e.clientX, y: e.clientY }; moved = 0; state = 'held'; wake();
+  });
+  dot.addEventListener('pointermove', e => { if (state === 'held') { moved += Math.hypot(e.clientX - hand.x, e.clientY - hand.y); hand = { x: e.clientX, y: e.clientY }; } });
+  const drop = () => { if (state !== 'held') return; if (calm.matches) { settle(); state = 'landed'; } else if (moved < 5) hop(); else release(vx, vy); };
+  dot.addEventListener('pointerup', drop); dot.addEventListener('pointercancel', drop);
+  dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (state === 'home') hop(); } });
+  dot.addEventListener('pointerenter', () => box.classList.add('peek'));
+  box.addEventListener('pointerleave', () => box.classList.remove('peek'));
+  if (credit) credit.addEventListener('pointerleave', () => box.classList.remove('peek'));
+
+  // On a page that scrolls, the credit shows at the top and the end, and stays out of the way between.
+  let tucked = false;
+  function tuck() {
+    const s = document.scrollingElement || document.documentElement, room = s.scrollHeight - innerHeight;
+    const was = box.classList.contains('tucked'), now = tucked || (room > 160 && s.scrollTop > 60 && s.scrollTop < room - 60);
+    box.classList.toggle('tucked', now); if (was && !now) look();
+  }
+
+  function start() {
+    document.body.append(host);
+    if (!document.querySelector('link[rel~="icon"]')) {
+      const l = document.createElement('link'); l.rel = 'icon';
+      l.href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="${ORANGE}"/></svg>`);
+      document.head.append(l);
+    }
+    try { const f = new FontFace('AmoghSign', `url(${HOME}fonts/ui.woff2)`, { weight: '400 700' }); f.load().then(() => document.fonts.add(f)).catch(() => {}); } catch (e) { /* system font */ }
+    settle(); look(); tuck();
+    if (!calm.matches) { angle = Math.PI / 2; vs = 9; state = 'landed'; last = performance.now(); requestAnimationFrame(step); }
+    addEventListener('resize', () => { if (state === 'home' || state === 'landed') { const h = home(); x = h.x; y = h.y; paint(); } look(); tuck(); });
+    addEventListener('scroll', tuck, { passive: true });
+    setTimeout(look, 400); setInterval(() => { if (!document.hidden) look(); }, 1500);
+  }
+  window.Amogh = { spring, throw: release, tuck(on = true) { tucked = !!on; tuck(); }, refresh: look };
+  if (document.body) start(); else addEventListener('DOMContentLoaded', start);
+})();
+
+/* Every picture in the gym, drawn as small SVGs from the same few colours. */
 (function (G) {
   const K = '#0F1720', W = '#F7F9FA', R = '#C4202B', B = '#1540BF', Y = '#F2B705', S = '#C9D1D9';
   const svg = (vb, body, cls, label) => `<svg class="${cls || ''}" viewBox="${vb}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${body}</svg>`;
@@ -1141,7 +1382,13 @@ a{color:inherit;text-underline-offset:3px}
 
   let pickd = store.get('pick', { sc: 'bike', opp: 'pleaser' }), M = null, playing = 0;
 
-  function show(html) { clearInterval(playing); app.innerHTML = html; }
+  /* `at` names the screen. The credit shows on the home screen and at the end of the others. Before that, and during a match, only the dot stays. */
+  const credit = () => { const at = document.body.dataset.at, e = document.scrollingElement; Amogh.tuck(at === 'match' || (at !== 'home' && e.scrollTop < e.scrollHeight - innerHeight - 8)); };
+  addEventListener('scroll', credit, { passive: true }); addEventListener('resize', credit);
+  function show(html, at) { clearInterval(playing); springs.forEach(x => x.stop()); springs = []; app.innerHTML = html; document.body.dataset.at = at; credit(); requestAnimationFrame(() => { credit(); Amogh.refresh(); }); }
+  let springs = [];
+  /* When the thrown dot hits a face, the face minds. */
+  document.addEventListener('amogh:hit', e => { const t = e.target.closest && e.target.closest('[data-face]'); if (!t) return; const f = t.querySelector('.face'), id = t.dataset.face; if (!f || t.dataset.sore) return; t.dataset.sore = 1; f.outerHTML = G.face(id, 'cross'); setTimeout(() => { delete t.dataset.sore; const n = t.querySelector('.face'); if (n) n.outerHTML = G.face(id, t.dataset.mood || 'calm'); }, 900); });
   /* The address bar keeps the place, so the browser's back button works. */
   function mark(h) { if (location.hash !== h) history.pushState(null, '', h || location.pathname + location.search); }
   function route() { const m = /^#lesson-([1-8])$/.exec(location.hash), v = store.get('live', null); if (m) lesson(m[1] - 1); else if (location.hash === '#match' && v) resume(v); else home(); }
@@ -1150,16 +1397,16 @@ a{color:inherit;text-underline-offset:3px}
   /* ---------- home ---------- */
   function home() {
     mark(''); M = null; const rec = store.get('rec', []), saved = store.get('live', null), done = store.get('done', []), nx = G.LESSONS.findIndex(l => !done.includes(l.id));
-    const tile = (name, id, pic, label, sel) => `<label class="tile"><input type="radio" name="${name}" value="${id}"${sel ? ' checked' : ''}>${pic}<b>${esc(label)}</b></label>`;
-    show(`<header class="wrap home-head"><h1>Negotiation Gym</h1><div><p>Bargain. Then see what every move cost you.</p><button type="button" class="btn solid" data-l="${nx < 0 ? 0 : nx}">${done.length ? nx < 0 ? 'Take the course again' : 'Continue with lesson ' + (nx + 1) : 'New here? Start with lesson 1'}</button></div></header>
+    const tile = (name, id, pic, label, sel) => `<label class="tile" data-touch${name === 'opp' ? ` data-solid data-face="${id === 'blind' ? 'hidden' : id}"` : ''}><input type="radio" name="${name}" value="${id}"${sel ? ' checked' : ''}>${pic}<b>${esc(label)}</b></label>`;
+    show(`<header class="wrap home-head"><h1>Pick a fight.</h1><div><p>Negotiation Gym</p>${saved ? '<button type="button" class="btn" id="resume">Continue your match</button> ' : ''}<button type="button" class="btn solid" data-l="${nx < 0 ? 0 : nx}">${done.length ? nx < 0 ? 'Take the course again' : 'Continue with lesson ' + (nx + 1) : 'New here? Start with lesson 1'}</button></div></header>
     <form><div class="poster">
       <section class="side b"><div><h2>Pick the deal</h2><div class="tiles deals" role="radiogroup" aria-label="Deal">${G.SCENARIOS.map(s => tile('sc', s.id, G.dealArt(s.id), s.name, s.id === pickd.sc)).join('')}</div><p class="about" id="aSc"></p></div></section>
       <section class="side r"><div><h2>Pick the opponent</h2><div class="tiles opps" role="radiogroup" aria-label="Opponent">${G.OPPONENTS.map(o => tile('opp', o.id, G.face(o.id), o.name, o.id === pickd.opp)).join('')}${tile('opp', 'blind', G.face('hidden'), 'Surprise me', pickd.opp === 'blind')}</div><p class="about" id="aOpp"></p></div></section>
     </div>
     <div class="signs"><ul class="wrap"><li>${G.sign.hidden}<span>Their numbers are hidden</span></li><li>${G.sign.rounds}<span>8 rounds, and each one melts 4%</span></li><li>${G.sign.door}<span>No deal? You keep your fallback</span></li></ul></div>
-    <div class="start"><div class="wrap"><div class="bill" id="bill"></div><div class="acts">${saved ? '<button type="button" class="txt" id="resume">Continue your last match</button>' : ''}<button class="btn">Start the match</button></div></div></div></form>
+    <div class="start"><div class="wrap"><div class="bill" id="bill"></div><div class="acts"><button class="btn" data-touch>Start<span> the match</span></button></div></div></div></form>
     <div class="wrap under"><section><h2>Eight lessons</h2><ol class="course">${G.LESSONS.map((l, i) => `<li><button type="button" data-l="${i}"${done.includes(l.id) ? ' class="won"' : ''}>${G.lessonArt(l.id)}<b>${i + 1}. ${esc(l.title)}</b>${done.includes(l.id) ? '<span>Passed</span>' : ''}</button></li>`).join('')}</ol></section>
-      <section class="rec">${record(rec)}</section></div>`);
+      <section class="rec">${record(rec)}</section></div>`, 'home');
     $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l)));
     const f = $('form');
     const upd = () => {
@@ -1188,7 +1435,7 @@ a{color:inherit;text-underline-offset:3px}
     M = null; const L = G.LESSONS[i], hid = L.match.opp === 'blind'; mark('#lesson-' + (i + 1));
     show(`<nav class="steps wrap" aria-label="Lessons">${G.LESSONS.map((l, k) => `<button type="button" data-l="${k}" aria-label="Lesson ${k + 1}, ${esc(l.title)}"${k === i ? ' aria-current="step"' : ''}${store.get('done', []).includes(l.id) ? ' class="won"' : ''}>${k + 1}</button>`).join('')}<button type="button" class="txt" id="home">Back to the gym</button></nav>
     <div class="posts"><div class="wrap less"><section><div class="pic">${G.lessonArt(L.id)}</div><h1>${esc(L.title)}</h1><p class="lead">${esc(L.lead)}</p><details class="more"><summary>Read more</summary>${L.idea.map(t => `<p>${esc(t)}</p>`).join('')}<p><b>In a match.</b> ${esc(L.so)}</p><p class="mute">${esc(L.src)}</p></details></section><section class="toy" aria-label="Try the idea"></section></div></div>
-    <div class="next"><div class="wrap"><div class="bill">${G.face('you')}<span class="vs">against</span>${G.face(hid ? 'hidden' : L.match.opp)}<div><p class="big">${hid ? 'Someone hidden' : esc(opp(L.match.opp).name)}</p><p>Goal: ${esc(L.goal)}.</p></div></div><div class="acts"><button class="btn solid" id="go">Start the match</button>${i < G.LESSONS.length - 1 ? '<button class="btn" id="nxt">Next lesson</button>' : ''}</div></div></div>`);
+    <div class="next"><div class="wrap"><div class="bill">${G.face('you')}<span class="vs">against</span>${G.face(hid ? 'hidden' : L.match.opp)}<div><p class="big">${hid ? 'Someone hidden' : esc(opp(L.match.opp).name)}</p><p>Goal: ${esc(L.goal)}.</p></div></div><div class="acts"><button class="btn solid" id="go">Start the match</button>${i < G.LESSONS.length - 1 ? '<button class="btn" id="nxt">Next lesson</button>' : ''}</div></div></div>`, 'lesson');
     L.toy($('.toy')); top();
     on('#go', () => begin(L.match.sc, L.match.opp, newSeed(), L.id)); on('#nxt', () => lesson(i + 1)); on('#home', () => { home(); top(); });
     $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l)));
@@ -1240,11 +1487,11 @@ a{color:inherit;text-underline-offset:3px}
       <div class="wrap corners"><section class="corner b" aria-label="Your corner"><p class="sum" id="sum"></p><p class="sub" id="sub" aria-live="polite"></p>
         ${last ? '<p class="sub">No rounds left. Take their offer or walk.</p>' : `${s.standing || s.mine.length ? `<div class="tools">${s.standing && !solo ? '<button class="btn sm" id="swap" title="Finds a package worth the same to you that sits nearer to what they asked for">Same for me, nicer for them</button>' : ''}${s.standing ? '<button class="btn sm" id="copy">Copy theirs</button>' : ''}${s.mine.length ? '<button class="btn sm" id="back">My last offer</button>' : ''}</div>` : ''}
         <fieldset class="chips"><legend>Say with it</legend>${SAY.filter(x => !solo || x[0] !== 'priority').map(x => `<label><input type="radio" name="say" value="${x[0]}"${M.say === x[0] ? ' checked' : ''}><span>${x[1]}</span></label>`).join('')}</fieldset>${solo ? '' : `<fieldset class="chips" id="sayi" hidden><legend>Which one?</legend>${sc.issues.map((x, i) => x.price ? '' : `<label><input type="radio" name="sayi" value="${i}"${M.sayI === i ? ' checked' : ''}><span>${esc(x.name)}</span></label>`).join('')}</fieldset>`}
-        <div class="acts"><button class="btn blue" id="send">Send offer</button>${s.r === 1 ? '<button class="btn" id="pass">Let them open</button>' : ''}</div>`}</section>
-      <section class="corner t" aria-label="Their corner"><div class="talk"><figure>${portrait(mood())}<figcaption>${M.blind ? esc(sc.theirName) : esc(g.opp.name)}</figcaption></figure><p class="quote">${esc(M.talk || (M.blind ? 'Make me an offer.' : g.opp.line))}</p></div>
+        <div class="acts"><button class="btn blue" id="send" data-touch>Send offer</button>${s.r === 1 ? '<button class="btn" id="pass">Let them open</button>' : ''}</div>`}</section>
+      <section class="corner t" aria-label="Their corner"><div class="talk"><figure data-solid data-face="${M.blind ? 'hidden' : g.opp.id}" data-mood="${mood()}">${portrait(mood())}<figcaption>${M.blind ? esc(sc.theirName) : esc(g.opp.name)}</figcaption></figure><p class="quote">${esc(M.talk || (M.blind ? 'Make me an offer.' : g.opp.line))}</p></div>
         ${last ? '' : `<div class="chips asks"><p>${asked ? 'Ask again next round' : 'Ask one thing. They may lie.'}</p>${ASK.filter(q => !solo || q[0] === 'alt').map(q => `<button class="ask${asked && M.asked[s.r].q === q[0] ? ' used' : ''}" data-q="${q[0]}"${asked ? ' disabled' : ''}>${q[1]}</button>`).join('')}</div>`}
-        <div class="acts"><button class="btn red" id="accept"${s.standing ? '' : ' disabled'}>Accept their offer</button><button class="btn" id="walk">Walk away</button></div></section></div>
-      ${last ? '' : '<div class="dock"><span id="dsum"></span><button class="btn blue" id="dsend">Send offer</button></div>'}<div class="wrap"><details class="log"${M.logOpen ? ' open' : ''}><summary>What was said</summary>${log()}</details></div></div>`);
+        <div class="acts"><button class="btn red" data-touch id="accept"${s.standing ? '' : ' disabled'}>Accept their offer</button><button class="btn" id="walk">Walk away</button></div></section></div>
+      ${last ? '' : '<div class="dock"><span id="dsum"></span><button class="btn blue" id="dsend">Send offer</button></div>'}<div class="wrap"><details class="log"${M.logOpen ? ' open' : ''}><summary>What was said</summary>${log()}</details></div></div>`, 'match');
     $$('.rope').forEach(r => rope(r, +r.dataset.i, last)); totals();
     on('#dsend', () => $('#send').click());
     on('#send', () => { const say = M.say === 'none' ? null : M.say === 'final' ? { t: 'final' } : M.say === 'priority' ? { t: 'priority', i: M.sayI } : { t: 'alt', over: M.say === 'over' }; go({ t: 'offer', d: draftD(), say }); });
@@ -1292,15 +1539,17 @@ a{color:inherit;text-underline-offset:3px}
   }
 
   /* One line of money. Zero is the walk-away. What time has already melted is hatched on the right. */
-  function gauge(x, ask) {
+  function gauge(x, ask, px, pask) {
     const { g, s } = M, el = $('#gauge'), hi = Math.max(...g.my), lo = -Math.max(.18 * hi, Math.min(.5 * hi, Math.max(-x, -(ask === null ? 0 : ask), 0) * 1.1)), P = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)), z = P(0), m = P(now(hi));
-    const pin = (cls, v, who) => { const p = P(v).toFixed(2); return `<div class="pin ${cls}" style="left:${p}%"></div><div class="flag ${cls}" style="left:${p}%;transform:translateX(-${p}%)">${who} <b>${plus(v)}</b></div>`; };
-    const html = `<div class="line"><i class="bad" style="width:${z}%"></i><i class="good" style="left:${z}%;width:${m - z}%"></i>${m < 99.9 ? `<i class="gone" style="left:${m}%"></i>` : ''}</div><div class="zero" style="left:${z}%"></div>${pin('b', x, 'You ask')}${ask === null ? '' : pin('t', ask, 'They offer')}<span class="zl" style="left:0;width:${z}%">Walk</span>${s.r > 2 ? `<span class="ml">Melted by time: ${pct(1 - Math.pow(g.delta, Math.min(s.r, g.R) - 1))}</span>` : ''}`;
+    const pin = (cls, v, who, pos) => { const p = P(pos).toFixed(2); return `<div class="pin ${cls}" style="left:${p}%"></div><div class="flag ${cls}" style="left:${p}%;transform:translateX(-${p}%)">${who} <b>${plus(v)}</b></div>`; };
+    const html = `<div class="line"><i class="bad" style="width:${z}%"></i><i class="good" style="left:${z}%;width:${m - z}%"></i>${m < 99.9 ? `<i class="gone" style="left:${m}%"></i>` : ''}</div><div class="zero" style="left:${z}%"></div>${pin('b', x, 'You ask', px)}${ask === null ? '' : pin('t', ask, 'They offer', pask)}<span class="zl" style="left:0;width:${z}%">Walk</span>${s.r > 2 ? `<span class="ml">Melted by time: ${pct(1 - Math.pow(g.delta, Math.min(s.r, g.R) - 1))}</span>` : ''}`;
     el.innerHTML = html; el.setAttribute('role', 'img'); el.setAttribute('aria-label', `Your offer is worth ${money(x)} against your walk-away.${ask === null ? '' : ` Theirs is worth ${money(ask)} to you.`}`);
   }
   function totals() {
     const { g, s } = M, x = g.my[draftD()], nx = now(x), ask = s.standing ? G.decay(g, g.my[s.standing.d], s.standing.r) : null;
-    gauge(nx, ask);
+    /* Both pins have weight: they swing to their new place and settle. */
+    if (!springs.length) { M.pb = M.pb === undefined ? nx : M.pb; M.pt = M.pt === undefined || M.pt === null ? ask : M.pt; const run = (k, stiffness, damping) => Amogh.spring({ from: M[k], to: M[k], stiffness, damping, onUpdate: v => { if (!M || !$('#gauge')) return; M[k] = v; gauge(M.nx, M.ask, M.pb, M.pt); } }); springs = [run('pb', 210, 15), run('pt', 90, 10)]; }
+    M.nx = nx; M.ask = ask; gauge(nx, ask, M.pb, M.pt); springs[0].to(nx); if (ask !== null) springs[1].to(ask);
     $('#sum').innerHTML = `<b>${plus(nx)}</b> ${nx < 0 ? 'worse than walking' : 'for you'}`; $('#sum').classList.toggle('neg', nx < 0);
     if ($('#dsum')) $('#dsum').textContent = plus(nx) + (nx < 0 ? ', worse than walking' : ' for you');
     let t = s.mine.length || s.r > g.R ? '' : 'Drag the blue handles.';
@@ -1315,7 +1564,7 @@ a{color:inherit;text-underline-offset:3px}
   function go(mv) {
     const s = M.s, n = G.step(M.g, s, mv); M.plies.push({ s, mv, n }); M.s = n; M.talk = G.reply(M.g, s, mv, n, M.blind); M.say = 'none'; live.textContent = M.talk; save();
     if (n.status === 'open') { redraw(); return; }
-    show(`<div class="posts wait">${portrait(mood())}<p class="big">${n.status === 'deal' ? 'Deal signed' : n.status === 'left' ? 'They left' : 'You walked away'}</p><p class="quote bye">${esc(M.talk)}</p></div>`); top();
+    show(`<div class="posts over">${portrait(mood())}<p class="big">${n.status === 'deal' ? 'Deal signed' : n.status === 'left' ? 'They left' : 'You walked away'}</p><p class="quote bye">${esc(M.talk)}</p></div>`, 'match'); top();
     setTimeout(() => { M.a = G.analyse(M.g, M.plies); if (!M.retry) { const L = {}; for (const k in M.a.leaks) L[k] = M.a.leaks[k] / (M.a.reachable || 1); const rec = store.get('rec', []); rec.unshift({ sc: M.g.sc.id, opp: M.g.opp.id, cap: Math.max(0, M.a.capture), leaks: L }); store.set('rec', rec.slice(0, 40)); } M.sel = undefined; score(); top(); }, 900);
   }
 
@@ -1353,7 +1602,7 @@ a{color:inherit;text-underline-offset:3px}
     <section class="sec"><h2>Their cards, face up</h2><p class="mute">Give where red is longer. Hold where blue is longer.</p>${cards()}${talkText()}</section>
     ${hidden ? '' : `<section class="sec foe">${G.face(g.opp.id, 'calm')}<div><h2>${M.blind ? (M.guess === g.opp.id ? 'Right, it was ' : 'It was ') + g.opp.name : 'How to beat ' + g.opp.name}</h2><p>${esc(g.opp.beat)}</p><details class="more"><summary>How it thinks</summary><p>${esc(g.opp.how)}</p><p class="mute">${esc(g.opp.math)}</p></details></div></section>`}
     </div></div>
-    <div class="next"><div class="wrap"><div><p class="big">${lk ? 'Biggest leak: ' + lk.name.toLowerCase() : 'Nothing big leaked'}</p><p>${lk ? lk.tip : 'Try a harder opponent, or a hidden one.'}</p></div><div class="acts"><button class="btn solid" id="again">Rematch, same cards</button><button class="btn" id="fresh">New cards</button><button class="btn" id="home">Choose another match</button></div></div></div>`);
+    <div class="next"><div class="wrap"><div><p class="big">${lk ? 'Biggest leak: ' + lk.name.toLowerCase() : 'Nothing big leaked'}</p><p>${lk ? lk.tip : 'Try a harder opponent, or a hidden one.'}</p></div><div class="acts"><button class="btn solid" id="again">Rematch, same cards</button><button class="btn" id="fresh">New cards</button><button class="btn" id="home">Choose another match</button></div></div></div>`, 'score');
     on('#again', () => { const b = M.blind && hidden; begin(sc.id, g.opp.id, g.seed, M.lesson); M.retry = true; M.blind = b; save(); match(); });
     const fresh = () => begin(sc.id, M.blind ? 'blind' : g.opp.id, newSeed(), M.lesson);
     on('#fresh', fresh); on('#retry', fresh); on('#home', () => { home(); top(); });

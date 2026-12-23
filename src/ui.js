@@ -14,7 +14,13 @@
 
   let pickd = store.get('pick', { sc: 'bike', opp: 'pleaser' }), M = null, playing = 0;
 
-  function show(html) { clearInterval(playing); app.innerHTML = html; }
+  /* `at` names the screen. The credit shows on the home screen and at the end of the others. Before that, and during a match, only the dot stays. */
+  const credit = () => { const at = document.body.dataset.at, e = document.scrollingElement; Amogh.tuck(at === 'match' || (at !== 'home' && e.scrollTop < e.scrollHeight - innerHeight - 8)); };
+  addEventListener('scroll', credit, { passive: true }); addEventListener('resize', credit);
+  function show(html, at) { clearInterval(playing); springs.forEach(x => x.stop()); springs = []; app.innerHTML = html; document.body.dataset.at = at; credit(); requestAnimationFrame(() => { credit(); Amogh.refresh(); }); }
+  let springs = [];
+  /* When the thrown dot hits a face, the face minds. */
+  document.addEventListener('amogh:hit', e => { const t = e.target.closest && e.target.closest('[data-face]'); if (!t) return; const f = t.querySelector('.face'), id = t.dataset.face; if (!f || t.dataset.sore) return; t.dataset.sore = 1; f.outerHTML = G.face(id, 'cross'); setTimeout(() => { delete t.dataset.sore; const n = t.querySelector('.face'); if (n) n.outerHTML = G.face(id, t.dataset.mood || 'calm'); }, 900); });
   /* The address bar keeps the place, so the browser's back button works. */
   function mark(h) { if (location.hash !== h) history.pushState(null, '', h || location.pathname + location.search); }
   function route() { const m = /^#lesson-([1-8])$/.exec(location.hash), v = store.get('live', null); if (m) lesson(m[1] - 1); else if (location.hash === '#match' && v) resume(v); else home(); }
@@ -23,16 +29,16 @@
   /* ---------- home ---------- */
   function home() {
     mark(''); M = null; const rec = store.get('rec', []), saved = store.get('live', null), done = store.get('done', []), nx = G.LESSONS.findIndex(l => !done.includes(l.id));
-    const tile = (name, id, pic, label, sel) => `<label class="tile"><input type="radio" name="${name}" value="${id}"${sel ? ' checked' : ''}>${pic}<b>${esc(label)}</b></label>`;
-    show(`<header class="wrap home-head"><h1>Negotiation Gym</h1><div><p>Bargain. Then see what every move cost you.</p><button type="button" class="btn solid" data-l="${nx < 0 ? 0 : nx}">${done.length ? nx < 0 ? 'Take the course again' : 'Continue with lesson ' + (nx + 1) : 'New here? Start with lesson 1'}</button></div></header>
+    const tile = (name, id, pic, label, sel) => `<label class="tile" data-touch${name === 'opp' ? ` data-solid data-face="${id === 'blind' ? 'hidden' : id}"` : ''}><input type="radio" name="${name}" value="${id}"${sel ? ' checked' : ''}>${pic}<b>${esc(label)}</b></label>`;
+    show(`<header class="wrap home-head"><h1>Pick a fight.</h1><div><p>Negotiation Gym</p>${saved ? '<button type="button" class="btn" id="resume">Continue your match</button> ' : ''}<button type="button" class="btn solid" data-l="${nx < 0 ? 0 : nx}">${done.length ? nx < 0 ? 'Take the course again' : 'Continue with lesson ' + (nx + 1) : 'New here? Start with lesson 1'}</button></div></header>
     <form><div class="poster">
       <section class="side b"><div><h2>Pick the deal</h2><div class="tiles deals" role="radiogroup" aria-label="Deal">${G.SCENARIOS.map(s => tile('sc', s.id, G.dealArt(s.id), s.name, s.id === pickd.sc)).join('')}</div><p class="about" id="aSc"></p></div></section>
       <section class="side r"><div><h2>Pick the opponent</h2><div class="tiles opps" role="radiogroup" aria-label="Opponent">${G.OPPONENTS.map(o => tile('opp', o.id, G.face(o.id), o.name, o.id === pickd.opp)).join('')}${tile('opp', 'blind', G.face('hidden'), 'Surprise me', pickd.opp === 'blind')}</div><p class="about" id="aOpp"></p></div></section>
     </div>
     <div class="signs"><ul class="wrap"><li>${G.sign.hidden}<span>Their numbers are hidden</span></li><li>${G.sign.rounds}<span>8 rounds, and each one melts 4%</span></li><li>${G.sign.door}<span>No deal? You keep your fallback</span></li></ul></div>
-    <div class="start"><div class="wrap"><div class="bill" id="bill"></div><div class="acts">${saved ? '<button type="button" class="txt" id="resume">Continue your last match</button>' : ''}<button class="btn">Start the match</button></div></div></div></form>
+    <div class="start"><div class="wrap"><div class="bill" id="bill"></div><div class="acts"><button class="btn" data-touch>Start<span> the match</span></button></div></div></div></form>
     <div class="wrap under"><section><h2>Eight lessons</h2><ol class="course">${G.LESSONS.map((l, i) => `<li><button type="button" data-l="${i}"${done.includes(l.id) ? ' class="won"' : ''}>${G.lessonArt(l.id)}<b>${i + 1}. ${esc(l.title)}</b>${done.includes(l.id) ? '<span>Passed</span>' : ''}</button></li>`).join('')}</ol></section>
-      <section class="rec">${record(rec)}</section></div>`);
+      <section class="rec">${record(rec)}</section></div>`, 'home');
     $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l)));
     const f = $('form');
     const upd = () => {
@@ -61,7 +67,7 @@
     M = null; const L = G.LESSONS[i], hid = L.match.opp === 'blind'; mark('#lesson-' + (i + 1));
     show(`<nav class="steps wrap" aria-label="Lessons">${G.LESSONS.map((l, k) => `<button type="button" data-l="${k}" aria-label="Lesson ${k + 1}, ${esc(l.title)}"${k === i ? ' aria-current="step"' : ''}${store.get('done', []).includes(l.id) ? ' class="won"' : ''}>${k + 1}</button>`).join('')}<button type="button" class="txt" id="home">Back to the gym</button></nav>
     <div class="posts"><div class="wrap less"><section><div class="pic">${G.lessonArt(L.id)}</div><h1>${esc(L.title)}</h1><p class="lead">${esc(L.lead)}</p><details class="more"><summary>Read more</summary>${L.idea.map(t => `<p>${esc(t)}</p>`).join('')}<p><b>In a match.</b> ${esc(L.so)}</p><p class="mute">${esc(L.src)}</p></details></section><section class="toy" aria-label="Try the idea"></section></div></div>
-    <div class="next"><div class="wrap"><div class="bill">${G.face('you')}<span class="vs">against</span>${G.face(hid ? 'hidden' : L.match.opp)}<div><p class="big">${hid ? 'Someone hidden' : esc(opp(L.match.opp).name)}</p><p>Goal: ${esc(L.goal)}.</p></div></div><div class="acts"><button class="btn solid" id="go">Start the match</button>${i < G.LESSONS.length - 1 ? '<button class="btn" id="nxt">Next lesson</button>' : ''}</div></div></div>`);
+    <div class="next"><div class="wrap"><div class="bill">${G.face('you')}<span class="vs">against</span>${G.face(hid ? 'hidden' : L.match.opp)}<div><p class="big">${hid ? 'Someone hidden' : esc(opp(L.match.opp).name)}</p><p>Goal: ${esc(L.goal)}.</p></div></div><div class="acts"><button class="btn solid" id="go">Start the match</button>${i < G.LESSONS.length - 1 ? '<button class="btn" id="nxt">Next lesson</button>' : ''}</div></div></div>`, 'lesson');
     L.toy($('.toy')); top();
     on('#go', () => begin(L.match.sc, L.match.opp, newSeed(), L.id)); on('#nxt', () => lesson(i + 1)); on('#home', () => { home(); top(); });
     $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l)));
@@ -113,11 +119,11 @@
       <div class="wrap corners"><section class="corner b" aria-label="Your corner"><p class="sum" id="sum"></p><p class="sub" id="sub" aria-live="polite"></p>
         ${last ? '<p class="sub">No rounds left. Take their offer or walk.</p>' : `${s.standing || s.mine.length ? `<div class="tools">${s.standing && !solo ? '<button class="btn sm" id="swap" title="Finds a package worth the same to you that sits nearer to what they asked for">Same for me, nicer for them</button>' : ''}${s.standing ? '<button class="btn sm" id="copy">Copy theirs</button>' : ''}${s.mine.length ? '<button class="btn sm" id="back">My last offer</button>' : ''}</div>` : ''}
         <fieldset class="chips"><legend>Say with it</legend>${SAY.filter(x => !solo || x[0] !== 'priority').map(x => `<label><input type="radio" name="say" value="${x[0]}"${M.say === x[0] ? ' checked' : ''}><span>${x[1]}</span></label>`).join('')}</fieldset>${solo ? '' : `<fieldset class="chips" id="sayi" hidden><legend>Which one?</legend>${sc.issues.map((x, i) => x.price ? '' : `<label><input type="radio" name="sayi" value="${i}"${M.sayI === i ? ' checked' : ''}><span>${esc(x.name)}</span></label>`).join('')}</fieldset>`}
-        <div class="acts"><button class="btn blue" id="send">Send offer</button>${s.r === 1 ? '<button class="btn" id="pass">Let them open</button>' : ''}</div>`}</section>
-      <section class="corner t" aria-label="Their corner"><div class="talk"><figure>${portrait(mood())}<figcaption>${M.blind ? esc(sc.theirName) : esc(g.opp.name)}</figcaption></figure><p class="quote">${esc(M.talk || (M.blind ? 'Make me an offer.' : g.opp.line))}</p></div>
+        <div class="acts"><button class="btn blue" id="send" data-touch>Send offer</button>${s.r === 1 ? '<button class="btn" id="pass">Let them open</button>' : ''}</div>`}</section>
+      <section class="corner t" aria-label="Their corner"><div class="talk"><figure data-solid data-face="${M.blind ? 'hidden' : g.opp.id}" data-mood="${mood()}">${portrait(mood())}<figcaption>${M.blind ? esc(sc.theirName) : esc(g.opp.name)}</figcaption></figure><p class="quote">${esc(M.talk || (M.blind ? 'Make me an offer.' : g.opp.line))}</p></div>
         ${last ? '' : `<div class="chips asks"><p>${asked ? 'Ask again next round' : 'Ask one thing. They may lie.'}</p>${ASK.filter(q => !solo || q[0] === 'alt').map(q => `<button class="ask${asked && M.asked[s.r].q === q[0] ? ' used' : ''}" data-q="${q[0]}"${asked ? ' disabled' : ''}>${q[1]}</button>`).join('')}</div>`}
-        <div class="acts"><button class="btn red" id="accept"${s.standing ? '' : ' disabled'}>Accept their offer</button><button class="btn" id="walk">Walk away</button></div></section></div>
-      ${last ? '' : '<div class="dock"><span id="dsum"></span><button class="btn blue" id="dsend">Send offer</button></div>'}<div class="wrap"><details class="log"${M.logOpen ? ' open' : ''}><summary>What was said</summary>${log()}</details></div></div>`);
+        <div class="acts"><button class="btn red" data-touch id="accept"${s.standing ? '' : ' disabled'}>Accept their offer</button><button class="btn" id="walk">Walk away</button></div></section></div>
+      ${last ? '' : '<div class="dock"><span id="dsum"></span><button class="btn blue" id="dsend">Send offer</button></div>'}<div class="wrap"><details class="log"${M.logOpen ? ' open' : ''}><summary>What was said</summary>${log()}</details></div></div>`, 'match');
     $$('.rope').forEach(r => rope(r, +r.dataset.i, last)); totals();
     on('#dsend', () => $('#send').click());
     on('#send', () => { const say = M.say === 'none' ? null : M.say === 'final' ? { t: 'final' } : M.say === 'priority' ? { t: 'priority', i: M.sayI } : { t: 'alt', over: M.say === 'over' }; go({ t: 'offer', d: draftD(), say }); });
@@ -165,15 +171,17 @@
   }
 
   /* One line of money. Zero is the walk-away. What time has already melted is hatched on the right. */
-  function gauge(x, ask) {
+  function gauge(x, ask, px, pask) {
     const { g, s } = M, el = $('#gauge'), hi = Math.max(...g.my), lo = -Math.max(.18 * hi, Math.min(.5 * hi, Math.max(-x, -(ask === null ? 0 : ask), 0) * 1.1)), P = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)), z = P(0), m = P(now(hi));
-    const pin = (cls, v, who) => { const p = P(v).toFixed(2); return `<div class="pin ${cls}" style="left:${p}%"></div><div class="flag ${cls}" style="left:${p}%;transform:translateX(-${p}%)">${who} <b>${plus(v)}</b></div>`; };
-    const html = `<div class="line"><i class="bad" style="width:${z}%"></i><i class="good" style="left:${z}%;width:${m - z}%"></i>${m < 99.9 ? `<i class="gone" style="left:${m}%"></i>` : ''}</div><div class="zero" style="left:${z}%"></div>${pin('b', x, 'You ask')}${ask === null ? '' : pin('t', ask, 'They offer')}<span class="zl" style="left:0;width:${z}%">Walk</span>${s.r > 2 ? `<span class="ml">Melted by time: ${pct(1 - Math.pow(g.delta, Math.min(s.r, g.R) - 1))}</span>` : ''}`;
+    const pin = (cls, v, who, pos) => { const p = P(pos).toFixed(2); return `<div class="pin ${cls}" style="left:${p}%"></div><div class="flag ${cls}" style="left:${p}%;transform:translateX(-${p}%)">${who} <b>${plus(v)}</b></div>`; };
+    const html = `<div class="line"><i class="bad" style="width:${z}%"></i><i class="good" style="left:${z}%;width:${m - z}%"></i>${m < 99.9 ? `<i class="gone" style="left:${m}%"></i>` : ''}</div><div class="zero" style="left:${z}%"></div>${pin('b', x, 'You ask', px)}${ask === null ? '' : pin('t', ask, 'They offer', pask)}<span class="zl" style="left:0;width:${z}%">Walk</span>${s.r > 2 ? `<span class="ml">Melted by time: ${pct(1 - Math.pow(g.delta, Math.min(s.r, g.R) - 1))}</span>` : ''}`;
     el.innerHTML = html; el.setAttribute('role', 'img'); el.setAttribute('aria-label', `Your offer is worth ${money(x)} against your walk-away.${ask === null ? '' : ` Theirs is worth ${money(ask)} to you.`}`);
   }
   function totals() {
     const { g, s } = M, x = g.my[draftD()], nx = now(x), ask = s.standing ? G.decay(g, g.my[s.standing.d], s.standing.r) : null;
-    gauge(nx, ask);
+    /* Both pins have weight: they swing to their new place and settle. */
+    if (!springs.length) { M.pb = M.pb === undefined ? nx : M.pb; M.pt = M.pt === undefined || M.pt === null ? ask : M.pt; const run = (k, stiffness, damping) => Amogh.spring({ from: M[k], to: M[k], stiffness, damping, onUpdate: v => { if (!M || !$('#gauge')) return; M[k] = v; gauge(M.nx, M.ask, M.pb, M.pt); } }); springs = [run('pb', 210, 15), run('pt', 90, 10)]; }
+    M.nx = nx; M.ask = ask; gauge(nx, ask, M.pb, M.pt); springs[0].to(nx); if (ask !== null) springs[1].to(ask);
     $('#sum').innerHTML = `<b>${plus(nx)}</b> ${nx < 0 ? 'worse than walking' : 'for you'}`; $('#sum').classList.toggle('neg', nx < 0);
     if ($('#dsum')) $('#dsum').textContent = plus(nx) + (nx < 0 ? ', worse than walking' : ' for you');
     let t = s.mine.length || s.r > g.R ? '' : 'Drag the blue handles.';
@@ -188,7 +196,7 @@
   function go(mv) {
     const s = M.s, n = G.step(M.g, s, mv); M.plies.push({ s, mv, n }); M.s = n; M.talk = G.reply(M.g, s, mv, n, M.blind); M.say = 'none'; live.textContent = M.talk; save();
     if (n.status === 'open') { redraw(); return; }
-    show(`<div class="posts wait">${portrait(mood())}<p class="big">${n.status === 'deal' ? 'Deal signed' : n.status === 'left' ? 'They left' : 'You walked away'}</p><p class="quote bye">${esc(M.talk)}</p></div>`); top();
+    show(`<div class="posts over">${portrait(mood())}<p class="big">${n.status === 'deal' ? 'Deal signed' : n.status === 'left' ? 'They left' : 'You walked away'}</p><p class="quote bye">${esc(M.talk)}</p></div>`, 'match'); top();
     setTimeout(() => { M.a = G.analyse(M.g, M.plies); if (!M.retry) { const L = {}; for (const k in M.a.leaks) L[k] = M.a.leaks[k] / (M.a.reachable || 1); const rec = store.get('rec', []); rec.unshift({ sc: M.g.sc.id, opp: M.g.opp.id, cap: Math.max(0, M.a.capture), leaks: L }); store.set('rec', rec.slice(0, 40)); } M.sel = undefined; score(); top(); }, 900);
   }
 
@@ -226,7 +234,7 @@
     <section class="sec"><h2>Their cards, face up</h2><p class="mute">Give where red is longer. Hold where blue is longer.</p>${cards()}${talkText()}</section>
     ${hidden ? '' : `<section class="sec foe">${G.face(g.opp.id, 'calm')}<div><h2>${M.blind ? (M.guess === g.opp.id ? 'Right, it was ' : 'It was ') + g.opp.name : 'How to beat ' + g.opp.name}</h2><p>${esc(g.opp.beat)}</p><details class="more"><summary>How it thinks</summary><p>${esc(g.opp.how)}</p><p class="mute">${esc(g.opp.math)}</p></details></div></section>`}
     </div></div>
-    <div class="next"><div class="wrap"><div><p class="big">${lk ? 'Biggest leak: ' + lk.name.toLowerCase() : 'Nothing big leaked'}</p><p>${lk ? lk.tip : 'Try a harder opponent, or a hidden one.'}</p></div><div class="acts"><button class="btn solid" id="again">Rematch, same cards</button><button class="btn" id="fresh">New cards</button><button class="btn" id="home">Choose another match</button></div></div></div>`);
+    <div class="next"><div class="wrap"><div><p class="big">${lk ? 'Biggest leak: ' + lk.name.toLowerCase() : 'Nothing big leaked'}</p><p>${lk ? lk.tip : 'Try a harder opponent, or a hidden one.'}</p></div><div class="acts"><button class="btn solid" id="again">Rematch, same cards</button><button class="btn" id="fresh">New cards</button><button class="btn" id="home">Choose another match</button></div></div></div>`, 'score');
     on('#again', () => { const b = M.blind && hidden; begin(sc.id, g.opp.id, g.seed, M.lesson); M.retry = true; M.blind = b; save(); match(); });
     const fresh = () => begin(sc.id, M.blind ? 'blind' : g.opp.id, newSeed(), M.lesson);
     on('#fresh', fresh); on('#retry', fresh); on('#home', () => { home(); top(); });
