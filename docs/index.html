@@ -38,7 +38,7 @@ a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem);width:100%}
 
 /* home: a fight poster, blue corner and red corner */
-.home-head{display:grid;grid-template-columns:auto 1fr;gap:1rem 3rem;align-items:end;padding-top:2.2rem;padding-bottom:1.8rem}
+.home-head{display:grid;grid-template-columns:auto 1fr;gap:1rem 3rem;align-items:center;padding-top:1.7rem;padding-bottom:1.7rem}
 .home-head h1{font-size:clamp(3.4rem,9vw,7rem);line-height:.82}
 .home-head p{max-width:46ch;font-size:1.125rem}
 .poster{display:grid;grid-template-columns:1fr 1fr;color:#fff}
@@ -53,8 +53,9 @@ a{color:inherit;text-underline-offset:3px}
 .pick b{font-weight:700}.pick span{font-size:.9375rem;text-align:right}
 .pick label:has(:checked){background:#fff;color:var(--ink)}
 .pick label:has(:focus-visible){outline:3px solid #F2B705;outline-offset:-3px}
-.about{margin-top:1.2rem;min-height:9.5rem}.about p+p{margin-top:.55rem}
-.start{background:var(--ink);color:#fff}
+.about{margin-top:1.2rem;min-height:6.5rem}.about p+p{margin-top:.55rem}
+.how{margin-top:auto;padding-top:1rem}.how li{margin-top:.45rem}.how h3{margin-bottom:.2rem}
+.start{background:var(--ink);color:#fff;position:sticky;bottom:0;z-index:3}
 .start .wrap{display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
 .start .big{font-size:2rem}
 .start .btn{background:#fff;color:var(--ink);border-color:#fff;font-size:1.125rem;padding:.8rem 1.8rem}.start .btn:hover{background:#D5DCE3}
@@ -62,6 +63,10 @@ a{color:inherit;text-underline-offset:3px}
 .under{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(2rem,6vw,5rem);padding-top:2.6rem;padding-bottom:3rem}
 .under h2{margin-bottom:.9rem}.under p+p,.under li+li{margin-top:.6rem}
 .under p,.under li{max-width:62ch}
+.home-head p+p{margin-top:.9rem}
+.course{border-top:3px solid var(--ink);margin-top:1rem}.under .course li{max-width:none;margin:0}
+.course button{display:grid;grid-template-columns:1.6rem 1fr auto;gap:.6rem;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rope);background:none;padding:.55rem .4rem;align-items:baseline}
+.course button:hover{background:var(--paper)}.course .num{font-weight:800}
 .leaks{display:grid;grid-template-columns:auto 1fr auto;gap:.45rem .9rem;align-items:center;margin:1rem 0}
 .leaks i{display:block;height:12px;background:var(--ink);border-radius:0 3px 3px 0}
 .recent{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;border-top:1px solid var(--rope);padding-top:.7rem;margin-top:1rem}
@@ -122,6 +127,38 @@ a{color:inherit;text-underline-offset:3px}
 .log li p{grid-column:2}
 .log i{font-style:normal;display:inline-block;width:10px;height:10px;margin-right:.5rem;background:var(--blue)}.log i.t{background:var(--red)}
 
+.goal{margin-top:.5rem;font-weight:650;border-left:5px solid #F2B705;padding-left:.6rem}
+.dock{display:none}
+
+/* lessons */
+.less{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem clamp(2rem,5vw,4.5rem);padding-top:2.4rem;padding-bottom:3rem;align-items:start}
+.less h1{font-size:clamp(2.6rem,5.6vw,4.4rem);margin:.4rem 0 1.1rem}
+.less section>p{max-width:58ch;font-size:1.0625rem}.less section>p+p{margin-top:.9rem}
+.less .so{font-weight:650}.less section>p.mute{font-size:.9375rem}
+.toy{background:var(--paper);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:1.4rem clamp(1rem,2.4vw,1.8rem) 1.7rem;min-width:0}
+.toy h2{margin-bottom:.6rem}.toy h3{margin-top:1rem}
+.toy .say1{margin-top:1rem;font-weight:650;min-height:3em}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;margin-top:1rem}.ctl output{font-weight:700}
+.ctl input{grid-column:1/3;width:100%;height:30px;margin:0;accent-color:var(--blue)}
+.seg{border:0;margin:1rem 0 0;padding:0;min-width:0}.seg legend{padding:0;margin-bottom:.35rem}
+.seg label{display:inline-block;margin:0 .4rem .4rem 0;cursor:pointer}.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;border:2px solid var(--ink);border-radius:3px;padding:.35rem .75rem;font-weight:600}
+.seg :checked+span{background:var(--blue);border-color:var(--blue);color:#fff}.seg :focus-visible+span{outline:3px solid #F2B705;outline-offset:2px}
+.hb{margin-top:.7rem}.hb i{display:block;height:18px;min-width:2px;transition:width .2s}.hb .b{background:var(--blue)}.hb .t{background:var(--red)}.hb .k{background:var(--ink)}.hb span{font-weight:600}
+.zone{position:relative;height:52px;margin:0 13px;font-size:.875rem}.zone i{position:absolute;left:28%;width:36%;top:4px;height:10px;background:#F2B705}
+.zone b{position:absolute;top:18px;transform:translateX(-50%);font-weight:600;white-space:nowrap}
+.ch{display:block;width:100%;height:auto;margin-top:.8rem;font-size:14px}.ch text{fill:var(--ink)}.cap{font-size:.875rem}
+.cols{display:flex;align-items:flex-end;gap:3px;height:80px;margin-top:.4rem}.cols i{flex:1;background:var(--rope)}.cols .on{background:var(--blue)}
+.who li{margin-top:.5rem}.toy .who+.btn{margin-top:1rem}
+.toy .guess .btn{padding:.45rem .8rem}
+.hun{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:1.1rem 0 .7rem}.hun i{aspect-ratio:1;background:var(--line)}.hun .t{background:var(--red)}.hun .st{background:repeating-linear-gradient(135deg,var(--red) 0 3px,var(--paper) 3px 6px)}
+.st{background:repeating-linear-gradient(135deg,var(--red) 0 3px,var(--paper) 3px 6px);border:1px solid var(--red)}
+.ten{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:1.1rem}.ten i{font-style:normal;text-align:center;padding:.7rem 0;background:var(--line);font-size:.9375rem}.ten .y{background:var(--blue);color:#fff}
+.split{display:flex;margin-top:1.4rem;height:58px;color:#fff;font-weight:700;line-height:58px}.split i,.split b{font-style:normal;overflow:hidden;white-space:nowrap;padding:0 .7rem}.split i{background:var(--blue);transition:width .2s}.split b{background:var(--red);flex:1;text-align:right}
+.result{background:#F2B705;border-bottom:4px solid var(--ink)}.result:not(.ok){background:var(--paper)}
+.result .wrap{padding-top:1.3rem;padding-bottom:1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
+.result .big{font-size:2.25rem;margin-bottom:.3rem}.result p{max-width:64ch}.result .acts{margin:0}
+
 /* scorecard */
 .score{padding-top:2.2rem;padding-bottom:1.4rem;display:grid;grid-template-columns:auto 1fr;gap:1rem 2.5rem;align-items:end}
 .score .pct{font-size:clamp(6rem,17vw,12rem);line-height:.76}
@@ -134,7 +171,7 @@ a{color:inherit;text-underline-offset:3px}
 .fall .bars{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--rope) calc(25% - 1px) 25%)}
 .fall .bars i{position:absolute;top:3px;height:16px}
 .fall .keep{background:var(--blue);left:0}.fall .lost{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,var(--mat) 3px 6px);border:1px solid var(--ink)}
-.fall .amt{font-weight:650;margin-top:.25rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
+.fall .amt{font-weight:650;margin-top:.25rem;display:flex;justify-content:space-between;gap:0 1rem;align-items:baseline;flex-wrap:wrap}
 .fall .why+.why{margin-top:.3rem}
 .key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:.3rem 0 .9rem;font-size:.9375rem}
 .key i{display:inline-block;width:14px;height:14px;margin-right:.45rem;vertical-align:-2px}
@@ -158,8 +195,12 @@ td.n,th.n{text-align:right}
 .wait{padding:22vh 1rem;text-align:center}.wait .big{font-size:3rem}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 2rem;padding:1.1rem clamp(1rem,4vw,2.5rem);background:var(--ink);color:#fff;border-top:1px solid #34404C}
 
+@media (min-width:1080px){.next .wrap{flex-wrap:nowrap}.next .acts{flex:none}}
 @media (max-width:820px){
-  .home-head,.poster,.under,.corners,.mapgrid,.score{grid-template-columns:1fr}
+  .home-head,.poster,.under,.corners,.mapgrid,.score,.less{grid-template-columns:1fr}
+  .dock{display:flex;position:sticky;bottom:0;z-index:3;background:var(--paper);border-top:3px solid var(--ink);margin:0 12px;padding:.6rem .9rem;gap:.8rem;align-items:center;justify-content:space-between;font-weight:650;line-height:1.25}.dock .btn{flex:none}
+  .start .big{font-size:1.375rem}.start .btn{padding:.6rem 1.1rem;font-size:1rem}.start .wrap{padding-top:.6rem;padding-bottom:.6rem;flex-wrap:nowrap}.start .acts{flex:none}
+  .ten{gap:3px}.ten i{font-size:.8125rem}
   .home-head{align-items:start}.about{min-height:0}
   .rope{grid-template-columns:1fr 1fr;gap:.1rem 1rem}.rope .track{grid-column:1/3;grid-row:2}.ends div:first-child,.ends div:last-child{display:none}.ends{grid-template-columns:1fr}
   .fall li{grid-template-columns:4.5rem 1fr}.fall .words{grid-column:1/3;grid-row:2}
@@ -280,7 +321,7 @@ td.n,th.n{text-align:right}
       how: 'Compares your gain with its own. It turns down profitable deals that look lopsided, and greedy openings anger it.',
       math: 'Inequity aversion (Fehr and Schmidt, 1999), the usual account of rejected offers in ultimatum games.',
       beat: 'Open firm but defensible. If it believes your alternative is strong, its idea of a fair split moves toward you.',
-      mode: 'fair', A0: .97, A1: .62, alpha: .9, betaF: .35, anchor: .1, patience: 2, cheap: .6, honesty: 'honest', roll: true, learn: true },
+      mode: 'fair', A0: .97, A1: .62, alpha: .9, betaF: .6, anchor: .1, patience: 2, cheap: .6, honesty: 'honest', roll: true, learn: true },
     { id: 'bluffer', name: 'The Bluffer', line: 'Says “final offer” when it is not.',
       how: 'Claims false deadlines, false priorities and rival offers. Underneath, it concedes at a steady pace.',
       math: 'Cheap talk: when interests conflict, free messages carry little information (Crawford and Sobel, 1982).',
@@ -474,19 +515,28 @@ td.n,th.n{text-align:right}
     }
     return best < 0 ? bestFor(g, estimate(g, g.hyp.prior), want) : best;
   }
+  /* Solves F(x) = d * F(d * x) on the estimated frontier, where x is the opponent's gain when it proposes,
+     F(x) is what that leaves the player, and d is 1 minus the 4% cost of a round. The frontier is
+     smoothed to its concave outline first: the theory assumes one, and it makes the answer unique. */
   function rubinstein(g, mh) {
     const B = 240; let mx = 0; for (let d = 0; d < g.N; d++) if (mh[d] >= 0 && g.op[d] > mx) mx = g.op[d];
     if (!mx) return bestFor(g, mh, 0);
-    const fv = new Float64Array(B + 1).fill(-1e18), fd = new Int32Array(B + 1).fill(-1);
-    for (let d = 0; d < g.N; d++) { if (g.op[d] < 0 || g.op[d] > mx) continue; const k = Math.floor(g.op[d] / mx * B); if (mh[d] > fv[k]) { fv[k] = mh[d]; fd[k] = d; } }
-    for (let k = B - 1; k >= 0; k--) if (fv[k + 1] > fv[k]) { fv[k] = fv[k + 1]; fd[k] = fd[k + 1]; }
-    let kO = B; while (kO > 0 && fv[kO] < 0) kO--;
-    for (let it = 0; it < 200; it++) {
-      const kM = Math.min(B, Math.floor(g.delta * kO)), need = g.delta * fv[kM];
-      let k = B; while (k > 0 && fv[k] < need) k--;
-      if (k >= kO) break; kO = k;
+    const bin = new Int32Array(B + 1).fill(-1);
+    for (let d = 0; d < g.N; d++) { if (g.op[d] < 0 || g.op[d] > mx || mh[d] < 0) continue; const k = Math.floor(g.op[d] / mx * B); if (bin[k] < 0 || mh[d] > mh[bin[k]]) bin[k] = d; }
+    const pts = []; let hi = -1; for (let k = B; k >= 0; k--) if (bin[k] >= 0 && mh[bin[k]] > hi) { hi = mh[bin[k]]; pts.push(bin[k]); }
+    pts.reverse();                                                  // their gain rising, the player's falling
+    const hull = [];
+    for (const d of pts) {
+      while (hull.length > 1) { const a = hull[hull.length - 2], b = hull[hull.length - 1]; if ((g.op[b] - g.op[a]) * (mh[d] - mh[a]) - (mh[b] - mh[a]) * (g.op[d] - g.op[a]) >= 0) hull.pop(); else break; }
+      hull.push(d);
     }
-    return fd[kO] < 0 ? bestFor(g, mh, 0) : fd[kO];
+    const F = x => {
+      if (x <= g.op[hull[0]]) return mh[hull[0]];
+      for (let i = 1; i < hull.length; i++) { const a = g.op[hull[i - 1]], b = g.op[hull[i]]; if (x <= b) return mh[hull[i - 1]] + (mh[hull[i]] - mh[hull[i - 1]]) * (x - a) / (b - a || 1); }
+      return 0;
+    };
+    let lo = 0, up = mx; for (let it = 0; it < 40; it++) { const x = (lo + up) / 2; if (F(x) > g.delta * F(g.delta * x)) lo = x; else up = x; }
+    return pts.reduce((b, d) => Math.abs(g.op[d] - lo) < Math.abs(g.op[b] - lo) ? d : b, pts[0]);
   }
 
   /* ---------- one full exchange ----------
@@ -688,7 +738,7 @@ td.n,th.n{text-align:right}
 /* Everything the opponent says and everything the scorecard explains, built from fixed lines and the facts of the match. */
 (function (G) {
   const T = {
-    rent: l => 'rent at ' + l, deposit: l => l + ' of deposit', lock: (l, k) => k ? 'a ' + l.replace(' months', '-month') + ' lock-in' : 'no lock-in',
+    rent: l => 'rent at ' + l, deposit: l => l + ' of deposit', lock: (l, k) => k ? (k === 3 ? 'an ' : 'a ') + l.replace(' months', '-month') + ' lock-in' : 'no lock-in',
     repairs: (l, k) => ['repairs on me', 'repairs split evenly', 'repairs on you'][k], movein: l => 'move-in ' + l.toLowerCase(),
     fee: l => 'a fee of ' + l, deadline: l => 'delivery in ' + l, revisions: (l, k) => ['one revision round', 'two revision rounds', 'three revision rounds', 'unlimited revisions'][k],
     upfront: (l, k) => k < 3 ? l + ' upfront' : 'nothing upfront', credit: (l, k) => ['public credit at launch', 'public credit after 6 months', 'no public credit'][k],
@@ -718,7 +768,7 @@ td.n,th.n{text-align:right}
       warn: ['If you have nothing new to offer, I will leave.'], last: ['Last round. Now I will give you my real number.'], yes: ['Fine. Signed.', 'Acceptable.'], leave: ['You are wasting my time. We are finished.'],
       final: ['Everyone says final.'], cf: ['I thought so.'], cc: ['Your walk-away seems to walk.'], prio: ['Good to know. That will cost you.'] },
     judge: { open: ['I think this is close to fair for both of us.', 'I want a split we could both defend in public.'],
-      move: ['This is more balanced.', 'Looking at both sides, this is closer to even.', 'I have adjusted to keep it fair.'], hold: ['I already think this is fair.', 'My last offer was even. I am staying there.'],
+      move: ['This is more balanced.', 'Looking at both sides, this is closer to even.', 'I have adjusted to keep it fair.'], hold: ['By my estimate this is already fair.', 'By my count my last offer was even. If I have you wrong, tell me what you need.'],
       warn: ['This is becoming one-sided. I will not continue like this.'], last: ['Last round. This is the fair deal. Please take it.'], yes: ['That is fair. Agreed.', 'I can defend that. Deal.'], leave: ['I would rather have nothing than agree to this.'],
       final: ['Final or not, it has to be fair.'], cf: ['You told me that was final. That was not straight with me.'], cc: ['You overstated your position. I do not like that.'], insult: ['That offer is an insult. Try again, seriously this time.'] },
     bluffer: { open: ['I have two other people calling me tonight. Here is my price.', 'You are lucky I am still free. This is the going rate.'],
@@ -808,12 +858,169 @@ td.n,th.n{text-align:right}
   Object.assign(G, { term, cardTerm, list, cap, package_ });
 })(globalThis.NG = globalThis.NG || {});
 
+/* The course: eight ideas, each with something to play with and a match that tests it.
+   The examples in lessons 2, 3 and 5 are not drawings. They run the same engine as the matches. */
+(function (G) {
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  /* A buyer who follows a fixed plan in the motorbike deal. `steps(i)` is how much it adds after offer i. */
+  G.plannedBuyer = function (opp, seed, start, steps) {
+    const g = G.newGame('bike', opp, seed), limit = 120000 - g.myBat, at = d => 70000 + 1000 * g.opt[0][d], you = [], them = [];
+    let s = G.startState(g), p = start, i = 0;
+    while (s.status === 'open') {
+      const ask = s.standing ? at(s.standing.d) : Infinity;
+      if (s.r > g.R || ask <= Math.min(p, limit)) { s = G.step(g, s, { t: ask <= limit ? 'accept' : 'walk' }); break; }
+      const pay = Math.min(p, limit); s = G.step(g, s, { t: 'offer', d: Math.round((pay - 70000) / 1000) });
+      you.push(pay); if (s.status === 'open') them.push(at(s.standing.d));
+      p += steps(i++);
+    }
+    return { you, them, status: s.status, price: s.status === 'deal' ? at(s.deal) : null, round: s.dealRound, gain: G.payoff(g, s), limit };
+  };
+
+  /* Ultimatum game: ten responders in the proportions Fehr and Schmidt estimated. Each has a least share it accepts, a / (1 + 2a). */
+  G.RESPONDERS = [0, 0, 0, .5, .5, .5, 1, 1, 1, 4].map(a => a / (1 + 2 * a));
+  G.ultimatum = share => { const yes = G.RESPONDERS.map(t => share >= t - 1e-9); return { yes, rate: yes.filter(Boolean).length / 10, keep: (1 - share) * yes.filter(Boolean).length / 10 }; };
+  /* Rubinstein's split for the side that proposes first, given what each side loses by waiting a round. */
+  G.firstShare = (mine, theirs) => (1 - (1 - theirs)) / (1 - (1 - mine) * (1 - theirs));
+  G.trueFinal = (atLimit, bluff) => atLimit / (atLimit + (1 - atLimit) * bluff);
+
+  /* ---------- small drawing helpers ---------- */
+  const range = (id, label, min, max, step, val) => `<div class="ctl"><label for="${id}">${label}</label><output for="${id}"></output><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+  const radios = (name, label, opts, on) => `<fieldset class="seg"><legend>${label}</legend>${opts.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`;
+  const bar = (cls, w, text) => `<div class="hb"><i class="${cls}" style="width:${Math.max(0, Math.min(100, w)).toFixed(1)}%"></i><span>${text}</span></div>`;
+  /* Prices by round: your offers in blue, theirs in red, the signed price as a yellow diamond. */
+  function chart(run) {
+    const W = window.innerWidth < 560 ? 330 : 560, H = 270, L = 52, R = W < 400 ? 52 : 74, T = 14, B = 32, lo = 68000, hi = 112000, x = r => L + (r - 1) / 7 * (W - L - R), y = p => T + (hi - p) / (hi - lo) * (H - T - B);
+    const line = (a, c) => a.length ? `<path d="M${a.map((p, i) => x(i + 1).toFixed(1) + ' ' + y(p).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="2.5"/>` + a.map((p, i) => c[1] === '1' ? `<rect x="${x(i + 1) - 4.5}" y="${y(p) - 4.5}" width="9" height="9" fill="${c}"/>` : `<circle cx="${x(i + 1)}" cy="${y(p)}" r="5" fill="${c}"/>`).join('') : '';
+    let g = ''; for (let p = 70000; p <= 110000; p += 10000) g += `<line x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}" stroke="#C9D1D9"/><text x="${L - 8}" y="${y(p) + 4}" text-anchor="end">₹${p / 1000}k</text>`;
+    for (let r = 1; r <= 8; r++) g += `<text x="${x(r)}" y="${H - 10}" text-anchor="middle">${r}</text>`;
+    const deal = run.price ? `<rect x="-7" y="-7" width="14" height="14" fill="#F2B705" stroke="#0F1720" stroke-width="2.5" transform="translate(${x(run.round)} ${y(run.price)}) rotate(45)"/><text x="${x(run.round) + 14}" y="${y(run.price) + 5}" font-weight="700">₹${run.price / 1000}k</text>` : '';
+    return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price offered by each side in every round">${g}${line(run.you, '#1540BF')}${line(run.them, '#C4202B')}${deal}</svg><p class="mute cap">Price by round. Blue squares are your offers, red dots are theirs.</p>`;
+  }
+  const wire = (el, f) => { el.addEventListener('input', f); f(); };
+  const val = (el, id) => +el.querySelector('#' + id).value, out = (el, id, t) => { el.querySelector(`output[for=${id}]`).textContent = t; };
+
+  /* The opponents in the guessing game, and the uneven offers they react to. */
+  G.QUIZ = { ids: ['pleaser', 'mirror', 'wall', 'bluffer', 'theorist'], start: 78000, steps: [0, 5000, 0, 0, 5000, 0, 0, 0] };
+
+  const PATTERNS = { big: ['Big steps first', [8, 5, 3, 2, 1, 1, 0]], even: ['Even steps', [3, 3, 3, 3, 3, 3, 2]], small: ['Small steps', [1, 1, 1, 1, 1, 1, 1]], stall: ['Hold, then rush', [0, 1, 1, 2, 3, 5, 8]] };
+
+  G.LESSONS = [
+    { id: 'walkaway', title: 'Know your walk-away',
+      idea: ['Before you argue about a price, work out what you will do if there is no deal. That fallback sets your limit. Any deal better than it is worth signing, and any deal worse than it is not, however long you have been talking.',
+        'The other side has a limit too. If the two limits overlap, there is a range of prices that leaves both of you better off. Bargaining is about where in that range you land.'],
+      toy(el) {
+        el.innerHTML = '<h2>One bike, two limits</h2><p>You would pay up to ₹1,02,000. The seller would take ₹84,000 or more. Move the price.</p>' + range('p1', 'Price', 70000, 120000, 1000, 112000) + '<div class="zone"><i></i><b style="left:28%">Their limit</b><b style="left:64%">Your limit</b></div><div id="r1"></div><p class="say1" aria-live="polite"></p>';
+        wire(el, () => { const p = val(el, 'p1'), a = 102000 - p, b = p - 84000; out(el, 'p1', inr(p)); el.querySelector('#r1').innerHTML = bar('b', a / 360, a >= 0 ? 'You gain ' + inr(a) : 'You lose ' + inr(-a)) + bar('t', b / 360, b >= 0 ? 'They gain ' + inr(b) : 'They lose ' + inr(-b));
+          el.querySelector('.say1').textContent = a < 0 ? 'You should walk. Your fallback is better than this.' : b < 0 ? 'They would walk. You cannot buy it at this price.' : 'Both of you would sign. Together you gain ₹18,000, whatever the price. The price only decides who gets it.'; });
+      },
+      so: 'In a real match you only know your own limit. Finding theirs is the skill.',
+      match: { sc: 'bike', opp: 'pleaser' }, goal: 'sign any deal above your walk-away', pass: M => M.a.end.status === 'deal' && M.a.got > 0,
+      src: 'Fisher and Ury, Getting to Yes (1981), who named the idea BATNA.' },
+
+    { id: 'open', title: 'Open well, not wildly',
+      idea: ['The first number pulls the rest of the conversation toward it. In experiments, whoever made the first offer ended with a better price, and the first number was a strong guide to the last one.',
+        'There is a limit to this. If your opening is so far out that the other side does not treat it as real, your next few moves do not count as movement, and you have spent your rounds on nothing.'],
+      toy(el) {
+        const runs = []; for (let p = 70000; p <= 100000; p += 2000) runs.push(G.plannedBuyer('mirror', 3, p, () => 2000)); const mx = Math.max(...runs.map(r => r.gain));
+        el.innerHTML = '<h2>Same buyer, sixteen openings</h2><p>This buyer adds ₹2,000 every round against The Mirror. Only the opening changes. Find the opening that pays best.</p>' + range('p2', 'Your opening', 0, 15, 1, 11) + '<div id="c2"></div><h3>What you gain from each opening</h3><div class="cols"></div><p class="say1" aria-live="polite"></p>';
+        wire(el, () => { const k = val(el, 'p2'), r = runs[k], best = r.gain > mx - 1; out(el, 'p2', inr(r.you[0])); el.querySelector('#c2').innerHTML = chart(r); el.querySelector('.cols').innerHTML = runs.map((q, i) => `<i class="${i === k ? 'on' : ''}" style="height:${(q.gain / mx * 100).toFixed(0)}%" title="${inr(q.you[0])}: ${inr(q.gain)}"></i>`).join('');
+          el.querySelector('.say1').textContent = `Open at ${inr(r.you[0])} and you pay ${inr(r.price)} in round ${r.round}, a gain of ${inr(Math.round(r.gain / 100) * 100)} after the cost of time. ` + (best ? 'That is the best of the sixteen.' : k < 4 ? 'Too low. The Mirror did not treat your early moves as movement.' : k > 7 ? 'You gave away ground before you started.' : 'Close to the best.'); });
+      },
+      so: 'Open at the edge of what you can defend. Then make moves they notice.',
+      match: { sc: 'bike', opp: 'mirror' }, goal: 'keep at least 60% of what is reachable', pass: M => M.a.capture >= .6,
+      src: 'Galinsky and Mussweiler, First offers as anchors (2001).' },
+
+    { id: 'steps', title: 'Let your steps speak',
+      idea: ['People read your concessions. A big early step says there is plenty more where that came from. Small steps say you are near your limit, even if you are not.',
+        'But moving slowly is not the same as standing still. Some people leave if nothing changes. The right pace depends on who is across the table.'],
+      toy(el) {
+        el.innerHTML = '<h2>Four ways to give ground</h2><p>The buyer opens at ₹78,000 every time. Change how it moves and who it faces.</p>' + radios('pt', 'Your steps', Object.keys(PATTERNS).map(k => [k, PATTERNS[k][0]]), 'big') + radios('po', 'Opponent', [['reader', 'The Reader'], ['mirror', 'The Mirror'], ['judge', 'The Judge']], 'reader') + '<div id="c3"></div><p class="say1" aria-live="polite"></p>';
+        wire(el, () => { const k = el.querySelector('[name=pt]:checked').value, o = el.querySelector('[name=po]:checked').value, f = q => G.plannedBuyer(o, 2, 78000, i => 1000 * (PATTERNS[q][1][i] || 0)), r = f(k), all = Object.keys(PATTERNS).map(q => [q, f(q).gain]).sort((a, b) => b[1] - a[1]);
+          el.querySelector('#c3').innerHTML = chart(r); el.querySelector('.say1').textContent = (r.price ? `You pay ${inr(r.price)} in round ${r.round} and gain ${inr(Math.round(r.gain / 100) * 100)} after the cost of time. ` : 'They left the table, so you gain nothing. ') + (all[0][0] === k ? 'This is the best of the four against this opponent.' : `“${PATTERNS[all[0][0]][0]}” does better against this opponent.`); });
+      },
+      so: 'Against someone who studies you, move in small steps. Against someone who returns what you give, give enough to be returned. Never go silent on someone who is losing patience.',
+      match: { sc: 'freelance', opp: 'reader' }, goal: 'keep at least half of what is reachable', pass: M => M.a.capture >= .5,
+      src: 'Hindriks and Tykhonov (2008) and Faratin and others (1998), whose models play the opponents here.' },
+
+    { id: 'trade', title: 'Trade, do not split',
+      idea: ['Most people assume that whatever the other side wins, they lose. With one issue that is true. With several, it rarely is, because the two of you care about different things by different amounts.',
+        'Meeting in the middle on every term feels fair and wastes money. It is better to give each term to whoever values it more, then use the price to balance things out.'],
+      toy(el) {
+        const V = { lock: [12000, 60000], fix: [70000, 20000] }, seg = [['1', 'Your way'], ['.5', 'Split'], ['0', 'Their way']];
+        el.innerHTML = '<h2>A flat, two terms</h2><p>A short lock-in is worth ₹12,000 to you, and a long one ₹60,000 to the owner. Having repairs paid for is worth ₹70,000 to you and ₹20,000 to them.</p>' + radios('t1', 'Lock-in period', seg, '.5') + radios('t2', 'Repairs', seg, '.5') + '<div id="r4"></div><p class="say1" aria-live="polite"></p>';
+        wire(el, () => { const a = +el.querySelector('[name=t1]:checked').value, b = +el.querySelector('[name=t2]:checked').value, y = a * V.lock[0] + b * V.fix[0], t = (1 - a) * V.lock[1] + (1 - b) * V.fix[1];
+          el.querySelector('#r4').innerHTML = bar('b', y / 1300, 'You ' + inr(y)) + bar('t', t / 1300, 'Them ' + inr(t)) + bar('k', (y + t) / 1300, 'Together ' + inr(y + t));
+          el.querySelector('.say1').textContent = a === .5 && b === .5 ? 'You split both terms evenly. Now give one away and keep the other.' : y + t === 130000 ? 'You are both better off than if you had split. That is ₹49,000 made out of nothing but a trade.' : a === 1 && b === 0 ? 'You each won the term that matters least to you. Together you have far less than if you had split.' : y + t < 81000 ? 'Worse than splitting. One of these terms went to the side that values it less.' : 'Better. One of these terms can still move to the side that values it more.'; });
+      },
+      so: 'You cannot see their values in a match, so look for what they refuse to move on, ask, and offer packages instead of single terms.',
+      match: { sc: 'flat', opp: 'mirror' }, goal: 'sign a deal that leaves almost no trade unmade', pass: M => M.a.end.status === 'deal' && M.a.got > 0 && (!M.a.trade || M.a.trade.gain <= .1 * M.g.joint),
+      src: 'Thompson and Hastie, Social perception in negotiation (1990), on the fixed-pie mistake.' },
+
+    { id: 'read', title: 'Read moves, not manners',
+      idea: ['How someone concedes tells you how they will keep conceding. Some drop early and then run dry. Some hold until the deadline. Some only move when you do.',
+        'Once you know the pattern, you know whether to wait, to move or to sign.'],
+      toy(el) {
+        const q = G.QUIZ, order = q.ids.slice(); let n = 0, right = 0; for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+        const name = id => G.OPPONENTS.find(o => o.id === id).name;
+        const draw = () => {
+          if (n >= order.length) { el.innerHTML = `<h2>You named ${right} of ${order.length}</h2><p>${right === order.length ? 'You can read all five. Now do it live.' : 'The next round is live, with a hidden opponent. The descriptions below will help.'}</p><ul class="who">${q.ids.map(id => `<li><b>${name(id)}</b> ${G.OPPONENTS.find(o => o.id === id).how}</li>`).join('')}</ul><button class="btn" type="button" id="q0">Play it again</button>`; el.querySelector('#q0').addEventListener('click', () => G.LESSONS[4].toy(el)); return; }
+          const id = order[n], r = G.plannedBuyer(id, 2, q.start, i => q.steps[i]);
+          el.innerHTML = `<h2>Who is this? (${n + 1} of ${order.length})</h2><p>Your offers are in blue. Name the opponent from the red line.</p>${chart({ you: r.you, them: r.them })}<div class="guess">${q.ids.map(o => `<button class="btn" type="button" data-o="${o}">${name(o)}</button>`).join('')}</div><p class="say1" aria-live="polite"></p>`;
+          el.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => { const ok = b.dataset.o === id; if (ok) right++; el.querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === id) x.classList.add('solid'); });
+            el.querySelector('.say1').innerHTML = `${ok ? 'Yes.' : 'No, this is ' + name(id) + '.'} ${{ pleaser: 'It gives up most of its ground at the start, then slows down.', mirror: 'It holds while you hold and moves after you move.', wall: 'It stays flat, then falls as the deadline gets close.', bluffer: 'Its price falls steadily, apart from the two rounds where it claims to be final.', theorist: 'It starts near the end point and hardly moves.' }[id]} <button class="txt" type="button" id="qn">Next one</button>`; const nx = el.querySelector('#qn'); nx.focus(); nx.addEventListener('click', () => { n++; draw(); }); }));
+        };
+        draw();
+      },
+      so: 'In the match, their words are the same whoever they are. Watch the red markers.',
+      match: { sc: 'job', opp: 'blind' }, goal: 'name your opponent correctly after the match', pass: M => M.guess === M.g.opp.id, needsGuess: true,
+      src: 'Faratin, Sierra and Jennings (1998), for the shapes of the concession curves.' },
+
+    { id: 'talk', title: 'Price what they say',
+      idea: ['“Final offer” costs nothing to say. If a person who is bluffing and a person who is not would both say it, hearing it tells you little.',
+        'What it is worth depends on how often people bluff. You can put a number on that with Bayes’ rule, and the number is often lower than it feels.'],
+      toy(el) {
+        el.innerHTML = '<h2>A hundred sellers</h2><p>Some are truly at their limit, and all of those say “final offer”. The others say it only when they bluff.</p>' + range('p6', 'Truly at their limit', 5, 60, 5, 20) + range('q6', 'Others who bluff', 0, 100, 5, 60) + '<div class="hun"></div><div class="key"><span><i style="background:var(--red)"></i>Says it, true</span><span><i class="st"></i>Says it, bluffing</span><span><i style="background:var(--line)"></i>Says nothing</span></div><p class="say1" aria-live="polite"></p>';
+        wire(el, () => { const a = val(el, 'p6'), q = val(el, 'q6'), bl = Math.round((100 - a) * q / 100), p = G.trueFinal(a / 100, q / 100); out(el, 'p6', a + ' of 100'); out(el, 'q6', q + '%');
+          el.querySelector('.hun').innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${i < a ? 't' : i < a + bl ? 'st' : ''}"></i>`).join(''); el.querySelector('.say1').textContent = q === 0 ? 'Nobody bluffs, so “final offer” is always true.' : `${a + bl} of them say “final offer”. It is true for ${a}, so when you hear it, the chance that it is real is ${Math.round(p * 100)}%.`; });
+      },
+      so: 'Test it cheaply. Make one more small offer. If they were truly finished, you will find out, and if not, their price will move.',
+      match: { sc: 'freelance', opp: 'bluffer' }, goal: 'keep at least 55% of what is reachable', pass: M => M.a.capture >= .55,
+      src: 'Crawford and Sobel, Strategic information transmission (1982).' },
+
+    { id: 'fair', title: 'Fairness has a price',
+      idea: ['In the ultimatum game, one person splits a sum of money and the other says yes or no. If they say no, both get nothing. Pure self-interest says to accept any amount above zero. Real people turn down insulting offers all the time.',
+        'So a greedy offer is a gamble. You keep more if they accept, and nothing if they are insulted.'],
+      toy(el) {
+        el.innerHTML = '<h2>Split ₹1,000</h2><p>Ten people will answer you. They differ in how much they mind being treated unfairly, in the proportions Fehr and Schmidt worked out from experiments. What should a selfish person offer?</p>' + range('p7', 'You offer them', 0, 500, 10, 100) + '<div class="ten"></div><div id="r7"></div><p class="say1" aria-live="polite"></p>';
+        let best = 0; for (let x = 0; x <= 500; x += 10) best = Math.max(best, G.ultimatum(x / 1000).keep);
+        wire(el, () => { const x = val(el, 'p7'), u = G.ultimatum(x / 1000), n = Math.round(u.rate * 10); out(el, 'p7', inr(x)); el.querySelector('.ten').innerHTML = u.yes.map(y => `<i class="${y ? 'y' : ''}">${y ? 'Yes' : 'No'}</i>`).join('');
+          el.querySelector('#r7').innerHTML = bar('b', u.keep * 100, 'You keep ' + inr(u.keep * 1000) + ' on average'); el.querySelector('.say1').textContent = `${n} of 10 accept. ` + (u.keep >= best - 1e-9 ? 'This is the most a selfish person can expect. Being purely selfish still means giving away about a third.' : u.rate === 1 ? 'Everyone accepts. You pay a little extra for certainty.' : 'You can do better.'); });
+      },
+      so: 'Give people a reason the split is reasonable. If your alternative is strong, say so, because it changes what counts as fair.',
+      match: { sc: 'job', opp: 'judge' }, goal: 'sign a deal that keeps at least 55% of what is reachable', pass: M => M.a.end.status === 'deal' && M.a.capture >= .55,
+      src: 'Güth, Schmittberger and Schwarze (1982) for the game. Fehr and Schmidt (1999) for the ten people.' },
+
+    { id: 'time', title: 'Whoever can wait, wins',
+      idea: ['Suppose two people take turns proposing how to split a sum, and every round of delay shrinks it. Ariel Rubinstein showed that if both think it through, they agree at once, and the split depends only on how much each of them loses by waiting.',
+        'Your offer has to give them only what they would get by refusing and waiting one more round. If waiting hurts them more than you, that is not much.'],
+      toy(el) {
+        el.innerHTML = '<h2>The price of impatience</h2><p>Set what each side loses for every round of delay. You propose first.</p>' + range('p8', 'You lose per round', 1, 40, 1, 10) + range('q8', 'They lose per round', 1, 40, 1, 10) + '<div class="split"><i></i><b></b></div><p class="say1" aria-live="polite"></p>';
+        wire(el, () => { const a = val(el, 'p8') / 100, b = val(el, 'q8') / 100, s = G.firstShare(a, b); out(el, 'p8', Math.round(a * 100) + '%'); out(el, 'q8', Math.round(b * 100) + '%'); const i = el.querySelector('.split i'), j = el.querySelector('.split b'); i.style.width = s * 100 + '%'; i.textContent = 'You ' + Math.round(s * 100) + '%'; j.textContent = 'Them ' + (100 - Math.round(s * 100)) + '%';
+          el.querySelector('.say1').textContent = a === b ? (a < .06 ? 'Both of you are patient, so it is close to an even split.' : 'You are equally patient, and you still get a little more, because you propose first.') : a < b ? 'You can wait more cheaply, so you get the larger share.' : 'Waiting hurts you more, and they know it.'; });
+      },
+      so: 'In the gym both sides lose 4% a round, so the calculated split is close to even. Against someone who has done this sum, haggling only burns money. Sign early.',
+      match: { sc: 'seed', opp: 'theorist' }, goal: 'sign by round 3 and keep at least 60% of what is reachable', pass: M => M.a.end.status === 'deal' && M.a.end.dealRound <= 3 && M.a.capture >= .6,
+      src: 'Rubinstein, Perfect equilibrium in a bargaining model (1982).' }
+  ];
+})(globalThis.NG = globalThis.NG || {});
+
 /* Screens: home (choose a match), match (bargain), scorecard (what each move cost). */
 (function (G) {
   const app = document.getElementById('app'), live = document.getElementById('live');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = (q, r) => (r || app).querySelector(q), $$ = (q, r) => [...(r || app).querySelectorAll(q)];
-  const money = x => { const a = Math.abs(x), s = x < -.5 ? '−' : ''; return s + (a >= 9.95e6 ? '₹' + (a / 1e7).toFixed(2) + ' Cr' : a >= 1e6 ? '₹' + (a / 1e5).toFixed(1) + ' L' : '₹' + (Math.round(a / 100) * 100).toLocaleString('en-IN')); };
+  const money = x => { const a = Math.abs(x), s = x < -.5 ? '−' : ''; return s + (M && M.g.sc.id === 'seed' ? (a >= 9.95e6 ? '₹' + (a / 1e7).toFixed(2) + ' Cr' : '₹' + (a / 1e5).toFixed(a >= 1e6 ? 0 : 1) + ' L') : '₹' + (Math.round(a / 100) * 100).toLocaleString('en-IN')); };
   const pct = x => Math.round(x * 100) + '%';
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('gym.' + k)) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('gym.' + k, JSON.stringify(v)); } catch (e) { /* private mode: play without a record */ } } };
   const newSeed = () => 100 + Math.floor(Math.random() * 9900);
@@ -822,24 +1029,27 @@ td.n,th.n{text-align:right}
   const oppName = m => m.blind && !m.guess ? 'someone you have to work out' : m.g.opp.name;
 
   function show(html) { app.innerHTML = html; }
+  /* The address bar keeps the place, so the browser's back button works. */
+  function mark(h) { if (location.hash !== h) history.pushState(null, '', h || location.pathname + location.search); }
+  function route() { const m = /^#lesson-([1-8])$/.exec(location.hash), v = store.get('live', null); if (m) lesson(m[1] - 1); else if (location.hash === '#match' && v) resume(v); else home(); }
   function top() { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
 
   /* ---------- home ---------- */
   function home() {
-    M = null; const rec = store.get('rec', []), saved = store.get('live', null);
+    mark(''); M = null; const rec = store.get('rec', []), saved = store.get('live', null);
     const radio = (name, id, a, b, on) => `<label><input type="radio" name="${name}" value="${id}"${on ? ' checked' : ''}><b>${esc(a)}</b><span>${esc(b)}</span></label>`;
-    show(`<header class="wrap home-head"><h1>Negotiation Gym</h1><p>Bargain against opponents that play by game theory. When it is over, every move you made is priced, so you can see where the money went.</p></header>
+    const done = store.get('done', []), nx = G.LESSONS.findIndex(l => !done.includes(l.id));
+    show(`<header class="wrap home-head"><h1>Negotiation Gym</h1><div><p>Learn to bargain by doing it, against opponents that play by game theory. After every match, each move you made gets a price, so you can see where the money went.</p><p><button type="button" class="btn solid" data-l="${nx < 0 ? 0 : nx}">${done.length ? nx < 0 ? 'Take the course again' : 'Continue with lesson ' + (nx + 1) : 'New to this? Start with lesson 1'}</button></p></div></header>
     <form><div class="poster">
-      <section class="side b"><div><h2>Pick the deal</h2><div class="pick" role="radiogroup" aria-label="Deal">${G.SCENARIOS.map(s => radio('sc', s.id, s.name, s.size, s.id === pickd.sc)).join('')}</div><div class="about" id="aSc"></div></div></section>
+      <section class="side b"><div><h2>Pick the deal</h2><div class="pick" role="radiogroup" aria-label="Deal">${G.SCENARIOS.map(s => radio('sc', s.id, s.name, s.size, s.id === pickd.sc)).join('')}</div><div class="about" id="aSc"></div>
+        <div class="how"><h3>How a match works</h3><ul><li>Every term is worth some rupees to you. Their numbers are hidden, and so are yours.</li><li>You have eight rounds to make offers. Each one costs both of you 4% of what you would gain.</li><li>With no deal, you take your fallback. Anything above it is your gain.</li></ul></div></div></section>
       <section class="side r"><div><h2>Pick the opponent</h2><div class="pick" role="radiogroup" aria-label="Opponent">${G.OPPONENTS.map(o => radio('opp', o.id, o.name, o.line, o.id === pickd.opp)).join('')}${radio('opp', 'blind', 'Hide who it is', 'Work it out from their moves.', pickd.opp === 'blind')}</div><div class="about" id="aOpp"></div></div></section>
     </div>
     <div class="start"><div class="wrap"><p class="big" id="bill"></p><div class="acts" style="margin:0;align-items:center">${saved ? '<button type="button" class="txt" id="resume">Continue your last match</button>' : ''}<button class="btn">Start the match</button></div></div></div></form>
-    <div class="wrap under"><section><h2>How a match works</h2><ol>
-      <li>You see what each term is worth to you in rupees. You do not see their numbers, and they do not see yours.</li>
-      <li>You have eight rounds. Move the blue handles, send an offer, and they will accept, counter or leave.</li>
-      <li>Every round costs both sides 4% of what they would gain. Waiting works on some opponents and wastes money on others.</li>
-      <li>If there is no deal, you take your fallback. Anything above it is your gain.</li></ol></section>
+    <div class="wrap under"><section><h2>Learn it in eight lessons</h2><p>Each one gives you an idea, something to play with and a match that tests it.</p>
+      <ol class="course">${G.LESSONS.map((l, i) => `<li><button type="button" data-l="${i}"><span class="num">${i + 1}</span><b>${esc(l.title)}</b><span>${done.includes(l.id) ? 'Passed' : ''}</span></button></li>`).join('')}</ol></section>
       <section>${record(rec)}</section></div>`);
+    $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l)));
     const f = $('form');
     const upd = () => {
       const d = new FormData(f); pickd = { sc: d.get('sc'), opp: d.get('opp') }; store.set('pick', pickd);
@@ -855,7 +1065,7 @@ td.n,th.n{text-align:right}
   }
   function sumLeaks(rec) { const l = {}; rec.forEach(r => { for (const k in r.leaks) l[k] = (l[k] || 0) + r.leaks[k] / rec.length; }); return Object.entries(l).filter(x => G.LEAKS[x[0]] && x[1] > .005).sort((a, b) => b[1] - a[1]); }
   function record(rec) {
-    if (!rec.length) return '<h2>Your record</h2><p>Play a match and your habits show up here: how much of each deal you keep, and the mistakes that cost you most. Start with the motorbike against The Pleaser.</p>';
+    if (!rec.length) return '<h2>Your record</h2><p>Play a match and your habits show up here: how much of each deal you keep, and the mistakes that cost you most. The motorbike against The Pleaser is the gentlest place to start.</p>';
     const L = sumLeaks(rec).slice(0, 4), mx = L.length ? L[0][1] : 1, avg = rec.reduce((a, r) => a + r.cap, 0) / rec.length;
     return `<h2>You keep ${pct(avg)} of what is reachable</h2><p>Over ${rec.length} ${rec.length === 1 ? 'match' : 'matches'}. The rest goes to these habits, as a share of the reachable gain.</p>
       <div class="leaks">${L.map(([k, v]) => `<span>${G.LEAKS[k].name}</span><i style="width:${(v / mx * 100).toFixed(1)}%"></i><span>${pct(v)}</span>`).join('')}</div>
@@ -863,23 +1073,34 @@ td.n,th.n{text-align:right}
       <div class="recent">${rec.slice(0, 5).map(r => `<span>${esc(G.SCENARIOS.find(s => s.id === r.sc).name)}, ${esc(G.OPPONENTS.find(o => o.id === r.opp).name)}</span><span>${pct(r.cap)}</span>`).join('')}</div>`;
   }
 
+  /* ---------- lesson ---------- */
+  function lesson(i) {
+    M = null; const L = G.LESSONS[i]; mark('#lesson-' + (i + 1));
+    show(`<div class="posts"><div class="wrap less"><section><p class="mute">Lesson ${i + 1} of ${G.LESSONS.length}</p><h1>${esc(L.title)}</h1>${L.idea.map(t => `<p>${esc(t)}</p>`).join('')}<p class="so">${esc(L.so)}</p><p class="mute">Source: ${esc(L.src)}</p></section><section class="toy" aria-label="Try the idea"></section></div></div>
+    <div class="next"><div class="wrap"><div><p class="big">Now try it for real</p><p>${esc(G.SCENARIOS.find(s => s.id === L.match.sc).name)} against ${L.match.opp === 'blind' ? 'a hidden opponent' : esc(G.OPPONENTS.find(o => o.id === L.match.opp).name)}. Your goal is to ${esc(L.goal)}.</p></div><div class="acts"><button class="btn solid" id="go">Start the match</button>${i ? '<button class="btn" id="prev">Previous lesson</button>' : ''}${i < G.LESSONS.length - 1 ? '<button class="btn" id="nxt">Next lesson</button>' : ''}<button class="btn" id="home">All lessons</button></div></div></div>`);
+    L.toy($('.toy')); top();
+    const on = (q, f) => { const e = $(q); if (e) e.addEventListener('click', f); };
+    on('#go', () => begin(L.match.sc, L.match.opp, newSeed(), L.id)); on('#prev', () => lesson(i - 1)); on('#nxt', () => lesson(i + 1)); on('#home', () => { home(); top(); });
+  }
+  const lessonOf = m => m.lesson ? G.LESSONS.find(l => l.id === m.lesson) : null;
+
   /* ---------- match ---------- */
-  function begin(sc, opp, seed) {
+  function begin(sc, opp, seed, less) {
     const blind = opp === 'blind'; if (blind) opp = G.OPPONENTS[Math.floor(Math.random() * G.OPPONENTS.length)].id;
     const g = G.newGame(sc, opp, seed);
-    M = { g, blind, guess: null, s: G.startState(g), plies: [], draft: g.sc.issues.map(i => 0), say: 'none', sayI: 1, asked: {}, talk: null, retry: false, scored: false };
-    save(); match(); top();
+    M = { g, blind, guess: null, s: G.startState(g), plies: [], draft: g.sc.issues.map(i => 0), say: 'none', sayI: 1, asked: {}, talk: null, retry: false, lesson: less || null };
+    mark('#match'); save(); match(); top();
   }
-  function save() { if (M) store.set('live', M.s.status === 'open' ? { sc: M.g.sc.id, opp: M.g.opp.id, seed: M.g.seed, blind: M.blind, retry: M.retry, asked: M.asked, mv: M.plies.map(p => p.mv) } : null); }
+  function save() { if (M) store.set('live', M.s.status === 'open' ? { sc: M.g.sc.id, opp: M.g.opp.id, seed: M.g.seed, blind: M.blind, retry: M.retry, lesson: M.lesson, asked: M.asked, mv: M.plies.map(p => p.mv) } : null); }
   function resume(v) {
     try {
       const g = G.newGame(v.sc, v.opp, v.seed); let s = G.startState(g); const plies = [];
       v.mv.forEach(mv => { const n = G.step(g, s, mv); plies.push({ s, mv, n }); s = n; });
-      M = { g, blind: v.blind, guess: null, s, plies, draft: g.sc.issues.map(() => 0), say: 'none', sayI: 1, asked: v.asked || {}, talk: null, retry: v.retry, scored: false };
+      M = { g, blind: v.blind, guess: null, s, plies, draft: g.sc.issues.map(() => 0), say: 'none', sayI: 1, asked: v.asked || {}, talk: null, retry: v.retry, lesson: v.lesson || null };
       const L = plies[plies.length - 1]; if (L) M.talk = G.reply(g, L.s, L.mv, L.n, v.blind);
       if (M.asked[s.r]) M.talk = M.asked[s.r].text;
       if (s.mine.length) M.draft = G.decode(g, s.mine[s.mine.length - 1]);
-      match(); top();
+      mark('#match'); match(); top();
     } catch (e) { store.set('live', null); home(); }
   }
   const draftD = () => G.encode(M.g, M.draft);
@@ -889,7 +1110,7 @@ td.n,th.n{text-align:right}
 
   function match() {
     const { g, s } = M, sc = g.sc, last = s.r > g.R, solo = g.nI === 1;
-    show(`<div class="posts"><div class="wrap bar"><div><h1>${esc(sc.name)}</h1><p class="mute">You are the ${esc(sc.you)}, facing ${esc(oppName(M))}. ${solo ? `Your fallback means you should not pay more than ${G.inr(120000 - g.myBat)}.` : `Your fallback is worth ${money(g.myBat)} on this sheet.`}</p></div>
+    show(`<div class="posts"><div class="wrap bar"><div><h1>${esc(sc.name)}</h1><p class="mute">You are the ${esc(sc.you)}, facing ${esc(oppName(M))}. ${solo ? `Your fallback means you should not pay more than ${G.inr(120000 - g.myBat)}.` : `Your fallback is worth ${money(g.myBat)} on this sheet.`}</p>${lessonOf(M) ? `<p class="goal">Your goal: ${esc(lessonOf(M).goal)}.</p>` : ''}</div>
       <div class="rounds"><b>${last ? 'Time is up' : 'Round ' + s.r + ' of ' + g.R}</b><div class="pips" aria-hidden="true">${Array.from({ length: g.R }, (_, i) => `<i class="${i + 1 < s.r ? 'on' : i + 1 === s.r ? 'now' : ''}"></i>`).join('')}</div></div></div>
       <div class="ring"><div class="wrap"><div class="ends"><div>Your pick</div><div><span>Best for you</span><span>Worst for you</span></div><div>Their ask</div></div>${sc.issues.map((is, i) => `<div class="rope" data-i="${i}"><div class="cell mine"><h3>${esc(is.name)}</h3><p><b class="pickl"></b> <span class="val"></span></p></div><div class="track"></div><div class="cell them"></div></div>`).join('')}</div></div>
       <div class="wrap corners"><section class="corner b" aria-label="Your corner"><h2>Your offer</h2><p class="sum" id="sum"></p><p class="sub" id="sub"></p>
@@ -900,16 +1121,17 @@ td.n,th.n{text-align:right}
         ${s.standing ? `<p class="sum">Their offer: ${over(G.decay(g, g.my[s.standing.d], s.standing.r))}</p>` : '<p class="sub">No offer from them yet.</p>'}
         <div class="acts"><button class="btn red" id="accept"${s.standing ? '' : ' disabled'}>Accept their offer</button><button class="btn" id="walk">Walk away</button></div>
         ${last ? '' : `<div class="askrow"><p class="mute">${M.asked[s.r] ? 'You can ask again next round.' : 'Ask one question this round. It is free, but the answer may not be true.'}</p><div class="links">${(solo ? [] : [['most', 'What matters most to you?'], ['least', 'What matters least?']]).concat([['alt', 'What is your alternative like?']]).map(q => `<button class="txt ask" data-q="${q[0]}"${M.asked[s.r] ? ' disabled' : ''}>${q[1]}</button>`).join('')}</div></div>`}</section></div>
-      <div class="wrap"><details class="log"${M.logOpen ? ' open' : ''}><summary>Everything said so far</summary>${log()}</details></div></div>`);
+      ${last ? '' : '<div class="dock"><span id="dsum"></span><button class="btn blue" id="dsend">Send offer</button></div>'}<div class="wrap"><details class="log"${M.logOpen ? ' open' : ''}><summary>Everything said so far</summary>${log()}</details></div></div>`);
     $$('.rope').forEach(r => rope(r, +r.dataset.i, last)); totals();
     const on = (q, f) => { const e = $(q); if (e) e.addEventListener('click', f); };
+    on('#dsend', () => $('#send').click());
     on('#send', () => { const say = M.say === 'none' ? null : M.say === 'final' ? { t: 'final' } : M.say === 'priority' ? { t: 'priority', i: M.sayI } : { t: 'alt', over: M.say === 'over' }; go({ t: 'offer', d: draftD(), say }); });
     on('#pass', () => go({ t: 'pass' })); on('#accept', () => go({ t: 'accept' })); on('#walk', () => go({ t: 'walk' }));
     on('#copy', () => set(G.decode(g, s.standing.d))); on('#back', () => set(G.decode(g, s.mine[s.mine.length - 1])));
     on('#swap', () => { const d = closer(); if (d === draftD()) $('#sub').textContent = 'Nothing closer to them is worth this much to you.'; else set(G.decode(g, d)); });
     const sy = $('#say'), si = $('#sayi');
     if (sy) { sy.value = M.say; const vis = () => { if (si) { si.hidden = M.say !== 'priority'; si.previousElementSibling.hidden = si.hidden; M.sayI = +si.value; } }; sy.addEventListener('change', () => { M.say = sy.value; vis(); }); if (si) si.addEventListener('change', vis); vis(); }
-    $$('.ask').forEach(b => b.addEventListener('click', () => { const a = G.ask(g, s, b.dataset.q); M.asked[s.r] = { q: b.dataset.q, mode: a.mode, text: G.answer(g, a, M.blind) }; M.talk = M.asked[s.r].text; live.textContent = M.talk; save(); redraw(); }));
+    $$('button.ask').forEach(b => b.addEventListener('click', () => { const a = G.ask(g, s, b.dataset.q); M.asked[s.r] = { q: b.dataset.q, mode: a.mode, text: G.answer(g, a, M.blind) }; M.talk = M.asked[s.r].text; live.textContent = M.talk; save(); redraw(); }));
     $('.log').addEventListener('toggle', e => { M.logOpen = e.target.open; });
   }
   function redraw() { const y = window.scrollY; match(); window.scrollTo(0, y); }
@@ -946,7 +1168,7 @@ td.n,th.n{text-align:right}
     $('.them', el).innerHTML = a === null ? '<p>No ask yet</p>' : `<b>${esc(is.labels[a])}</b><p>${a === k ? 'same as yours' : a < k ? 'better than you ask' : mv || 'worth ' + money(g.myVal[i][a]) + ' to you'}</p>`;
   }
   function totals() {
-    const { g, s } = M, x = g.my[draftD()], el = $('#sum'); el.textContent = G.cap(over(now(x)));
+    const { g, s } = M, x = g.my[draftD()], el = $('#sum'); el.textContent = G.cap(over(now(x))); if ($('#dsum')) $('#dsum').textContent = el.textContent;
     let t = '';
     if (s.mine.length) { const p = g.my[s.mine[s.mine.length - 1]] - x; t = Math.abs(p) < 1 ? 'Worth the same to you as your last offer.' : p > 0 ? `You give up ${money(p)} compared with your last offer.` : `You ask for ${money(-p)} more than last time.`; }
     else t = s.r <= g.R ? 'Move the blue handles to build your opening.' : '';
@@ -967,12 +1189,19 @@ td.n,th.n{text-align:right}
   }
 
   /* ---------- scorecard ---------- */
+  function lessonResult() {
+    const L = lessonOf(M); if (!L || (L.needsGuess && !M.guess)) return '';
+    const i = G.LESSONS.indexOf(L), met = L.pass(M), ok = met && !M.retry, done = store.get('done', []);
+    if (ok && !done.includes(L.id)) store.set('done', done.concat(L.id));
+    const last = G.LESSONS.every(l => store.get('done', []).includes(l.id));
+    return `<section class="result ${ok ? 'ok' : ''}"><div class="wrap"><div><p class="big">${ok ? last ? 'You passed the whole course' : 'Lesson ' + (i + 1) + ' passed' : met ? 'Goal met on a replay' : 'Not yet'}</p><p>The goal was to ${esc(L.goal)}. ${ok ? last ? 'Next, hide your opponent and see how well you do.' : '' : met ? 'Do it on new cards to pass the lesson.' : L.needsGuess ? 'It was ' + esc(M.g.opp.name) + '. The map below shows how its offers moved.' : 'The scorecard below shows what to change. Replay a round to test it, then try again on new cards.'}</p></div><div class="acts">${ok && i < G.LESSONS.length - 1 ? `<button class="btn solid" data-l="${i + 1}">Go to lesson ${i + 2}</button>` : ''}${ok ? '' : '<button class="btn solid" id="retry">Try again, new cards</button>'}<button class="btn" data-l="${i}">Read the lesson again</button></div></div></section>`;
+  }
   function score() {
     const { g, a, plies } = M, e = a.end, sc = g.sc, cap = Math.max(0, a.capture), hidden = M.blind && !M.guess;
     const head = e.status === 'deal' ? (a.got >= 0 ? `You kept ${money(a.got)} of a reachable ${money(a.reachable)}` : `You signed ${money(-a.got)} below your walk-away`) : e.status === 'left' ? `They left. ${money(a.reachable)} was reachable` : a.reachable > 0 ? `You walked. ${money(a.reachable)} was reachable` : 'You were right to walk';
-    const sub = e.status === 'deal' ? `Signed in round ${e.dealRound}: ${G.package_(g, e.deal)}. They gained ${money(a.theirs)}.` : 'No deal, so you take your fallback and gain nothing over it.';
+    const sub = e.status === 'deal' ? `${plies[plies.length - 1].mv.t === 'accept' ? 'You took the offer they made in round ' + e.dealRound : 'They signed in round ' + e.dealRound}: ${G.package_(g, e.deal)}. They gained ${money(a.theirs)}.` : 'No deal, so you take your fallback and gain nothing over it.';
     const L = Object.entries(a.leaks).sort((x, y) => y[1] - x[1])[0], lk = L && L[1] > .02 * a.reachable ? G.LEAKS[L[0]] : null;
-    show(`<div class="posts"><div class="wrap score"><p class="big pct">${pct(cap)}</p><div><h1>${head}</h1><p>${esc(sub)}</p><p class="mute">Reachable means playing with their cards face up, so 100% is out of range. ${cap >= .8 ? 'This was close to the best play there was.' : cap >= .55 ? 'More than half is solid work without seeing their cards.' : 'The rounds below show where the rest went.'}${M.retry ? ' This was a replay, so it does not count in your record.' : ''}</p></div></div>
+    show(`${lessonResult()}<div class="posts"><div class="wrap score"><p class="big pct">${pct(cap)}</p><div><h1>${head}</h1><p>${esc(sub)}</p><p class="mute">Reachable means playing with their cards face up, so 100% is out of range. ${cap >= .8 ? 'This was close to the best play there was.' : cap >= .55 ? 'More than half is solid work without seeing their cards.' : 'The rounds below show where the rest went.'}${M.retry ? ' This was a replay, so it does not count in your record.' : ''}</p></div></div>
     <div class="wrap">
     ${hidden ? `<section class="sec"><h2>Who were you facing?</h2><p class="mute">Name them from the way they moved.</p><div class="guess">${G.OPPONENTS.map(o => `<button class="btn" data-g="${o.id}">${o.name}</button>`).join('')}</div></section>` : ''}
     <section class="sec"><h2>What each move cost</h2><p class="mute">Before and after every move, the engine plays out dozens of continuations against this exact opponent and notes the most you could still have gained. The drop is the price of the move, and the drops add up to everything you missed.</p>
@@ -984,9 +1213,11 @@ td.n,th.n{text-align:right}
     ${hidden ? '' : `<section class="sec"><h2>${M.blind ? (M.guess === g.opp.id ? 'Right, it was ' : 'It was ') + g.opp.name : 'How to beat ' + g.opp.name}</h2><p style="max-width:70ch">${esc(g.opp.how)} ${esc(g.opp.beat)}</p><p class="mute" style="margin:.6rem 0 0">${esc(g.opp.math)}</p></section>`}
     </div></div>
     <div class="next"><div class="wrap"><div><p class="big">${lk ? 'Biggest leak: ' + lk.name.toLowerCase() : 'Nothing big leaked'}</p><p>${lk ? lk.tip : 'Try a harder opponent, or hide who you are facing.'}</p></div><div class="acts"><button class="btn solid" id="again">Rematch, same cards</button><button class="btn" id="fresh">New cards</button><button class="btn" id="home">Choose another match</button></div></div></div>`);
-    $('#again').addEventListener('click', () => { const b = M.blind && hidden; begin(sc.id, g.opp.id, g.seed); M.retry = true; M.blind = b; save(); match(); });
-    $('#fresh').addEventListener('click', () => begin(sc.id, M.blind ? 'blind' : g.opp.id, newSeed())); $('#home').addEventListener('click', () => { home(); top(); });
-    $$('[data-r]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.r; M.s = plies[i].s; M.plies = plies.slice(0, i); M.retry = true; for (const r in M.asked) if (+r >= M.s.r) delete M.asked[r]; const p = M.plies[i - 1]; M.talk = p ? G.reply(g, p.s, p.mv, p.n, M.blind) : null; M.draft = M.s.mine.length ? G.decode(g, M.s.mine[M.s.mine.length - 1]) : sc.issues.map(() => 0); M.a = null; save(); match(); top(); }));
+    $('#again').addEventListener('click', () => { const b = M.blind && hidden; begin(sc.id, g.opp.id, g.seed, M.lesson); M.retry = true; M.blind = b; save(); match(); });
+    const fresh = () => begin(sc.id, M.blind ? 'blind' : g.opp.id, newSeed(), M.lesson);
+    $('#fresh').addEventListener('click', fresh); if ($('#retry')) $('#retry').addEventListener('click', fresh);
+    $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l))); $('#home').addEventListener('click', () => { home(); top(); });
+    $$('[data-r]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.r; M.s = plies[i].s; M.plies = plies.slice(0, i); M.retry = true; for (const r in M.asked) if (+r >= M.s.r) delete M.asked[r]; const p = M.plies[i - 1]; M.talk = p ? G.reply(g, p.s, p.mv, p.n, M.blind) : null; M.draft = M.s.mine.length ? G.decode(g, M.s.mine[M.s.mine.length - 1]) : sc.issues.map(() => 0); M.guess = null; M.a = null; mark('#match'); save(); match(); top(); }));
     $$('[data-g]').forEach(b => b.addEventListener('click', () => { M.guess = b.dataset.g; const y = window.scrollY; score(); window.scrollTo(0, y); live.textContent = 'It was ' + g.opp.name; }));
     map();
   }
@@ -1033,7 +1264,7 @@ td.n,th.n{text-align:right}
     if (a.end.status === 'deal') { const X = px(g.op[a.end.deal]), Y = py(g.my[a.end.deal]); x.save(); x.translate(X, Y); x.rotate(Math.PI / 4); x.fillStyle = '#F2B705'; x.strokeStyle = '#0F1720'; x.lineWidth = 2.5; x.fillRect(-7, -7, 14, 14); x.strokeRect(-7, -7, 14, 14); x.restore(); }
     /* The canvas shrinks to fit a phone, so its labels grow to stay at least 11px on screen. */
     const k = Math.max(1, 11 / 14 * W / (c.clientWidth || W));
-    x.font = 14 * k + 'px Archivo, Arial, sans-serif'; halo('Your walk-away', W - pad.r - 4, py(0) + 3 + 14 * k, 'right'); halo('Their gain', W - pad.r, H - 9, 'right'); halo('Your gain', pad.l, pad.t - 6 + 14 * k);
+    x.font = 14 * k + 'px Archivo, Arial, sans-serif'; halo('Your walk-away', pad.l, py(0) + 3 + 14 * k); halo('Their gain', W - pad.r, H - 9, 'right'); halo('Your gain', pad.l, pad.t - 6 + 14 * k);
     x.save(); x.translate(px(0) - 7, H - pad.b - 4); x.rotate(-Math.PI / 2); halo('Their walk-away', 0, 0); x.restore();
     const tip = $('.tip'), box = $('.map');
     const move = ev => {
@@ -1046,8 +1277,8 @@ td.n,th.n{text-align:right}
     };
     c.addEventListener('pointermove', move); c.addEventListener('pointerdown', move); c.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
   }
-  G._ui = { begin, get M() { return M; }, go };
-  home();
+  window.addEventListener('popstate', () => { route(); });
+  route();
 })(globalThis.NG);
 </script>
 </body>

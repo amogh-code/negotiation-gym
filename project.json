@@ -2,10 +2,11 @@
   "title": "Negotiation Gym",
   "words": "Haggling gym",
   "what": [
-    "Negotiation Gym lets you bargain against seven opponents that play by published game theory and negotiation models. When the match ends, every move you made is priced, so you can see where you gave away value.",
+    "Negotiation Gym is a place to learn bargaining by doing it. Eight short lessons teach the ideas with examples you can play with, and seven opponents that follow published game theory and negotiation models let you test them. When a match ends, every move you made is priced, so you can see where you gave away value.",
     "There are five deals: a motorbike, a flat, a freelance project, a job offer and a seed round. There is no server, no account and no language model, and your record stays in your browser."
   ],
   "use": [
+    "New to negotiation? Start with lesson 1. Each lesson has an idea, something to play with, and a match with a goal.",
     "Pick a deal and an opponent. Or hide the opponent and work out who it is.",
     "Drag the blue handles to build an offer. Each option shows what it is worth to you in rupees. Their numbers are hidden, and yours are hidden from them.",
     "You have eight rounds, and each one costs both sides 4% of what they would gain. You can attach a statement, true or not, and ask one question a round. The answer may be a lie.",
@@ -15,25 +16,94 @@
     "Each opponent follows its own rule. One concedes early, one waits for the deadline, one copies your last concession, one rejects lopsided deals, one bluffs, one works out your limits from your offers, and one plays the equilibrium.",
     "An opponent's reply depends only on the cards and the moves so far. So from any position the engine can play out dozens of continuations against that exact opponent and record the most you could still have gained.",
     "The cost of a move is that number before the move minus the number after it. The costs add up exactly to everything you missed.",
+    "The lessons are interactive. The examples on openings, on pacing your concessions and on reading an opponent run the same engine as the matches, and automated tests check that what each lesson claims really holds there.",
     "A map shows every possible deal, the line where nobody can gain without the other losing, and the offers both sides made.",
     "Every decision and every sentence comes from rules in the repository. It all ships as one HTML page."
   ],
   "stack": [
-    { "name": "Plain JavaScript", "why": "runs the whole app, with no dependencies" },
-    { "name": "Canvas 2D", "why": "draws the map of every possible deal" },
-    { "name": "localStorage", "why": "keeps your record and your unfinished match in your browser" },
-    { "name": "Node.js", "why": "joins the source into one page and runs the tests" },
-    { "name": "Archivo", "why": "the typeface, under the SIL Open Font License" },
-    { "name": "GitHub Pages", "why": "hosts the live link" }
+    {
+      "name": "Plain JavaScript",
+      "why": "runs the whole app, with no dependencies"
+    },
+    {
+      "name": "Canvas 2D",
+      "why": "draws the map of every possible deal"
+    },
+    {
+      "name": "localStorage",
+      "why": "keeps your record and your unfinished match in your browser"
+    },
+    {
+      "name": "Node.js",
+      "why": "joins the source into one page and runs the tests"
+    },
+    {
+      "name": "Archivo",
+      "why": "the typeface, under the SIL Open Font License"
+    },
+    {
+      "name": "GitHub Pages",
+      "why": "hosts the live link"
+    }
   ],
   "research": [
-    { "text": "The Pleaser concedes early and The Wall concedes near the deadline. Both use time-based concession curves.", "source": "Faratin, Sierra and Jennings, Negotiation decision functions for autonomous agents, 1998", "url": "https://doi.org/10.1016/S0921-8890(98)00029-3" },
-    { "text": "The Mirror returns the value of your last concession.", "source": "Axelrod, The Evolution of Cooperation, 1984" },
-    { "text": "The Judge rejects lopsided deals, even profitable ones.", "source": "Fehr and Schmidt, A theory of fairness, competition, and cooperation, 1999", "url": "https://doi.org/10.1162/003355399556151" },
-    { "text": "The Bluffer sends false signals over a steady concession.", "source": "Crawford and Sobel, Strategic information transmission, 1982", "url": "https://doi.org/10.2307/1913390" },
-    { "text": "The Reader updates up to 405 hypotheses about you with Bayes' rule.", "source": "Hindriks and Tykhonov, Opponent modelling in automated multi-issue negotiation using Bayesian learning, 2008", "url": "https://doi.org/10.65109/gzvi8746" },
-    { "text": "The Theorist offers the alternating-offers equilibrium.", "source": "Rubinstein, Perfect equilibrium in a bargaining model, 1982", "url": "https://doi.org/10.2307/1912531" },
-    { "text": "The balanced deal on the scorecard is the one that maximises the two gains multiplied together.", "source": "Nash, The bargaining problem, 1950", "url": "https://doi.org/10.2307/1907266" }
+    {
+      "text": "The Pleaser concedes early and The Wall concedes near the deadline. Both use time-based concession curves.",
+      "source": "Faratin, Sierra and Jennings, Negotiation decision functions for autonomous agents, 1998",
+      "url": "https://doi.org/10.1016/S0921-8890(98)00029-3"
+    },
+    {
+      "text": "The Mirror returns the value of your last concession.",
+      "source": "Axelrod, The Evolution of Cooperation, 1984"
+    },
+    {
+      "text": "The Judge rejects lopsided deals, even profitable ones.",
+      "source": "Fehr and Schmidt, A theory of fairness, competition, and cooperation, 1999",
+      "url": "https://doi.org/10.1162/003355399556151"
+    },
+    {
+      "text": "The Bluffer sends false signals over a steady concession.",
+      "source": "Crawford and Sobel, Strategic information transmission, 1982",
+      "url": "https://doi.org/10.2307/1913390"
+    },
+    {
+      "text": "The Reader updates up to 405 hypotheses about you with Bayes' rule.",
+      "source": "Hindriks and Tykhonov, Opponent modelling in automated multi-issue negotiation using Bayesian learning, 2008",
+      "url": "https://doi.org/10.65109/gzvi8746"
+    },
+    {
+      "text": "The Theorist offers the alternating-offers equilibrium.",
+      "source": "Rubinstein, Perfect equilibrium in a bargaining model, 1982",
+      "url": "https://doi.org/10.2307/1912531"
+    },
+    {
+      "text": "The balanced deal on the scorecard is the one that maximises the two gains multiplied together.",
+      "source": "Nash, The bargaining problem, 1950",
+      "url": "https://doi.org/10.2307/1907266"
+    },
+    {
+      "text": "Lesson 2 teaches that the first number shapes the last one, and that a wild opening backfires in this gym.",
+      "source": "Galinsky and Mussweiler, First offers as anchors, 2001",
+      "url": "https://www.kellogg.northwestern.edu/faculty/research/detail/2001/first-offers-as-anchors-the-role-of-perspective-taking"
+    },
+    {
+      "text": "Lesson 4 is built around the mistake of assuming that whatever they win, you lose.",
+      "source": "Thompson and Hastie, Social perception in negotiation, 1990",
+      "url": "https://ideas.repec.org/a/eee/jobhdp/v47y1990i1p98-123.html"
+    },
+    {
+      "text": "The ten people in lesson 7 refuse unfair splits in the proportions given in Table III of this paper. A purely selfish person still does best by offering about a third.",
+      "source": "Fehr and Schmidt, A theory of fairness, competition, and cooperation, 1999",
+      "url": "https://web.stanford.edu/~niederle/Fehr.Schmidt.1999.QJE.pdf"
+    },
+    {
+      "text": "Lesson 7 uses the ultimatum game.",
+      "source": "Güth, Schmittberger and Schwarze, An experimental analysis of ultimatum bargaining, 1982"
+    },
+    {
+      "text": "Lesson 1 uses the idea of a fallback, which this book named BATNA.",
+      "source": "Fisher and Ury, Getting to Yes, 1981"
+    }
   ],
   "limits": [
     "The opponents are adaptations. The papers give the shape of each rule, but the parameters were set by hand and tuned by simulation, not fitted to human data.",

@@ -100,7 +100,7 @@
       how: 'Compares your gain with its own. It turns down profitable deals that look lopsided, and greedy openings anger it.',
       math: 'Inequity aversion (Fehr and Schmidt, 1999), the usual account of rejected offers in ultimatum games.',
       beat: 'Open firm but defensible. If it believes your alternative is strong, its idea of a fair split moves toward you.',
-      mode: 'fair', A0: .97, A1: .62, alpha: .9, betaF: .35, anchor: .1, patience: 2, cheap: .6, honesty: 'honest', roll: true, learn: true },
+      mode: 'fair', A0: .97, A1: .62, alpha: .9, betaF: .6, anchor: .1, patience: 2, cheap: .6, honesty: 'honest', roll: true, learn: true },
     { id: 'bluffer', name: 'The Bluffer', line: 'Says “final offer” when it is not.',
       how: 'Claims false deadlines, false priorities and rival offers. Underneath, it concedes at a steady pace.',
       math: 'Cheap talk: when interests conflict, free messages carry little information (Crawford and Sobel, 1982).',

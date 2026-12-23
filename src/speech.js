@@ -1,7 +1,7 @@
 /* Everything the opponent says and everything the scorecard explains, built from fixed lines and the facts of the match. */
 (function (G) {
   const T = {
-    rent: l => 'rent at ' + l, deposit: l => l + ' of deposit', lock: (l, k) => k ? 'a ' + l.replace(' months', '-month') + ' lock-in' : 'no lock-in',
+    rent: l => 'rent at ' + l, deposit: l => l + ' of deposit', lock: (l, k) => k ? (k === 3 ? 'an ' : 'a ') + l.replace(' months', '-month') + ' lock-in' : 'no lock-in',
     repairs: (l, k) => ['repairs on me', 'repairs split evenly', 'repairs on you'][k], movein: l => 'move-in ' + l.toLowerCase(),
     fee: l => 'a fee of ' + l, deadline: l => 'delivery in ' + l, revisions: (l, k) => ['one revision round', 'two revision rounds', 'three revision rounds', 'unlimited revisions'][k],
     upfront: (l, k) => k < 3 ? l + ' upfront' : 'nothing upfront', credit: (l, k) => ['public credit at launch', 'public credit after 6 months', 'no public credit'][k],
@@ -31,7 +31,7 @@
       warn: ['If you have nothing new to offer, I will leave.'], last: ['Last round. Now I will give you my real number.'], yes: ['Fine. Signed.', 'Acceptable.'], leave: ['You are wasting my time. We are finished.'],
       final: ['Everyone says final.'], cf: ['I thought so.'], cc: ['Your walk-away seems to walk.'], prio: ['Good to know. That will cost you.'] },
     judge: { open: ['I think this is close to fair for both of us.', 'I want a split we could both defend in public.'],
-      move: ['This is more balanced.', 'Looking at both sides, this is closer to even.', 'I have adjusted to keep it fair.'], hold: ['I already think this is fair.', 'My last offer was even. I am staying there.'],
+      move: ['This is more balanced.', 'Looking at both sides, this is closer to even.', 'I have adjusted to keep it fair.'], hold: ['By my estimate this is already fair.', 'By my count my last offer was even. If I have you wrong, tell me what you need.'],
       warn: ['This is becoming one-sided. I will not continue like this.'], last: ['Last round. This is the fair deal. Please take it.'], yes: ['That is fair. Agreed.', 'I can defend that. Deal.'], leave: ['I would rather have nothing than agree to this.'],
       final: ['Final or not, it has to be fair.'], cf: ['You told me that was final. That was not straight with me.'], cc: ['You overstated your position. I do not like that.'], insult: ['That offer is an insult. Try again, seriously this time.'] },
     bluffer: { open: ['I have two other people calling me tonight. Here is my price.', 'You are lucky I am still free. This is the going rate.'],

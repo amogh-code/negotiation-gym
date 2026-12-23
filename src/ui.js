@@ -3,7 +3,7 @@
   const app = document.getElementById('app'), live = document.getElementById('live');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = (q, r) => (r || app).querySelector(q), $$ = (q, r) => [...(r || app).querySelectorAll(q)];
-  const money = x => { const a = Math.abs(x), s = x < -.5 ? '−' : ''; return s + (a >= 9.95e6 ? '₹' + (a / 1e7).toFixed(2) + ' Cr' : a >= 1e6 ? '₹' + (a / 1e5).toFixed(1) + ' L' : '₹' + (Math.round(a / 100) * 100).toLocaleString('en-IN')); };
+  const money = x => { const a = Math.abs(x), s = x < -.5 ? '−' : ''; return s + (M && M.g.sc.id === 'seed' ? (a >= 9.95e6 ? '₹' + (a / 1e7).toFixed(2) + ' Cr' : '₹' + (a / 1e5).toFixed(a >= 1e6 ? 0 : 1) + ' L') : '₹' + (Math.round(a / 100) * 100).toLocaleString('en-IN')); };
   const pct = x => Math.round(x * 100) + '%';
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('gym.' + k)) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('gym.' + k, JSON.stringify(v)); } catch (e) { /* private mode: play without a record */ } } };
   const newSeed = () => 100 + Math.floor(Math.random() * 9900);
@@ -12,24 +12,27 @@
   const oppName = m => m.blind && !m.guess ? 'someone you have to work out' : m.g.opp.name;
 
   function show(html) { app.innerHTML = html; }
+  /* The address bar keeps the place, so the browser's back button works. */
+  function mark(h) { if (location.hash !== h) history.pushState(null, '', h || location.pathname + location.search); }
+  function route() { const m = /^#lesson-([1-8])$/.exec(location.hash), v = store.get('live', null); if (m) lesson(m[1] - 1); else if (location.hash === '#match' && v) resume(v); else home(); }
   function top() { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
 
   /* ---------- home ---------- */
   function home() {
-    M = null; const rec = store.get('rec', []), saved = store.get('live', null);
+    mark(''); M = null; const rec = store.get('rec', []), saved = store.get('live', null);
     const radio = (name, id, a, b, on) => `<label><input type="radio" name="${name}" value="${id}"${on ? ' checked' : ''}><b>${esc(a)}</b><span>${esc(b)}</span></label>`;
-    show(`<header class="wrap home-head"><h1>Negotiation Gym</h1><p>Bargain against opponents that play by game theory. When it is over, every move you made is priced, so you can see where the money went.</p></header>
+    const done = store.get('done', []), nx = G.LESSONS.findIndex(l => !done.includes(l.id));
+    show(`<header class="wrap home-head"><h1>Negotiation Gym</h1><div><p>Learn to bargain by doing it, against opponents that play by game theory. After every match, each move you made gets a price, so you can see where the money went.</p><p><button type="button" class="btn solid" data-l="${nx < 0 ? 0 : nx}">${done.length ? nx < 0 ? 'Take the course again' : 'Continue with lesson ' + (nx + 1) : 'New to this? Start with lesson 1'}</button></p></div></header>
     <form><div class="poster">
-      <section class="side b"><div><h2>Pick the deal</h2><div class="pick" role="radiogroup" aria-label="Deal">${G.SCENARIOS.map(s => radio('sc', s.id, s.name, s.size, s.id === pickd.sc)).join('')}</div><div class="about" id="aSc"></div></div></section>
+      <section class="side b"><div><h2>Pick the deal</h2><div class="pick" role="radiogroup" aria-label="Deal">${G.SCENARIOS.map(s => radio('sc', s.id, s.name, s.size, s.id === pickd.sc)).join('')}</div><div class="about" id="aSc"></div>
+        <div class="how"><h3>How a match works</h3><ul><li>Every term is worth some rupees to you. Their numbers are hidden, and so are yours.</li><li>You have eight rounds to make offers. Each one costs both of you 4% of what you would gain.</li><li>With no deal, you take your fallback. Anything above it is your gain.</li></ul></div></div></section>
       <section class="side r"><div><h2>Pick the opponent</h2><div class="pick" role="radiogroup" aria-label="Opponent">${G.OPPONENTS.map(o => radio('opp', o.id, o.name, o.line, o.id === pickd.opp)).join('')}${radio('opp', 'blind', 'Hide who it is', 'Work it out from their moves.', pickd.opp === 'blind')}</div><div class="about" id="aOpp"></div></div></section>
     </div>
     <div class="start"><div class="wrap"><p class="big" id="bill"></p><div class="acts" style="margin:0;align-items:center">${saved ? '<button type="button" class="txt" id="resume">Continue your last match</button>' : ''}<button class="btn">Start the match</button></div></div></div></form>
-    <div class="wrap under"><section><h2>How a match works</h2><ol>
-      <li>You see what each term is worth to you in rupees. You do not see their numbers, and they do not see yours.</li>
-      <li>You have eight rounds. Move the blue handles, send an offer, and they will accept, counter or leave.</li>
-      <li>Every round costs both sides 4% of what they would gain. Waiting works on some opponents and wastes money on others.</li>
-      <li>If there is no deal, you take your fallback. Anything above it is your gain.</li></ol></section>
+    <div class="wrap under"><section><h2>Learn it in eight lessons</h2><p>Each one gives you an idea, something to play with and a match that tests it.</p>
+      <ol class="course">${G.LESSONS.map((l, i) => `<li><button type="button" data-l="${i}"><span class="num">${i + 1}</span><b>${esc(l.title)}</b><span>${done.includes(l.id) ? 'Passed' : ''}</span></button></li>`).join('')}</ol></section>
       <section>${record(rec)}</section></div>`);
+    $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l)));
     const f = $('form');
     const upd = () => {
       const d = new FormData(f); pickd = { sc: d.get('sc'), opp: d.get('opp') }; store.set('pick', pickd);
@@ -45,7 +48,7 @@
   }
   function sumLeaks(rec) { const l = {}; rec.forEach(r => { for (const k in r.leaks) l[k] = (l[k] || 0) + r.leaks[k] / rec.length; }); return Object.entries(l).filter(x => G.LEAKS[x[0]] && x[1] > .005).sort((a, b) => b[1] - a[1]); }
   function record(rec) {
-    if (!rec.length) return '<h2>Your record</h2><p>Play a match and your habits show up here: how much of each deal you keep, and the mistakes that cost you most. Start with the motorbike against The Pleaser.</p>';
+    if (!rec.length) return '<h2>Your record</h2><p>Play a match and your habits show up here: how much of each deal you keep, and the mistakes that cost you most. The motorbike against The Pleaser is the gentlest place to start.</p>';
     const L = sumLeaks(rec).slice(0, 4), mx = L.length ? L[0][1] : 1, avg = rec.reduce((a, r) => a + r.cap, 0) / rec.length;
     return `<h2>You keep ${pct(avg)} of what is reachable</h2><p>Over ${rec.length} ${rec.length === 1 ? 'match' : 'matches'}. The rest goes to these habits, as a share of the reachable gain.</p>
       <div class="leaks">${L.map(([k, v]) => `<span>${G.LEAKS[k].name}</span><i style="width:${(v / mx * 100).toFixed(1)}%"></i><span>${pct(v)}</span>`).join('')}</div>
@@ -53,23 +56,34 @@
       <div class="recent">${rec.slice(0, 5).map(r => `<span>${esc(G.SCENARIOS.find(s => s.id === r.sc).name)}, ${esc(G.OPPONENTS.find(o => o.id === r.opp).name)}</span><span>${pct(r.cap)}</span>`).join('')}</div>`;
   }
 
+  /* ---------- lesson ---------- */
+  function lesson(i) {
+    M = null; const L = G.LESSONS[i]; mark('#lesson-' + (i + 1));
+    show(`<div class="posts"><div class="wrap less"><section><p class="mute">Lesson ${i + 1} of ${G.LESSONS.length}</p><h1>${esc(L.title)}</h1>${L.idea.map(t => `<p>${esc(t)}</p>`).join('')}<p class="so">${esc(L.so)}</p><p class="mute">Source: ${esc(L.src)}</p></section><section class="toy" aria-label="Try the idea"></section></div></div>
+    <div class="next"><div class="wrap"><div><p class="big">Now try it for real</p><p>${esc(G.SCENARIOS.find(s => s.id === L.match.sc).name)} against ${L.match.opp === 'blind' ? 'a hidden opponent' : esc(G.OPPONENTS.find(o => o.id === L.match.opp).name)}. Your goal is to ${esc(L.goal)}.</p></div><div class="acts"><button class="btn solid" id="go">Start the match</button>${i ? '<button class="btn" id="prev">Previous lesson</button>' : ''}${i < G.LESSONS.length - 1 ? '<button class="btn" id="nxt">Next lesson</button>' : ''}<button class="btn" id="home">All lessons</button></div></div></div>`);
+    L.toy($('.toy')); top();
+    const on = (q, f) => { const e = $(q); if (e) e.addEventListener('click', f); };
+    on('#go', () => begin(L.match.sc, L.match.opp, newSeed(), L.id)); on('#prev', () => lesson(i - 1)); on('#nxt', () => lesson(i + 1)); on('#home', () => { home(); top(); });
+  }
+  const lessonOf = m => m.lesson ? G.LESSONS.find(l => l.id === m.lesson) : null;
+
   /* ---------- match ---------- */
-  function begin(sc, opp, seed) {
+  function begin(sc, opp, seed, less) {
     const blind = opp === 'blind'; if (blind) opp = G.OPPONENTS[Math.floor(Math.random() * G.OPPONENTS.length)].id;
     const g = G.newGame(sc, opp, seed);
-    M = { g, blind, guess: null, s: G.startState(g), plies: [], draft: g.sc.issues.map(i => 0), say: 'none', sayI: 1, asked: {}, talk: null, retry: false, scored: false };
-    save(); match(); top();
+    M = { g, blind, guess: null, s: G.startState(g), plies: [], draft: g.sc.issues.map(i => 0), say: 'none', sayI: 1, asked: {}, talk: null, retry: false, lesson: less || null };
+    mark('#match'); save(); match(); top();
   }
-  function save() { if (M) store.set('live', M.s.status === 'open' ? { sc: M.g.sc.id, opp: M.g.opp.id, seed: M.g.seed, blind: M.blind, retry: M.retry, asked: M.asked, mv: M.plies.map(p => p.mv) } : null); }
+  function save() { if (M) store.set('live', M.s.status === 'open' ? { sc: M.g.sc.id, opp: M.g.opp.id, seed: M.g.seed, blind: M.blind, retry: M.retry, lesson: M.lesson, asked: M.asked, mv: M.plies.map(p => p.mv) } : null); }
   function resume(v) {
     try {
       const g = G.newGame(v.sc, v.opp, v.seed); let s = G.startState(g); const plies = [];
       v.mv.forEach(mv => { const n = G.step(g, s, mv); plies.push({ s, mv, n }); s = n; });
-      M = { g, blind: v.blind, guess: null, s, plies, draft: g.sc.issues.map(() => 0), say: 'none', sayI: 1, asked: v.asked || {}, talk: null, retry: v.retry, scored: false };
+      M = { g, blind: v.blind, guess: null, s, plies, draft: g.sc.issues.map(() => 0), say: 'none', sayI: 1, asked: v.asked || {}, talk: null, retry: v.retry, lesson: v.lesson || null };
       const L = plies[plies.length - 1]; if (L) M.talk = G.reply(g, L.s, L.mv, L.n, v.blind);
       if (M.asked[s.r]) M.talk = M.asked[s.r].text;
       if (s.mine.length) M.draft = G.decode(g, s.mine[s.mine.length - 1]);
-      match(); top();
+      mark('#match'); match(); top();
     } catch (e) { store.set('live', null); home(); }
   }
   const draftD = () => G.encode(M.g, M.draft);
@@ -79,7 +93,7 @@
 
   function match() {
     const { g, s } = M, sc = g.sc, last = s.r > g.R, solo = g.nI === 1;
-    show(`<div class="posts"><div class="wrap bar"><div><h1>${esc(sc.name)}</h1><p class="mute">You are the ${esc(sc.you)}, facing ${esc(oppName(M))}. ${solo ? `Your fallback means you should not pay more than ${G.inr(120000 - g.myBat)}.` : `Your fallback is worth ${money(g.myBat)} on this sheet.`}</p></div>
+    show(`<div class="posts"><div class="wrap bar"><div><h1>${esc(sc.name)}</h1><p class="mute">You are the ${esc(sc.you)}, facing ${esc(oppName(M))}. ${solo ? `Your fallback means you should not pay more than ${G.inr(120000 - g.myBat)}.` : `Your fallback is worth ${money(g.myBat)} on this sheet.`}</p>${lessonOf(M) ? `<p class="goal">Your goal: ${esc(lessonOf(M).goal)}.</p>` : ''}</div>
       <div class="rounds"><b>${last ? 'Time is up' : 'Round ' + s.r + ' of ' + g.R}</b><div class="pips" aria-hidden="true">${Array.from({ length: g.R }, (_, i) => `<i class="${i + 1 < s.r ? 'on' : i + 1 === s.r ? 'now' : ''}"></i>`).join('')}</div></div></div>
       <div class="ring"><div class="wrap"><div class="ends"><div>Your pick</div><div><span>Best for you</span><span>Worst for you</span></div><div>Their ask</div></div>${sc.issues.map((is, i) => `<div class="rope" data-i="${i}"><div class="cell mine"><h3>${esc(is.name)}</h3><p><b class="pickl"></b> <span class="val"></span></p></div><div class="track"></div><div class="cell them"></div></div>`).join('')}</div></div>
       <div class="wrap corners"><section class="corner b" aria-label="Your corner"><h2>Your offer</h2><p class="sum" id="sum"></p><p class="sub" id="sub"></p>
@@ -90,16 +104,17 @@
         ${s.standing ? `<p class="sum">Their offer: ${over(G.decay(g, g.my[s.standing.d], s.standing.r))}</p>` : '<p class="sub">No offer from them yet.</p>'}
         <div class="acts"><button class="btn red" id="accept"${s.standing ? '' : ' disabled'}>Accept their offer</button><button class="btn" id="walk">Walk away</button></div>
         ${last ? '' : `<div class="askrow"><p class="mute">${M.asked[s.r] ? 'You can ask again next round.' : 'Ask one question this round. It is free, but the answer may not be true.'}</p><div class="links">${(solo ? [] : [['most', 'What matters most to you?'], ['least', 'What matters least?']]).concat([['alt', 'What is your alternative like?']]).map(q => `<button class="txt ask" data-q="${q[0]}"${M.asked[s.r] ? ' disabled' : ''}>${q[1]}</button>`).join('')}</div></div>`}</section></div>
-      <div class="wrap"><details class="log"${M.logOpen ? ' open' : ''}><summary>Everything said so far</summary>${log()}</details></div></div>`);
+      ${last ? '' : '<div class="dock"><span id="dsum"></span><button class="btn blue" id="dsend">Send offer</button></div>'}<div class="wrap"><details class="log"${M.logOpen ? ' open' : ''}><summary>Everything said so far</summary>${log()}</details></div></div>`);
     $$('.rope').forEach(r => rope(r, +r.dataset.i, last)); totals();
     const on = (q, f) => { const e = $(q); if (e) e.addEventListener('click', f); };
+    on('#dsend', () => $('#send').click());
     on('#send', () => { const say = M.say === 'none' ? null : M.say === 'final' ? { t: 'final' } : M.say === 'priority' ? { t: 'priority', i: M.sayI } : { t: 'alt', over: M.say === 'over' }; go({ t: 'offer', d: draftD(), say }); });
     on('#pass', () => go({ t: 'pass' })); on('#accept', () => go({ t: 'accept' })); on('#walk', () => go({ t: 'walk' }));
     on('#copy', () => set(G.decode(g, s.standing.d))); on('#back', () => set(G.decode(g, s.mine[s.mine.length - 1])));
     on('#swap', () => { const d = closer(); if (d === draftD()) $('#sub').textContent = 'Nothing closer to them is worth this much to you.'; else set(G.decode(g, d)); });
     const sy = $('#say'), si = $('#sayi');
     if (sy) { sy.value = M.say; const vis = () => { if (si) { si.hidden = M.say !== 'priority'; si.previousElementSibling.hidden = si.hidden; M.sayI = +si.value; } }; sy.addEventListener('change', () => { M.say = sy.value; vis(); }); if (si) si.addEventListener('change', vis); vis(); }
-    $$('.ask').forEach(b => b.addEventListener('click', () => { const a = G.ask(g, s, b.dataset.q); M.asked[s.r] = { q: b.dataset.q, mode: a.mode, text: G.answer(g, a, M.blind) }; M.talk = M.asked[s.r].text; live.textContent = M.talk; save(); redraw(); }));
+    $$('button.ask').forEach(b => b.addEventListener('click', () => { const a = G.ask(g, s, b.dataset.q); M.asked[s.r] = { q: b.dataset.q, mode: a.mode, text: G.answer(g, a, M.blind) }; M.talk = M.asked[s.r].text; live.textContent = M.talk; save(); redraw(); }));
     $('.log').addEventListener('toggle', e => { M.logOpen = e.target.open; });
   }
   function redraw() { const y = window.scrollY; match(); window.scrollTo(0, y); }
@@ -136,7 +151,7 @@
     $('.them', el).innerHTML = a === null ? '<p>No ask yet</p>' : `<b>${esc(is.labels[a])}</b><p>${a === k ? 'same as yours' : a < k ? 'better than you ask' : mv || 'worth ' + money(g.myVal[i][a]) + ' to you'}</p>`;
   }
   function totals() {
-    const { g, s } = M, x = g.my[draftD()], el = $('#sum'); el.textContent = G.cap(over(now(x)));
+    const { g, s } = M, x = g.my[draftD()], el = $('#sum'); el.textContent = G.cap(over(now(x))); if ($('#dsum')) $('#dsum').textContent = el.textContent;
     let t = '';
     if (s.mine.length) { const p = g.my[s.mine[s.mine.length - 1]] - x; t = Math.abs(p) < 1 ? 'Worth the same to you as your last offer.' : p > 0 ? `You give up ${money(p)} compared with your last offer.` : `You ask for ${money(-p)} more than last time.`; }
     else t = s.r <= g.R ? 'Move the blue handles to build your opening.' : '';
@@ -157,12 +172,19 @@
   }
 
   /* ---------- scorecard ---------- */
+  function lessonResult() {
+    const L = lessonOf(M); if (!L || (L.needsGuess && !M.guess)) return '';
+    const i = G.LESSONS.indexOf(L), met = L.pass(M), ok = met && !M.retry, done = store.get('done', []);
+    if (ok && !done.includes(L.id)) store.set('done', done.concat(L.id));
+    const last = G.LESSONS.every(l => store.get('done', []).includes(l.id));
+    return `<section class="result ${ok ? 'ok' : ''}"><div class="wrap"><div><p class="big">${ok ? last ? 'You passed the whole course' : 'Lesson ' + (i + 1) + ' passed' : met ? 'Goal met on a replay' : 'Not yet'}</p><p>The goal was to ${esc(L.goal)}. ${ok ? last ? 'Next, hide your opponent and see how well you do.' : '' : met ? 'Do it on new cards to pass the lesson.' : L.needsGuess ? 'It was ' + esc(M.g.opp.name) + '. The map below shows how its offers moved.' : 'The scorecard below shows what to change. Replay a round to test it, then try again on new cards.'}</p></div><div class="acts">${ok && i < G.LESSONS.length - 1 ? `<button class="btn solid" data-l="${i + 1}">Go to lesson ${i + 2}</button>` : ''}${ok ? '' : '<button class="btn solid" id="retry">Try again, new cards</button>'}<button class="btn" data-l="${i}">Read the lesson again</button></div></div></section>`;
+  }
   function score() {
     const { g, a, plies } = M, e = a.end, sc = g.sc, cap = Math.max(0, a.capture), hidden = M.blind && !M.guess;
     const head = e.status === 'deal' ? (a.got >= 0 ? `You kept ${money(a.got)} of a reachable ${money(a.reachable)}` : `You signed ${money(-a.got)} below your walk-away`) : e.status === 'left' ? `They left. ${money(a.reachable)} was reachable` : a.reachable > 0 ? `You walked. ${money(a.reachable)} was reachable` : 'You were right to walk';
-    const sub = e.status === 'deal' ? `Signed in round ${e.dealRound}: ${G.package_(g, e.deal)}. They gained ${money(a.theirs)}.` : 'No deal, so you take your fallback and gain nothing over it.';
+    const sub = e.status === 'deal' ? `${plies[plies.length - 1].mv.t === 'accept' ? 'You took the offer they made in round ' + e.dealRound : 'They signed in round ' + e.dealRound}: ${G.package_(g, e.deal)}. They gained ${money(a.theirs)}.` : 'No deal, so you take your fallback and gain nothing over it.';
     const L = Object.entries(a.leaks).sort((x, y) => y[1] - x[1])[0], lk = L && L[1] > .02 * a.reachable ? G.LEAKS[L[0]] : null;
-    show(`<div class="posts"><div class="wrap score"><p class="big pct">${pct(cap)}</p><div><h1>${head}</h1><p>${esc(sub)}</p><p class="mute">Reachable means playing with their cards face up, so 100% is out of range. ${cap >= .8 ? 'This was close to the best play there was.' : cap >= .55 ? 'More than half is solid work without seeing their cards.' : 'The rounds below show where the rest went.'}${M.retry ? ' This was a replay, so it does not count in your record.' : ''}</p></div></div>
+    show(`${lessonResult()}<div class="posts"><div class="wrap score"><p class="big pct">${pct(cap)}</p><div><h1>${head}</h1><p>${esc(sub)}</p><p class="mute">Reachable means playing with their cards face up, so 100% is out of range. ${cap >= .8 ? 'This was close to the best play there was.' : cap >= .55 ? 'More than half is solid work without seeing their cards.' : 'The rounds below show where the rest went.'}${M.retry ? ' This was a replay, so it does not count in your record.' : ''}</p></div></div>
     <div class="wrap">
     ${hidden ? `<section class="sec"><h2>Who were you facing?</h2><p class="mute">Name them from the way they moved.</p><div class="guess">${G.OPPONENTS.map(o => `<button class="btn" data-g="${o.id}">${o.name}</button>`).join('')}</div></section>` : ''}
     <section class="sec"><h2>What each move cost</h2><p class="mute">Before and after every move, the engine plays out dozens of continuations against this exact opponent and notes the most you could still have gained. The drop is the price of the move, and the drops add up to everything you missed.</p>
@@ -174,9 +196,11 @@
     ${hidden ? '' : `<section class="sec"><h2>${M.blind ? (M.guess === g.opp.id ? 'Right, it was ' : 'It was ') + g.opp.name : 'How to beat ' + g.opp.name}</h2><p style="max-width:70ch">${esc(g.opp.how)} ${esc(g.opp.beat)}</p><p class="mute" style="margin:.6rem 0 0">${esc(g.opp.math)}</p></section>`}
     </div></div>
     <div class="next"><div class="wrap"><div><p class="big">${lk ? 'Biggest leak: ' + lk.name.toLowerCase() : 'Nothing big leaked'}</p><p>${lk ? lk.tip : 'Try a harder opponent, or hide who you are facing.'}</p></div><div class="acts"><button class="btn solid" id="again">Rematch, same cards</button><button class="btn" id="fresh">New cards</button><button class="btn" id="home">Choose another match</button></div></div></div>`);
-    $('#again').addEventListener('click', () => { const b = M.blind && hidden; begin(sc.id, g.opp.id, g.seed); M.retry = true; M.blind = b; save(); match(); });
-    $('#fresh').addEventListener('click', () => begin(sc.id, M.blind ? 'blind' : g.opp.id, newSeed())); $('#home').addEventListener('click', () => { home(); top(); });
-    $$('[data-r]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.r; M.s = plies[i].s; M.plies = plies.slice(0, i); M.retry = true; for (const r in M.asked) if (+r >= M.s.r) delete M.asked[r]; const p = M.plies[i - 1]; M.talk = p ? G.reply(g, p.s, p.mv, p.n, M.blind) : null; M.draft = M.s.mine.length ? G.decode(g, M.s.mine[M.s.mine.length - 1]) : sc.issues.map(() => 0); M.a = null; save(); match(); top(); }));
+    $('#again').addEventListener('click', () => { const b = M.blind && hidden; begin(sc.id, g.opp.id, g.seed, M.lesson); M.retry = true; M.blind = b; save(); match(); });
+    const fresh = () => begin(sc.id, M.blind ? 'blind' : g.opp.id, newSeed(), M.lesson);
+    $('#fresh').addEventListener('click', fresh); if ($('#retry')) $('#retry').addEventListener('click', fresh);
+    $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l))); $('#home').addEventListener('click', () => { home(); top(); });
+    $$('[data-r]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.r; M.s = plies[i].s; M.plies = plies.slice(0, i); M.retry = true; for (const r in M.asked) if (+r >= M.s.r) delete M.asked[r]; const p = M.plies[i - 1]; M.talk = p ? G.reply(g, p.s, p.mv, p.n, M.blind) : null; M.draft = M.s.mine.length ? G.decode(g, M.s.mine[M.s.mine.length - 1]) : sc.issues.map(() => 0); M.guess = null; M.a = null; mark('#match'); save(); match(); top(); }));
     $$('[data-g]').forEach(b => b.addEventListener('click', () => { M.guess = b.dataset.g; const y = window.scrollY; score(); window.scrollTo(0, y); live.textContent = 'It was ' + g.opp.name; }));
     map();
   }
@@ -223,7 +247,7 @@
     if (a.end.status === 'deal') { const X = px(g.op[a.end.deal]), Y = py(g.my[a.end.deal]); x.save(); x.translate(X, Y); x.rotate(Math.PI / 4); x.fillStyle = '#F2B705'; x.strokeStyle = '#0F1720'; x.lineWidth = 2.5; x.fillRect(-7, -7, 14, 14); x.strokeRect(-7, -7, 14, 14); x.restore(); }
     /* The canvas shrinks to fit a phone, so its labels grow to stay at least 11px on screen. */
     const k = Math.max(1, 11 / 14 * W / (c.clientWidth || W));
-    x.font = 14 * k + 'px Archivo, Arial, sans-serif'; halo('Your walk-away', W - pad.r - 4, py(0) + 3 + 14 * k, 'right'); halo('Their gain', W - pad.r, H - 9, 'right'); halo('Your gain', pad.l, pad.t - 6 + 14 * k);
+    x.font = 14 * k + 'px Archivo, Arial, sans-serif'; halo('Your walk-away', pad.l, py(0) + 3 + 14 * k); halo('Their gain', W - pad.r, H - 9, 'right'); halo('Your gain', pad.l, pad.t - 6 + 14 * k);
     x.save(); x.translate(px(0) - 7, H - pad.b - 4); x.rotate(-Math.PI / 2); halo('Their walk-away', 0, 0); x.restore();
     const tip = $('.tip'), box = $('.map');
     const move = ev => {
@@ -236,6 +260,6 @@
     };
     c.addEventListener('pointermove', move); c.addEventListener('pointerdown', move); c.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
   }
-  G._ui = { begin, get M() { return M; }, go };
-  home();
+  window.addEventListener('popstate', () => { route(); });
+  route();
 })(globalThis.NG);

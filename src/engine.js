@@ -172,19 +172,28 @@
     }
     return best < 0 ? bestFor(g, estimate(g, g.hyp.prior), want) : best;
   }
+  /* Solves F(x) = d * F(d * x) on the estimated frontier, where x is the opponent's gain when it proposes,
+     F(x) is what that leaves the player, and d is 1 minus the 4% cost of a round. The frontier is
+     smoothed to its concave outline first: the theory assumes one, and it makes the answer unique. */
   function rubinstein(g, mh) {
     const B = 240; let mx = 0; for (let d = 0; d < g.N; d++) if (mh[d] >= 0 && g.op[d] > mx) mx = g.op[d];
     if (!mx) return bestFor(g, mh, 0);
-    const fv = new Float64Array(B + 1).fill(-1e18), fd = new Int32Array(B + 1).fill(-1);
-    for (let d = 0; d < g.N; d++) { if (g.op[d] < 0 || g.op[d] > mx) continue; const k = Math.floor(g.op[d] / mx * B); if (mh[d] > fv[k]) { fv[k] = mh[d]; fd[k] = d; } }
-    for (let k = B - 1; k >= 0; k--) if (fv[k + 1] > fv[k]) { fv[k] = fv[k + 1]; fd[k] = fd[k + 1]; }
-    let kO = B; while (kO > 0 && fv[kO] < 0) kO--;
-    for (let it = 0; it < 200; it++) {
-      const kM = Math.min(B, Math.floor(g.delta * kO)), need = g.delta * fv[kM];
-      let k = B; while (k > 0 && fv[k] < need) k--;
-      if (k >= kO) break; kO = k;
+    const bin = new Int32Array(B + 1).fill(-1);
+    for (let d = 0; d < g.N; d++) { if (g.op[d] < 0 || g.op[d] > mx || mh[d] < 0) continue; const k = Math.floor(g.op[d] / mx * B); if (bin[k] < 0 || mh[d] > mh[bin[k]]) bin[k] = d; }
+    const pts = []; let hi = -1; for (let k = B; k >= 0; k--) if (bin[k] >= 0 && mh[bin[k]] > hi) { hi = mh[bin[k]]; pts.push(bin[k]); }
+    pts.reverse();                                                  // their gain rising, the player's falling
+    const hull = [];
+    for (const d of pts) {
+      while (hull.length > 1) { const a = hull[hull.length - 2], b = hull[hull.length - 1]; if ((g.op[b] - g.op[a]) * (mh[d] - mh[a]) - (mh[b] - mh[a]) * (g.op[d] - g.op[a]) >= 0) hull.pop(); else break; }
+      hull.push(d);
     }
-    return fd[kO] < 0 ? bestFor(g, mh, 0) : fd[kO];
+    const F = x => {
+      if (x <= g.op[hull[0]]) return mh[hull[0]];
+      for (let i = 1; i < hull.length; i++) { const a = g.op[hull[i - 1]], b = g.op[hull[i]]; if (x <= b) return mh[hull[i - 1]] + (mh[hull[i]] - mh[hull[i - 1]]) * (x - a) / (b - a || 1); }
+      return 0;
+    };
+    let lo = 0, up = mx; for (let it = 0; it < 40; it++) { const x = (lo + up) / 2; if (F(x) > g.delta * F(g.delta * x)) lo = x; else up = x; }
+    return pts.reduce((b, d) => Math.abs(g.op[d] - lo) < Math.abs(g.op[b] - lo) ? d : b, pts[0]);
   }
 
   /* ---------- one full exchange ----------
