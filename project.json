@@ -1,0 +1,43 @@
+{
+  "title": "Negotiation Gym",
+  "words": "Haggling gym",
+  "what": [
+    "Negotiation Gym lets you bargain against seven opponents that play by published game theory and negotiation models. When the match ends, every move you made is priced, so you can see where you gave away value.",
+    "There are five deals: a motorbike, a flat, a freelance project, a job offer and a seed round. There is no server, no account and no language model, and your record stays in your browser."
+  ],
+  "use": [
+    "Pick a deal and an opponent. Or hide the opponent and work out who it is.",
+    "Drag the blue handles to build an offer. Each option shows what it is worth to you in rupees. Their numbers are hidden, and yours are hidden from them.",
+    "You have eight rounds, and each one costs both sides 4% of what they would gain. You can attach a statement, true or not, and ask one question a round. The answer may be a lie.",
+    "Read the scorecard, then replay from any round to try a different move against the same opponent."
+  ],
+  "built": [
+    "Each opponent follows its own rule. One concedes early, one waits for the deadline, one copies your last concession, one rejects lopsided deals, one bluffs, one works out your limits from your offers, and one plays the equilibrium.",
+    "An opponent's reply depends only on the cards and the moves so far. So from any position the engine can play out dozens of continuations against that exact opponent and record the most you could still have gained.",
+    "The cost of a move is that number before the move minus the number after it. The costs add up exactly to everything you missed.",
+    "A map shows every possible deal, the line where nobody can gain without the other losing, and the offers both sides made.",
+    "Every decision and every sentence comes from rules in the repository. It all ships as one HTML page."
+  ],
+  "stack": [
+    { "name": "Plain JavaScript", "why": "runs the whole app, with no dependencies" },
+    { "name": "Canvas 2D", "why": "draws the map of every possible deal" },
+    { "name": "localStorage", "why": "keeps your record and your unfinished match in your browser" },
+    { "name": "Node.js", "why": "joins the source into one page and runs the tests" },
+    { "name": "Archivo", "why": "the typeface, under the SIL Open Font License" },
+    { "name": "GitHub Pages", "why": "hosts the live link" }
+  ],
+  "research": [
+    { "text": "The Pleaser concedes early and The Wall concedes near the deadline. Both use time-based concession curves.", "source": "Faratin, Sierra and Jennings, Negotiation decision functions for autonomous agents, 1998", "url": "https://doi.org/10.1016/S0921-8890(98)00029-3" },
+    { "text": "The Mirror returns the value of your last concession.", "source": "Axelrod, The Evolution of Cooperation, 1984" },
+    { "text": "The Judge rejects lopsided deals, even profitable ones.", "source": "Fehr and Schmidt, A theory of fairness, competition, and cooperation, 1999", "url": "https://doi.org/10.1162/003355399556151" },
+    { "text": "The Bluffer sends false signals over a steady concession.", "source": "Crawford and Sobel, Strategic information transmission, 1982", "url": "https://doi.org/10.2307/1913390" },
+    { "text": "The Reader updates up to 405 hypotheses about you with Bayes' rule.", "source": "Hindriks and Tykhonov, Opponent modelling in automated multi-issue negotiation using Bayesian learning, 2008", "url": "https://doi.org/10.65109/gzvi8746" },
+    { "text": "The Theorist offers the alternating-offers equilibrium.", "source": "Rubinstein, Perfect equilibrium in a bargaining model, 1982", "url": "https://doi.org/10.2307/1912531" },
+    { "text": "The balanced deal on the scorecard is the one that maximises the two gains multiplied together.", "source": "Nash, The bargaining problem, 1950", "url": "https://doi.org/10.2307/1907266" }
+  ],
+  "limits": [
+    "The opponents are adaptations. The papers give the shape of each rule, but the parameters were set by hand and tuned by simulation, not fitted to human data.",
+    "The scoring uses hindsight, with the other side's cards face up, so 100% is not a realistic target.",
+    "The search covers a fixed family of lines, so the true best could be slightly higher."
+  ]
+}
