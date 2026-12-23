@@ -37,62 +37,74 @@ a{color:inherit;text-underline-offset:3px}
 .txt:hover{text-decoration-thickness:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem);width:100%}
 
+.btn.sm{padding:.3rem .7rem;font-size:.9375rem;border-width:1.5px}
+.btn.fc{display:inline-flex;align-items:center;gap:.6rem;text-align:left;padding:.4rem .9rem .4rem .5rem}.btn.fc .face{width:38px;flex:none}
+.face,.art{display:block;width:100%;height:auto}
+.hatch,.x,.lost,.kx,.gone{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,var(--paper) 2px 6px)}
+.more{margin-top:1rem}.more summary{cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:3px;list-style:none;display:inline-block}.more summary::-webkit-details-marker{display:none}
+.more p{margin-top:.7rem;max-width:62ch}
+.bill{display:flex;align-items:center;gap:.7rem;min-width:0}.bill .face{width:58px;flex:none}.bill .art{width:86px;flex:none}
+
 /* home: a fight poster, blue corner and red corner */
-.home-head{display:grid;grid-template-columns:auto 1fr;gap:1rem 3rem;align-items:center;padding-top:1.7rem;padding-bottom:1.7rem}
-.home-head h1{font-size:clamp(3.4rem,9vw,7rem);line-height:.82}
-.home-head p{max-width:46ch;font-size:1.125rem}
+.home-head{display:flex;justify-content:space-between;gap:1rem 3rem;align-items:center;flex-wrap:wrap;padding-top:1.5rem;padding-bottom:1.5rem}
+.home-head h1{font-size:clamp(3.2rem,8vw,6.2rem);line-height:.82}
+.home-head p{font-size:1.25rem;margin-bottom:.8rem;font-weight:600}
 .poster{display:grid;grid-template-columns:1fr 1fr;color:#fff}
-.side{padding:2rem clamp(1rem,4vw,2.5rem) 2.2rem;display:flex;flex-direction:column}
+.side{padding:1.7rem clamp(1rem,4vw,2.5rem) 1.6rem;display:flex;flex-direction:column}
 .side.b{background:var(--blue);align-items:flex-end}.side.r{background:var(--red)}
-.side>div{width:100%;max-width:550px;display:flex;flex-direction:column;flex:1}
-.side h2{margin-bottom:1rem}
-.pick{border-top:3px solid #fff}
-.pick label{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:baseline;padding:.5rem .7rem;border-bottom:1px solid rgba(255,255,255,.4);cursor:pointer}
-.pick label:hover{background:rgba(255,255,255,.12)}
-.pick input{position:absolute;opacity:0;width:1px;height:1px}
-.pick b{font-weight:700}.pick span{font-size:.9375rem;text-align:right}
-.pick label:has(:checked){background:#fff;color:var(--ink)}
-.pick label:has(:focus-visible){outline:3px solid #F2B705;outline-offset:-3px}
-.about{margin-top:1.2rem;min-height:6.5rem}.about p+p{margin-top:.55rem}
-.how{margin-top:auto;padding-top:1rem}.how li{margin-top:.45rem}.how h3{margin-bottom:.2rem}
+.side>div{width:100%;max-width:510px}
+.side h2{margin-bottom:.9rem}
+.tiles{display:grid;gap:10px}.deals{grid-template-columns:repeat(6,1fr)}.deals .tile{grid-column:span 2}.deals .tile:nth-child(n+4){grid-column:span 3}.opps{grid-template-columns:repeat(4,1fr)}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.45rem;padding:.8rem .5rem .6rem;border:2px solid rgba(255,255,255,.45);border-radius:4px;cursor:pointer;text-align:center;line-height:1.15;background:none;color:inherit;transition:transform .12s}
+.tile b{font-weight:650;font-size:.9375rem}
+.tile input{position:absolute;opacity:0;width:1px;height:1px}
+.tile .face{width:min(84px,100%)}.tile .art{width:min(104px,100%)}
+.tile:hover{border-color:#fff;transform:translateY(-3px)}
+.tile:has(:checked){background:#fff;border-color:#fff;color:var(--ink)}.side.b .tile:has(:checked) .art{color:var(--blue)}
+.tile:has(:focus-visible){outline:3px solid #F2B705;outline-offset:2px}
+.opps .face{background:radial-gradient(circle,rgba(255,255,255,.94) 0 69%,transparent 70%);border-radius:50%}
+.about{margin-top:.9rem;font-size:1.0625rem;min-height:3em}
+.signs{background:var(--ink);color:#fff}.signs ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:.8rem 2rem;padding-top:1rem;padding-bottom:.2rem}
+.signs li{display:flex;align-items:center;gap:.8rem;font-weight:600}.sg{width:62px;flex:none;display:block}
 .start{background:var(--ink);color:#fff;position:sticky;bottom:0;z-index:3}
-.start .wrap{display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
-.start .big{font-size:2rem}
+.start .wrap{display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;padding-top:.9rem;padding-bottom:.9rem}
+.start .big{font-size:1.75rem}.start .big+.face{margin-left:1.2rem}.start .face{background:#fff;border-radius:50%}
+.start .acts{margin:0;align-items:center;flex:none}
 .start .btn{background:#fff;color:var(--ink);border-color:#fff;font-size:1.125rem;padding:.8rem 1.8rem}.start .btn:hover{background:#D5DCE3}
 .start .txt{color:#fff}
-.under{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(2rem,6vw,5rem);padding-top:2.6rem;padding-bottom:3rem}
-.under h2{margin-bottom:.9rem}.under p+p,.under li+li{margin-top:.6rem}
-.under p,.under li{max-width:62ch}
-.home-head p+p{margin-top:.9rem}
-.course{border-top:3px solid var(--ink);margin-top:1rem}.under .course li{max-width:none;margin:0}
-.course button{display:grid;grid-template-columns:1.6rem 1fr auto;gap:.6rem;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rope);background:none;padding:.55rem .4rem;align-items:baseline}
-.course button:hover{background:var(--paper)}.course .num{font-weight:800}
+.under{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:2.5rem clamp(2rem,5vw,4rem);padding-top:2.4rem;padding-bottom:3rem}
+.under h2{margin-bottom:.9rem}
+.course{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.course button{position:relative;display:flex;flex-direction:column;gap:.7rem;width:100%;height:100%;text-align:left;border:0;border-bottom:5px solid var(--ink);background:var(--paper);padding:1rem .9rem .8rem;line-height:1.2;transition:transform .12s}
+.course button:hover{transform:translateY(-3px)}.course .art{width:88%;margin:0 auto}
+.course .won{background:#F2B705}.course span{font-size:.875rem;margin-top:auto}
+.empty{display:flex;align-items:center;gap:1.2rem}.empty .face{width:92px;flex:none}
+.stack{display:flex;height:44px;gap:2px}.stack i{min-width:0;background:var(--line)}.stack .b{background:var(--blue)}.stack .x{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,var(--paper) 2px 6px)}
 .leaks{display:grid;grid-template-columns:auto 1fr auto;gap:.45rem .9rem;align-items:center;margin:1rem 0}
-.leaks i{display:block;height:12px;background:var(--ink);border-radius:0 3px 3px 0}
-.recent{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;border-top:1px solid var(--rope);padding-top:.7rem;margin-top:1rem}
-.recent span:nth-child(even){font-weight:650}
+.leaks i{display:block;height:14px;background:var(--ink)}
+.recent{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem .8rem;margin-top:1.4rem}
+.recent li{display:grid;grid-template-columns:46px 1fr;column-gap:.6rem;align-items:center;line-height:1.2}.recent .face{grid-row:1/3}.recent b{font-size:1.25rem;align-self:end}.recent span{font-size:.8125rem;align-self:start}
 
 /* match */
+.goal{background:#F2B705;font-weight:650}.goal .wrap{display:block;padding-top:.5rem;padding-bottom:.5rem}
 .posts{position:relative;flex:1 0 auto}
 .posts::before,.posts::after{content:"";position:absolute;top:0;bottom:0;width:12px;background:var(--blue);left:0}
 .posts::after{left:auto;right:0;background:var(--red)}
-.posts .wrap{padding-left:calc(12px + clamp(.9rem,3vw,2.4rem));padding-right:calc(12px + clamp(.9rem,3vw,2.4rem))}
-.bar{display:flex;justify-content:space-between;align-items:end;gap:.6rem 2rem;flex-wrap:wrap;padding-top:1.4rem;padding-bottom:1.1rem}
-.bar h1{font-size:clamp(2rem,4.4vw,3rem)}
-.bar .mute{margin-top:.35rem}
-.rounds{text-align:right}
-.rounds b{font-size:1.0625rem}
-.pips{display:flex;gap:5px;margin-top:.4rem;justify-content:flex-end}
-.pips i{width:26px;height:9px;border:2px solid var(--ink)}
-.pips i.on{background:var(--ink)}.pips i.now{background:#F2B705}
+.posts .wrap,.goal .wrap{padding-left:calc(12px + clamp(.9rem,3vw,2.4rem));padding-right:calc(12px + clamp(.9rem,3vw,2.4rem))}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:.6rem 2rem;padding-top:1rem;padding-bottom:.9rem}
+.ttl{display:flex;align-items:center;gap:1.1rem}.ttl .art{width:88px;flex:none;color:var(--blue)}
+.bar h1{font-size:clamp(1.9rem,4.2vw,2.9rem)}.bar p{margin-top:.2rem}
+.rounds{text-align:right;flex:none}.rounds b{font-size:1.0625rem}
+.melting{display:flex;gap:4px;margin-top:.3rem;justify-content:flex-end;align-items:flex-end;height:46px}
+.melting i{width:20px;background:var(--paper);border:2px solid var(--ink)}.melting .on{background:var(--ink)}.melting .now{background:#F2B705}
 .ring{background:var(--paper);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:.3rem 0}
-.rope{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3.2fr) minmax(130px,.9fr);gap:0 1.5rem;align-items:center;padding:.7rem 0}
-.rope+.rope{border-top:1px solid var(--line)}
-.rope h3 span{font-weight:400;color:var(--mute);display:block;font-size:.875rem}
-.rope .mine b{font-size:1.0625rem;color:var(--ink)}
-.rope .cell p{font-size:.875rem;color:var(--mute);line-height:1.35}
-.rope .them{text-align:right}
-.ends{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3.2fr) minmax(130px,.9fr);gap:0 1.5rem;font-size:.875rem;color:var(--mute);padding-top:.5rem}
+.rope,.ends{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,3fr) minmax(110px,.7fr);gap:0 1.5rem;align-items:center}
+.rope{padding:.5rem 0}.rope+.rope{border-top:1px solid var(--line)}
+.rope h3{font-size:.875rem;font-weight:500;color:var(--mute)}.rope .cell b{font-size:1.1875rem;font-weight:750;line-height:1.2;display:block}
+.rope .them{text-align:right}.rope .them b{color:var(--red)}.rope .them .met{color:var(--ink)}.rope .them p{font-size:.875rem;color:var(--mute)}.none{font-size:1.5rem;font-weight:800;color:var(--rope)}
+.worthbar{display:flex;align-items:center;gap:.5rem;margin-top:.2rem}.worthbar span{position:relative;flex:1;height:9px}.worthbar i{position:absolute;left:0;top:0;height:9px;transition:width .15s}
+.worthbar .full{background:#C8D3EE}.worthbar .mine{background:var(--blue)}.worthbar .tk{width:4px;height:15px;top:-3px;margin-left:-2px;background:var(--red)}.worthbar em{font-style:normal;font-size:.8125rem;min-width:4.4em}
+.ends{font-size:.875rem;color:var(--mute);padding-top:.4rem}
 .ends div:nth-child(2){display:flex;justify-content:space-between}.ends div:last-child{text-align:right}
 .track{position:relative;height:46px}
 .track .r{position:absolute;top:20px;height:6px;background:var(--rope)}
@@ -110,103 +122,131 @@ a{color:inherit;text-underline-offset:3px}
 .track input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #F2B705}
 .track input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #F2B705}
 .track input:disabled{cursor:default}
-.corners{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(2rem,6vw,5rem);padding-top:1.6rem;padding-bottom:2.2rem}
-.corner h2{font-size:1.75rem;margin-bottom:.5rem}
-.corner .sum{font-size:1.25rem;font-weight:700}
+.gauge{position:relative;height:112px;margin-top:.6rem}
+.gauge .line{position:absolute;left:0;right:0;top:40px;height:30px}.gauge .line i{position:absolute;top:0;bottom:0;transition:width .15s}
+.gauge .bad{left:0;background:var(--rope)}.gauge .good{background:#F2B705}.gauge .gone{right:0}
+.gauge .zero{position:absolute;top:32px;height:46px;width:4px;margin-left:-2px;background:var(--ink)}
+.pin{position:absolute;width:4px;margin-left:-2px;transition:left .15s}.pin.b{top:26px;height:44px;background:var(--blue)}.pin.t{top:40px;height:44px;background:var(--red)}
+.flag{position:absolute;color:#fff;padding:.15rem .6rem;white-space:nowrap;line-height:1.35;transition:left .15s,transform .15s}.flag.b{top:0;background:var(--blue)}.flag.t{top:82px;background:var(--red)}.flag b{font-weight:750}
+.zl,.ml{position:absolute;top:44px;font-size:.875rem;font-weight:650;line-height:22px;text-align:center;overflow:hidden;white-space:nowrap}
+.ml{right:0;top:84px;font-weight:500}
+.corners{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem clamp(2rem,5vw,4rem);padding-top:1rem;padding-bottom:1.8rem}
+.corner .sum{font-size:1.125rem}.corner .sum b{font-stretch:62%;font-weight:800;font-size:3.1rem;line-height:.9;color:var(--blue);margin-right:.2rem}.corner .sum.neg b{color:var(--ink)}
 .corner .sub{color:var(--mute);min-height:1.5em}
-.acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
-.say{display:grid;grid-template-columns:auto 1fr;gap:.5rem .8rem;align-items:center;margin-top:1rem}
-.say select{padding:.5rem;border:1px solid var(--mute);border-radius:3px;background:var(--paper);width:100%;min-width:0}
-.links{display:flex;flex-wrap:wrap;gap:0 1.3rem;margin-top:.5rem}
-.quote{font-size:1.3125rem;line-height:1.35;padding-left:.9rem;border-left:5px solid var(--red);margin-bottom:1rem;min-height:3.5em}
-.quote.bye{min-height:0}
-.askrow{margin-top:1.1rem}.askrow .mute{font-size:.9375rem}
-.log{border-top:1px solid var(--rope);padding:1rem 0 2rem}
+.acts,.tools{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.tools{margin-top:.6rem;gap:.4rem}
+.chips{border:0;margin:.9rem 0 0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:.4rem}.chips[hidden]{display:none}.chips legend,.asks p{padding:0;margin-bottom:.35rem;font-size:.9375rem;color:var(--mute);width:100%}
+.chips label{cursor:pointer}.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span,.chips .ask{display:block;background:var(--paper);border:1.5px solid var(--rope);border-radius:999px;padding:.3rem .85rem;line-height:1.35}
+.chips span:hover,.chips .ask:hover:not(:disabled){border-color:var(--ink)}
+.chips :checked+span{background:var(--blue);border-color:var(--blue);color:#fff}.chips :focus-visible+span{outline:3px solid #F2B705;outline-offset:2px}
+.chips .ask:disabled{opacity:.45;cursor:not-allowed}.chips .ask.used{opacity:1;background:var(--red);border-color:var(--red);color:#fff}
+.talk{display:grid;grid-template-columns:138px 1fr;gap:1.5rem;align-items:center}.talk figcaption{text-align:center;font-weight:700;margin-top:.3rem}
+.quote{position:relative;font-size:1.25rem;line-height:1.3;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:.8rem 1.1rem;font-weight:550}
+.quote::before{content:"";position:absolute;left:-17px;top:calc(50% - 11px);border:11px solid transparent;border-right-color:var(--ink);border-left:0;border-right-width:16px}
+.quote::after{content:"";position:absolute;left:-11px;top:calc(50% - 8px);border:8px solid transparent;border-right-color:#fff;border-left:0;border-right-width:12px}
+.log{border-top:1px solid var(--rope);padding:.9rem 0 1.6rem}
 .log summary{cursor:pointer;font-weight:650}
-.log li{display:grid;grid-template-columns:5.5rem 1fr;gap:.2rem 1rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
-.log li p{grid-column:2}
-.log i{font-style:normal;display:inline-block;width:10px;height:10px;margin-right:.5rem;background:var(--blue)}.log i.t{background:var(--red)}
-
-.goal{margin-top:.5rem;font-weight:650;border-left:5px solid #F2B705;padding-left:.6rem}
+.log li{padding:.7rem 0;display:flex;flex-direction:column;gap:.4rem;align-items:flex-start}
+.log li p{background:var(--blue);color:#fff;border-radius:12px;padding:.4rem .9rem;max-width:min(68ch,88%)}.log li .t{background:#fff;color:var(--ink);align-self:flex-end;border:2px solid var(--red)}
 .dock{display:none}
+.wait{padding:14vh 1rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.4rem}.wait .face{width:190px}.wait .big{font-size:4rem}
+.bye::before{left:calc(50% - 11px);top:-17px;border:11px solid transparent;border-bottom-color:var(--ink);border-top:0;border-bottom-width:16px}.bye::after{left:calc(50% - 8px);top:-11px;border:8px solid transparent;border-bottom-color:#fff;border-top:0;border-bottom-width:12px}
 
 /* lessons */
-.less{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem clamp(2rem,5vw,4.5rem);padding-top:2.4rem;padding-bottom:3rem;align-items:start}
-.less h1{font-size:clamp(2.6rem,5.6vw,4.4rem);margin:.4rem 0 1.1rem}
-.less section>p{max-width:58ch;font-size:1.0625rem}.less section>p+p{margin-top:.9rem}
-.less .so{font-weight:650}.less section>p.mute{font-size:.9375rem}
-.toy{background:var(--paper);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:1.4rem clamp(1rem,2.4vw,1.8rem) 1.7rem;min-width:0}
-.toy h2{margin-bottom:.6rem}.toy h3{margin-top:1rem}
-.toy .say1{margin-top:1rem;font-weight:650;min-height:3em}
-.ctl{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;margin-top:1rem}.ctl output{font-weight:700}
+.steps{display:flex;gap:6px;align-items:center;padding-top:.8rem;padding-bottom:.8rem;flex-wrap:wrap}.steps button:not(.txt){width:36px;height:36px;border:2px solid var(--ink);background:none;font-weight:750;border-radius:3px;padding:0}
+.steps .won{background:#F2B705!important}.steps [aria-current]{background:var(--ink)!important;color:#fff}.steps .txt{margin-left:auto}
+.less{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7.5fr);gap:2rem clamp(1.6rem,4vw,3.6rem);padding-top:1.6rem;padding-bottom:2.4rem;align-items:start}
+.less .pic{max-width:270px}
+.less h1{font-size:clamp(2.6rem,5.2vw,4.2rem);margin:1.1rem 0 .8rem}.less .lead{font-size:1.25rem;line-height:1.4;max-width:34ch}
+.toy{background:var(--paper);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:1.3rem clamp(1rem,2.4vw,1.8rem) 1.4rem;min-width:0}
+.toy h2{margin-bottom:.5rem}.toy h3{margin-top:.8rem;font-size:.9375rem}
+.toy .say1{margin-top:.9rem;font-weight:700;font-size:1.1875rem;line-height:1.3;min-height:2.6em}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;margin-top:.9rem}.ctl output{font-weight:750;font-size:1.1875rem}
 .ctl input{grid-column:1/3;width:100%;height:30px;margin:0;accent-color:var(--blue)}
-.seg{border:0;margin:1rem 0 0;padding:0;min-width:0}.seg legend{padding:0;margin-bottom:.35rem}
-.seg label{display:inline-block;margin:0 .4rem .4rem 0;cursor:pointer}.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg span{display:block;border:2px solid var(--ink);border-radius:3px;padding:.35rem .75rem;font-weight:600}
+.seg{border:0;margin:.9rem 0 0;padding:0;min-width:0}.seg legend{padding:0;margin-bottom:.35rem}
+.seg label{display:inline-block;margin:0 .4rem .4rem 0;cursor:pointer;vertical-align:top}.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;border:2px solid var(--ink);border-radius:3px;padding:.35rem .75rem;font-weight:600;text-align:center}.seg .face{width:62px;margin:.2rem auto .3rem;background:#fff;border-radius:50%}
 .seg :checked+span{background:var(--blue);border-color:var(--blue);color:#fff}.seg :focus-visible+span{outline:3px solid #F2B705;outline-offset:2px}
-.hb{margin-top:.7rem}.hb i{display:block;height:18px;min-width:2px;transition:width .2s}.hb .b{background:var(--blue)}.hb .t{background:var(--red)}.hb .k{background:var(--ink)}.hb span{font-weight:600}
-.zone{position:relative;height:52px;margin:0 13px;font-size:.875rem}.zone i{position:absolute;left:28%;width:36%;top:4px;height:10px;background:#F2B705}
-.zone b{position:absolute;top:18px;transform:translateX(-50%);font-weight:600;white-space:nowrap}
-.ch{display:block;width:100%;height:auto;margin-top:.8rem;font-size:14px}.ch text{fill:var(--ink)}.cap{font-size:.875rem}
-.cols{display:flex;align-items:flex-end;gap:3px;height:80px;margin-top:.4rem}.cols i{flex:1;background:var(--rope)}.cols .on{background:var(--blue)}
-.who li{margin-top:.5rem}.toy .who+.btn{margin-top:1rem}
-.toy .guess .btn{padding:.45rem .8rem}
-.hun{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:1.1rem 0 .7rem}.hun i{aspect-ratio:1;background:var(--line)}.hun .t{background:var(--red)}.hun .st{background:repeating-linear-gradient(135deg,var(--red) 0 3px,var(--paper) 3px 6px)}
-.st{background:repeating-linear-gradient(135deg,var(--red) 0 3px,var(--paper) 3px 6px);border:1px solid var(--red)}
-.ten{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:1.1rem}.ten i{font-style:normal;text-align:center;padding:.7rem 0;background:var(--line);font-size:.9375rem}.ten .y{background:var(--blue);color:#fff}
-.split{display:flex;margin-top:1.4rem;height:58px;color:#fff;font-weight:700;line-height:58px}.split i,.split b{font-style:normal;overflow:hidden;white-space:nowrap;padding:0 .7rem}.split i{background:var(--blue);transition:width .2s}.split b{background:var(--red);flex:1;text-align:right}
+.hb{margin-top:.6rem}.hb i{display:block;height:28px;min-width:2px;transition:width .2s}.hb .b,.worth .b,.melt .b{background:var(--blue)}.hb .t,.worth .t,.melt .t{background:var(--red)}.hb .k{background:var(--ink)}.hb span{font-weight:650}
+.road{position:relative;height:172px;margin:0 13px}.who1,.who2{position:absolute;top:0;width:92px;text-align:center;line-height:1.3}.who1{left:0}.who2{right:0}
+.bikeat{position:absolute;bottom:0;width:70px;transform:translateX(-50%);color:var(--ink)}.road+.ctl{margin-top:0}
+.zone{position:relative;height:48px;margin:0 13px;font-size:.875rem}.zone i{position:absolute;left:28%;width:36%;top:2px;height:14px;background:#F2B705}
+.zone b{position:absolute;top:20px;transform:translateX(-50%);font-weight:650;white-space:nowrap}
+.ch{display:block;width:100%;height:auto;margin-top:.6rem;font-size:14px}.ch text{fill:var(--ink)}.cap{font-size:.875rem}
+.cols{display:flex;align-items:flex-end;gap:3px;height:96px;margin-top:.4rem}.cols i{flex:1;background:var(--rope)}.cols .on{background:var(--blue)}
+.worth{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.6rem}.worth i{display:block;height:16px;margin-top:4px}.worth p{grid-column:1/3;font-size:.875rem}
+.who{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem .8rem;margin:1rem 0}.who li{text-align:center;line-height:1.2}.who b{display:block;margin:.4rem 0;font-size:.9375rem}.spk{display:block;width:100%}
+.guess{margin-top:1rem}.toy .guess{display:flex;flex-wrap:wrap;gap:.5rem}
+.hun{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:1.1rem 0 .7rem}.hun i{aspect-ratio:1;background:var(--line);border-radius:50%}.hun .t{background:var(--red)}.hun .st,.st{background:repeating-linear-gradient(135deg,var(--red) 0 3px,var(--paper) 3px 6px);border:1.5px solid var(--red)}
+.ten{display:grid;grid-template-columns:repeat(5,1fr);gap:12px clamp(12px,3vw,30px);margin-top:1.1rem}
+.melt{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:.8rem}.melt div{display:flex;align-items:flex-end;gap:4px;height:130px;border-bottom:4px solid var(--ink)}.melt i{flex:1}
+.split{display:flex;margin-top:1.3rem;height:72px;color:#fff;font-weight:750;font-size:1.375rem;line-height:72px}.split i,.split b{font-style:normal;overflow:hidden;white-space:nowrap;padding:0 .7rem}.split i{background:var(--blue);transition:width .2s}.split b{background:var(--red);flex:1;text-align:right;font-weight:750}
 .result{background:#F2B705;border-bottom:4px solid var(--ink)}.result:not(.ok){background:var(--paper)}
-.result .wrap{padding-top:1.3rem;padding-bottom:1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
-.result .big{font-size:2.25rem;margin-bottom:.3rem}.result p{max-width:64ch}.result .acts{margin:0}
+.result .wrap{padding-top:1rem;padding-bottom:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
+.result .big{font-size:2.25rem;margin-bottom:.2rem}.result .acts{margin:0}
 
 /* scorecard */
-.score{padding-top:2.2rem;padding-bottom:1.4rem;display:grid;grid-template-columns:auto 1fr;gap:1rem 2.5rem;align-items:end}
-.score .pct{font-size:clamp(6rem,17vw,12rem);line-height:.76}
-.score h1{font-size:clamp(2rem,4.6vw,3.25rem)}
-.score p{margin-top:.6rem;max-width:60ch}
-.sec{border-top:4px solid var(--ink);padding:1.4rem 0 2.6rem}
-.sec>h2{margin-bottom:.3rem}.sec>.mute{max-width:70ch;margin-bottom:1.1rem}
-.fall li{display:grid;grid-template-columns:5rem minmax(0,1.5fr) minmax(0,1.6fr);gap:.4rem 1.5rem;padding:.85rem 0;border-top:1px solid var(--rope)}
-.fall .n{font-weight:700}
-.fall .bars{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--rope) calc(25% - 1px) 25%)}
-.fall .bars i{position:absolute;top:3px;height:16px}
-.fall .keep{background:var(--blue);left:0}.fall .lost{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,var(--mat) 3px 6px);border:1px solid var(--ink)}
-.fall .amt{font-weight:650;margin-top:.25rem;display:flex;justify-content:space-between;gap:0 1rem;align-items:baseline;flex-wrap:wrap}
-.fall .why+.why{margin-top:.3rem}
-.key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:.3rem 0 .9rem;font-size:.9375rem}
-.key i{display:inline-block;width:14px;height:14px;margin-right:.45rem;vertical-align:-2px}
+.score{padding-top:1.8rem;padding-bottom:1.6rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem 2.8rem;align-items:center}
+.score .pct{font-size:clamp(7rem,20vw,15rem);line-height:.76}
+.score h1{font-size:clamp(1.9rem,3.8vw,2.9rem)}
+.who2x{display:grid;grid-template-columns:78px minmax(0,1fr) 78px;gap:1rem;align-items:center;margin-top:1rem}
+.pie{display:flex;height:46px;gap:2px}.pie i{min-width:0}.pie .b{background:var(--blue)}.pie .t{background:var(--red)}
+.pk{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:.4rem;font-weight:650}.pk span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:.4rem;background:var(--blue)}.pk .t::before{background:var(--red)}.pk span.x{background:none}.pk .x::before{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,var(--paper) 2px 5px);outline:1px solid var(--ink);outline-offset:-1px}
+.terms{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.terms li{background:var(--paper);border:2px solid var(--ink);border-radius:3px;padding:.3rem .8rem;line-height:1.25}.terms span{display:block;font-size:.8125rem;color:var(--mute)}
+.sec{border-top:4px solid var(--ink);padding:1.3rem 0 2.4rem}
+.sec>h2{margin-bottom:.5rem}
+.sec .guess{grid-template-columns:repeat(7,1fr)}.sec .tile{border-color:var(--rope);background:var(--paper)}.sec .tile:hover{border-color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.3rem;margin:.6rem 0 .9rem;font-size:.9375rem}
+.key i{display:inline-block;width:14px;height:14px;margin-right:.45rem;vertical-align:-2px}.kb{background:var(--blue)}.kt{background:var(--red);border-radius:50%}.kd{background:#F2B705;border:2px solid var(--ink);transform:rotate(45deg) scale(.85)}.kn{border:3px solid var(--ink);border-radius:50%;background:var(--paper)}.key .kl{height:3px;background:var(--ink);vertical-align:4px}.kx{outline:1px solid var(--ink);outline-offset:-1px}.key .btn{margin-left:auto}
+.fall{display:flex;gap:6px;padding-top:1.6rem}.fall li{flex:1;min-width:0;max-width:150px}
+.fall button{display:block;width:100%;border:0;background:none;padding:0}.colm{position:relative;display:block;height:230px;border-bottom:4px solid var(--ink)}
+.colm i{position:absolute;left:0;right:0}.keep{bottom:0;background:var(--blue)}.lost{border:2px solid var(--ink)}.colm em{position:absolute;left:0;right:0;font-style:normal;font-weight:700;font-size:.9375rem;white-space:nowrap}
+.fall b{display:block;margin-top:.35rem;padding:.2rem 0;font-weight:750}.fall button:hover b{background:var(--line)}.fall [aria-pressed=true] b{background:var(--ink);color:#fff}
+.fall button:not([aria-pressed=true]) .keep{opacity:.72}
+.turn{background:var(--paper);border-top:4px solid var(--ink);margin-top:.8rem;padding:1.1rem 1.3rem 1.3rem;display:grid;grid-template-columns:minmax(150px,auto) minmax(0,1fr) auto;gap:1rem 2.4rem;align-items:start}
+.turn .big{font-size:2.6rem;margin:.2rem 0}.turn .bt{font-weight:700;margin-top:.5rem}
+.diff{margin-top:.6rem;display:grid;gap:.4rem}.diff li{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .7rem}.diff li>span{min-width:9.5em;color:var(--mute)}.diff s{text-decoration-thickness:1.5px}.ar{width:28px;flex:none}
+.diff b{color:#fff;padding:.1rem .6rem;border-radius:3px;background:var(--blue)}.diff .dn{background:var(--red)}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.5rem 2.5rem;align-items:start}
+.mapgrid h3:not(:first-child){margin-top:1.7rem}.mapgrid .pie{margin-top:.6rem}.mapgrid p+p{margin-top:.6rem}
 .map{position:relative;background:var(--paper);border:1px solid var(--rope)}
 .map canvas{display:block;width:100%;height:auto}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:.5rem .7rem;font-size:.875rem;line-height:1.35;max-width:250px;border-radius:3px;display:none;z-index:2}
-.mapgrid p+p{margin-top:.8rem}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.9375rem;min-width:640px}
-th,td{text-align:left;padding:.5rem .8rem .5rem 0;border-bottom:1px solid var(--rope);vertical-align:top}
-th{font-weight:650}thead th{border-bottom:2px solid var(--ink)}
-td.n,th.n{text-align:right}
-.n+:not(.n){padding-left:1.4rem}
-.guess{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:.55rem .8rem;font-size:.875rem;line-height:1.4;width:max-content;max-width:270px;border-radius:3px;display:none;z-index:2;grid-template-columns:auto auto;gap:.1rem 1rem}.tip span:nth-of-type(even){font-weight:650}
+.deck{margin-top:1rem}.deck li{display:grid;grid-template-columns:1fr minmax(130px,auto) 1fr;gap:1rem;align-items:center;padding:.35rem 0}.deck{display:grid;grid-template-columns:1fr minmax(130px,190px) 1fr}.deck li{grid-column:1/4;grid-template-columns:subgrid}
+.deck .l,.deck .rr{display:flex;align-items:center;gap:.6rem;min-width:0}.deck .l{justify-content:flex-end}.deck i{height:34px;background:var(--blue);min-width:2px;flex:0 1 auto}.deck .rr i{background:var(--red)}.deck em{font-style:normal;flex:none}
+.deck .c{text-align:center;line-height:1.2}.deck .c span{display:block;font-size:.875rem;color:var(--mute)}
+.lies{display:grid;gap:1rem;margin-top:1.6rem}.lies li{display:grid;grid-template-columns:74px minmax(0,max-content) auto;gap:1.4rem;align-items:center}.lies .quote{font-size:1.0625rem}
+.foe{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2rem;align-items:center}.foe h2{margin-bottom:.5rem}.foe p{max-width:62ch;font-size:1.125rem}.foe .more p{font-size:1rem}
 .next{background:var(--ink);color:#fff}
-.next .wrap{padding-top:1.6rem;padding-bottom:1.6rem;display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.next .big{font-size:2rem}.next p{max-width:56ch}.next .acts{margin:0}
+.next .wrap{padding-top:1.2rem;padding-bottom:1.2rem;display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.next .big{font-size:2rem}.next p{max-width:56ch}.next .acts{margin:0}.next .face{width:74px;background:#fff;border-radius:50%}.next .bill>div{margin-left:.5rem}
 .next .btn{border-color:#fff}.next .btn:hover:not(:disabled){background:#fff;color:var(--ink)}
 .next .solid{background:#fff;color:var(--ink)}.next .btn.solid:hover:not(:disabled){background:#D5DCE3}
-.wait{padding:22vh 1rem;text-align:center}.wait .big{font-size:3rem}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 2rem;padding:1.1rem clamp(1rem,4vw,2.5rem);background:var(--ink);color:#fff;border-top:1px solid #34404C}
 
 @media (min-width:1080px){.next .wrap{flex-wrap:nowrap}.next .acts{flex:none}}
 @media (max-width:820px){
-  .home-head,.poster,.under,.corners,.mapgrid,.score,.less{grid-template-columns:1fr}
+  .poster,.under,.corners,.mapgrid,.score,.less{grid-template-columns:minmax(0,1fr)}
+  .home-head{display:block}.home-head p{margin-top:.9rem}.about{min-height:0}
+  .tile{padding:.6rem .3rem .5rem}.tile b{font-size:.8125rem}.tiles{gap:7px}
+  .signs ul{grid-template-columns:1fr 1fr 1fr;gap:.8rem}.signs li{flex-direction:column;text-align:center;font-size:.875rem;line-height:1.25;gap:.4rem}
+  .start .big{display:none}.start .face{width:44px}.start .big+.face{margin-left:0}.start .btn{padding:.6rem 1.1rem;font-size:1rem}.start .wrap{padding-top:.6rem;padding-bottom:.6rem}.start .txt{font-size:.875rem;max-width:6.5rem;line-height:1.2}.start .acts{flex-wrap:nowrap}
+  .course{grid-template-columns:1fr 1fr}
+  .bar .art{width:62px}.melting i{width:12px;border-width:1.5px}.melting{height:36px;gap:3px;overflow:hidden}.bar{gap:.6rem 1rem}.ttl{gap:.7rem}.rounds b{font-size:.9375rem}
+  .rope{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.1rem 1rem}.rope .track{grid-column:1/3;grid-row:2}.ends div:first-child,.ends div:last-child{display:none}.ends{grid-template-columns:1fr}
+  .corner.t{order:-1}.talk{grid-template-columns:96px 1fr;gap:1.3rem}.quote{font-size:1.0625rem;padding:.7rem .9rem}
+  .flag{font-size:.9375rem}.ml{display:none}
   .dock{display:flex;position:sticky;bottom:0;z-index:3;background:var(--paper);border-top:3px solid var(--ink);margin:0 12px;padding:.6rem .9rem;gap:.8rem;align-items:center;justify-content:space-between;font-weight:650;line-height:1.25}.dock .btn{flex:none}
-  .start .big{font-size:1.375rem}.start .btn{padding:.6rem 1.1rem;font-size:1rem}.start .wrap{padding-top:.6rem;padding-bottom:.6rem;flex-wrap:nowrap}.start .acts{flex:none}
-  .ten{gap:3px}.ten i{font-size:.8125rem}
-  .home-head{align-items:start}.about{min-height:0}
-  .rope{grid-template-columns:1fr 1fr;gap:.1rem 1rem}.rope .track{grid-column:1/3;grid-row:2}.ends div:first-child,.ends div:last-child{display:none}.ends{grid-template-columns:1fr}
-  .fall li{grid-template-columns:4.5rem 1fr}.fall .words{grid-column:1/3;grid-row:2}
-  .rounds{text-align:left}.pips{justify-content:flex-start}
-  .log li{grid-template-columns:1fr}.log li p{grid-column:1}
-  .corner.t{order:-1}
+  .less .pic{max-width:170px}.hun{grid-template-columns:repeat(10,1fr);max-width:270px}.who{grid-template-columns:repeat(3,1fr)}
+  .score{gap:1.4rem}.who2x{grid-template-columns:52px minmax(0,1fr) 52px;gap:.7rem}
+  .sec .guess{grid-template-columns:repeat(4,1fr)}
+  .fall{gap:3px}.colm{height:180px}.colm em{display:none}.turn{grid-template-columns:1fr;padding:1rem}
+  .deck{grid-template-columns:1fr 104px 1fr}.deck li{gap:.5rem}.deck .l,.deck .rr{flex-direction:column;gap:.1rem;font-size:.8125rem}.deck .l{align-items:flex-end}.deck .rr{align-items:flex-start}.deck i{height:20px}.deck .c{font-size:.9375rem}
+  .lies li{grid-template-columns:56px minmax(0,1fr);gap:.3rem 1.2rem}.lies b{grid-column:2}
+  .foe{grid-template-columns:86px minmax(0,1fr);gap:1.1rem;align-items:start}
+  .diff li>span{min-width:100%}.seg .face{width:46px}.seg label{margin-right:.25rem}.seg span{padding:.35rem .6rem}
+  .next .bill>.face:first-child,.vs{display:none}
+  .steps button:not(.txt){width:31px;height:34px}.steps{gap:4px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -219,7 +259,74 @@ td.n,th.n{text-align:right}
   <a href="https://amogh-code.github.io/">All my cool projects</a>
 </footer>
 <div id="live" class="sr" aria-live="polite"></div>
-<script>/* The five deals and seven opponents. Every option carries a rupee value for each side.
+<script>/* Every picture in the gym, drawn as small SVGs from the same few colours. */
+(function (G) {
+  const K = '#0F1720', W = '#F7F9FA', R = '#C4202B', B = '#1540BF', Y = '#F2B705', S = '#C9D1D9';
+  const svg = (vb, body, cls, label) => `<svg class="${cls || ''}" viewBox="${vb}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${body}</svg>`;
+  const P = (d, o) => `<path d="${d}" ${o}/>`, C = (x, y, r, o) => `<circle cx="${x}" cy="${y}" r="${r}" ${o}/>`, Q = (x, y, w, h, o) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${o}/>`;
+  const line = (d, w, c) => P(d, `fill="none" stroke="${c || K}" stroke-width="${w || 3.5}" stroke-linecap="round" stroke-linejoin="round"`);
+
+  /* ---------- faces ---------- moods: calm, happy, cross, sly */
+  const mouth = (x, y, w, mood, c) => mood === 'happy' ? P(`M${x - w} ${y - 2}Q${x} ${y + w * 1.35} ${x + w} ${y - 2}Z`, `fill="${c || K}"`) : mood === 'cross' ? line(`M${x - w} ${y + 5}Q${x} ${y - 6} ${x + w} ${y + 5}`, 3.5, c) : mood === 'sly' ? line(`M${x - w} ${y + 2}Q${x + 2} ${y + 6} ${x + w} ${y - 5}`, 3.5, c) : line(`M${x - w * .8} ${y}H${x + w * .8}`, 3.5, c);
+  const brows = (x, y, gap, mood, c) => mood === 'cross' ? line(`M${x - gap - 7} ${y - 4}L${x - gap + 7} ${y + 3}M${x + gap + 7} ${y - 4}L${x + gap - 7} ${y + 3}`, 3.5, c) : mood === 'happy' ? line(`M${x - gap - 6} ${y}Q${x - gap} ${y - 6} ${x - gap + 6} ${y}M${x + gap - 6} ${y}Q${x + gap} ${y - 6} ${x + gap + 6} ${y}`, 3, c) : mood === 'sly' ? line(`M${x - gap - 6} ${y + 1}H${x - gap + 6}M${x + gap - 6} ${y - 1}Q${x + gap} ${y - 8} ${x + gap + 6} ${y - 2}`, 3, c) : '';
+  const eyes = (x, y, gap, r, c) => C(x - gap, y, r, `fill="${c || K}"`) + C(x + gap, y, r, `fill="${c || K}"`);
+
+  const FACE = {
+    // Round, eager, hands already up.
+    pleaser: m => P('M6 66Q4 48 14 44L20 62ZM94 66Q96 48 86 44L80 62Z', `fill="${Y}" stroke="${K}" stroke-width="3"`) + C(50, 50, 33, `fill="${Y}"`) + C(29, 58, 6, `fill="${R}" opacity=".55"`) + C(71, 58, 6, `fill="${R}" opacity=".55"`) + eyes(50, 44, 12, 4.5) + brows(50, 32, 12, m === 'calm' ? 'happy' : m) + mouth(50, 60, 14, m === 'calm' ? 'happy' : m),
+    // A hand mirror: one half is the other half, inverted.
+    mirror: m => Q(45, 80, 10, 18, `fill="${K}" rx="3"`) + P('M50 6A32 38 0 0 0 50 86Z', `fill="${W}"`) + P('M50 6A32 38 0 0 1 50 86Z', `fill="${B}"`) + P('M50 6A32 38 0 0 1 50 86A32 38 0 0 1 50 6Z', `fill="none" stroke="${K}" stroke-width="5"`) + C(37, 42, 4.5, `fill="${K}"`) + C(63, 42, 4.5, `fill="${W}"`)
+      + `<g clip-path="inset(0 50% 0 0)">${brows(50, 31, 13, m) + mouth(50, 62, 14, m)}</g>` + `<g clip-path="inset(0 0 0 50%)">${brows(50, 31, 13, m, W) + mouth(50, 62, 14, m, W)}</g>`,
+    // Bricks.
+    wall: m => Q(14, 12, 72, 76, `fill="${R}"`) + line('M14 27H86M14 42H86M14 72H86M38 12V27M64 12V27M26 27V34M76 27V34M24 72V88M50 72V88M74 72V88', 2.5, W) + Q(20, 38, 60, 32, `fill="${R}"`) + Q(28, 41, 14, 7, `fill="${W}"`) + Q(58, 41, 14, 7, `fill="${W}"`) + C(37, 44.5, 3, `fill="${K}"`) + C(63, 44.5, 3, `fill="${K}"`) + line(m === 'cross' ? 'M26 35L43 40M74 35L57 40' : 'M26 38H43M74 38H57', 4) + (m === 'happy' ? line('M38 60Q50 66 62 60', 4) : line('M37 61H63', 4)),
+    // Wig, collar, no smile without cause.
+    judge: m => P('M28 86H72L62 98H38Z', `fill="${K}"`) + P('M42 84H58L50 99Z', `fill="${W}"`) + [[24, 30], [20, 44], [22, 58], [25, 71], [76, 30], [80, 44], [78, 58], [75, 71], [34, 18], [50, 13], [66, 18]].map(p => C(p[0], p[1], 10, `fill="${W}" stroke="${K}" stroke-width="2.5"`)).join('') + P('M28 34Q50 20 72 34V60Q70 84 50 86Q30 84 28 60Z', `fill="#C9B6E4"`) + eyes(50, 48, 11, 4) + brows(50, 38, 11, m === 'calm' ? 'calm' : m) + (m === 'calm' ? line('M33 39H45M55 39H67', 3) : '') + mouth(50, 69, 11, m),
+    // Hat, dark glasses, a card in the band.
+    bluffer: m => C(50, 56, 30, `fill="#3E9B78"`) + `<g transform="rotate(14 70 16)">${Q(62, 2, 15, 22, `fill="${W}" stroke="${K}" stroke-width="2"`)}${P('M69.500 7Q75 13 74 15Q72 18 70 15L71 19H68L69 15Q67 18 65 15Q64 13 69.500 7Z', `fill="${K}"`)}</g>` + P('M24 33Q26 8 50 10Q74 8 76 33Z', `fill="${K}"`) + Q(24, 25, 52, 7, `fill="${R}"`) + Q(10, 32, 80, 7, `fill="${K}" rx="3.500"`) + P('M23 47H47V54Q45 62 35 62Q24 62 23 54ZM53 47H77V54Q76 62 65 62Q55 62 53 54Z', `fill="${K}"`) + line('M47 49H53', 3) + (m === 'cross' ? mouth(50, 72, 10, 'cross') : line('M40 74Q52 78 61 69', 3.5)),
+    // Glasses that see too much.
+    reader: m => P('M20 40Q20 10 50 10Q80 10 80 40L76 30H24Z', `fill="${K}"`) + P('M22 30H78V58Q76 86 50 88Q24 86 22 58Z', `fill="#9CC3F5"`) + P('M20 34Q22 12 50 12Q78 12 80 34Q60 24 50 32Q40 24 20 34Z', `fill="${K}"`) + C(35, 50, 14, `fill="${W}" stroke="${K}" stroke-width="4"`) + C(65, 50, 14, `fill="${W}" stroke="${K}" stroke-width="4"`) + line('M49 50H51', 4) + C(38, 52, 5, `fill="${K}"`) + C(62, 52, 5, `fill="${K}"`) + (m === 'cross' ? line('M24 31L44 37M76 31L56 37', 3.5) : '') + mouth(50, 75, 9, m === 'calm' ? 'sly' : m),
+    // A head full of curves.
+    theorist: m => P('M50 4Q84 6 80 42Q78 60 68 72Q62 90 50 90Q38 90 32 72Q22 60 20 42Q16 6 50 4Z', `fill="${W}" stroke="${K}" stroke-width="3.500"`) + line('M32 12V36H70', 2.5, B) + line('M34 14Q38 32 68 34', 3, R) + C(46, 27.500, 3.500, `fill="${Y}" stroke="${K}" stroke-width="1.500"`) + eyes(50, 52, 12, 4) + (m === 'cross' || m === 'happy' ? brows(50, 45, 12, m) : line('M32 45H44M56 45H68', 2.5)) + mouth(50, 73, 9, m),
+    hidden: () => P('M50 8Q78 8 78 40Q78 62 66 70Q92 76 94 100H6Q8 76 34 70Q22 62 22 40Q22 8 50 8Z', `fill="${K}"`) + `<text x="50" y="54" text-anchor="middle" font-size="42" font-weight="800" fill="${Y}">?</text>`,
+    // A plain person for the crowd scenes, and the player.
+    person: m => C(50, 50, 40, `fill="${m === 'cross' ? S : m === 'happy' ? Y : W}" stroke="${K}" stroke-width="4"`) + eyes(50, 42, 14, 5.500) + brows(50, 30, 14, m === 'cross' ? 'cross' : 'calm') + mouth(50, 62, 17, m),
+    you: m => C(50, 50, 40, `fill="${B}"`) + eyes(50, 42, 14, 5.500, W) + brows(50, 30, 14, m === 'cross' ? 'cross' : 'calm', W) + mouth(50, 62, 17, m, W)
+  };
+  G.face = (id, mood, label) => svg('0 0 100 100', FACE[id](mood || 'calm'), 'face', label);
+
+  /* ---------- deals ---------- white on blue, or ink on paper through currentColor */
+  const c = 'currentColor', L = (d, w) => P(d, `fill="none" stroke="${c}" stroke-width="${w || 5}" stroke-linecap="round" stroke-linejoin="round"`);
+  const DEAL = {
+    bike: C(24, 58, 16, `fill="none" stroke="${c}" stroke-width="5"`) + C(96, 58, 16, `fill="none" stroke="${c}" stroke-width="5"`) + C(24, 58, 4, `fill="${c}"`) + C(96, 58, 4, `fill="${c}"`) + P('M42 28Q58 20 74 30L70 42H48Z', `fill="${c}"`) + P('M14 32Q26 26 42 32L40 40H24Z', `fill="${c}"`) + L('M24 58L44 40M50 58H72L78 32M96 58L80 16M80 16H70M80 16L90 14') + Q(48, 46, 22, 16, `fill="${c}" rx="3"`) + C(88, 26, 6, `fill="${Y}"`),
+    flat: P('M30 12H90V76H30Z', `fill="${c}"`) + [[38, 20], [55, 20], [72, 20], [38, 37], [72, 37], [38, 54], [72, 54]].map((p, i) => Q(p[0], p[1], 11, 10, `fill="${i === 1 || i === 6 ? Y : K}"`)).join('') + Q(54, 52, 13, 24, `fill="${K}"`) + Q(52, 37, 17, 10, `fill="${K}"`) + L('M14 76H106', 5),
+    freelance: Q(26, 12, 68, 46, `fill="none" stroke="${c}" stroke-width="5" rx="4"`) + P('M12 64H108L102 74H18Z', `fill="${c}"`) + L('M44 46L56 26L66 40L74 32', 4) + C(76, 24, 5, `fill="${Y}"`),
+    job: Q(20, 26, 80, 48, `fill="${c}" rx="5"`) + L('M46 26V16H74V26') + Q(20, 44, 80, 5, `fill="${K}"`) + Q(52, 40, 16, 13, `fill="${Y}"`),
+    seed: P('M22 60H98L90 78H30Z', `fill="${c}"`) + L('M60 60V32') + P('M60 40Q34 40 32 16Q58 16 60 40Z', `fill="${c}"`) + P('M60 34Q62 12 88 12Q86 34 60 34Z', `fill="${Y}"`)
+  };
+  G.dealArt = id => svg('0 0 120 84', DEAL[id], 'art');
+
+  /* ---------- lessons ---------- */
+  const LES = {
+    walkaway: Q(62, 8, 34, 68, `fill="${W}" stroke="${K}" stroke-width="4"`) + P('M62 8L84 18V84L62 76Z', `fill="${Y}" stroke="${K}" stroke-width="4" stroke-linejoin="round"`) + C(77, 50, 3, `fill="${K}"`) + C(34, 24, 8, `fill="${B}"`) + line('M34 34L32 54L22 72M32 54L44 70M34 38L48 46M34 38L22 48', 5.5, B),
+    open: P('M22 34L74 12V68L22 50Z', `fill="${B}"`) + Q(10, 34, 14, 16, `fill="${K}"`) + line('M30 53L36 74H44L40 56', 5) + line('M84 26L98 18M86 40H104M84 54L98 62', 5, R),
+    steps: [[14, 62, 30], [46, 52, 20], [70, 45, 13], [88, 40, 9]].map((p, i) => Q(p[0], p[1], p[2], 78 - p[1], `fill="${i ? B : R}"`)).join('') + line('M10 80H110', 4),
+    trade: line('M12 28H76M62 14L77 28L62 42M108 62H44M58 48L43 62L58 76', 7, B) + C(22, 62, 11, `fill="${R}"`) + Q(88, 18, 20, 20, `fill="${Y}"`),
+    read: line('M12 18Q30 58 108 62', 5, R) + P('M34 34Q60 8 86 34Q60 60 34 34Z', `fill="${W}" stroke="${K}" stroke-width="4"`) + C(60, 34, 9, `fill="${B}"`),
+    talk: P('M16 10H104V56H56L38 76V56H16Z', `fill="${W}" stroke="${K}" stroke-width="4.500" stroke-linejoin="round"`) + line('M30 26H76', 6, R) + line('M30 40H90', 6, S),
+    fair: line('M60 12V72M40 76H80M24 24H96', 5) + P('M10 48H38Q36 62 24 62Q12 62 10 48Z', `fill="${B}"`) + P('M82 48H110Q108 62 96 62Q84 62 82 48Z', `fill="${R}"`) + line('M24 24L11 48M24 24L37 48M96 24L83 48M96 24L109 48', 3),
+    time: line('M34 8H86M34 78H86', 6) + P('M40 10H80Q80 34 62 43Q80 52 80 76H40Q40 52 58 43Q40 34 40 10Z', `fill="${W}" stroke="${K}" stroke-width="4"`) + P('M48 24H72Q68 34 60 39Q52 34 48 24ZM44 74Q46 60 60 56Q74 60 76 74Z', `fill="${Y}"`)
+  };
+  G.lessonArt = id => svg('0 0 120 88', LES[id], 'art');
+
+  /* ---------- small signs ---------- */
+  G.sign = {
+    hidden: svg('0 0 60 44', Q(8, 4, 26, 36, `fill="${W}" stroke="${K}" stroke-width="2" transform="rotate(-10 21 22)"`) + Q(26, 5, 26, 36, `fill="${R}" stroke="${W}" stroke-width="3" transform="rotate(8 39 23)"`) + `<text x="39" y="31" text-anchor="middle" font-size="22" font-weight="800" fill="${W}" transform="rotate(8 39 23)">?</text>`, 'sg'),
+    rounds: svg('0 0 60 44', [36, 34, 32, 30, 28, 26, 24, 22].map((h, i) => Q(3 + i * 7, 40 - h, 5, h, `fill="${i < 2 ? Y : W}"`)).join(''), 'sg'),
+    door: svg('0 0 60 44', Q(22, 3, 20, 38, `fill="${W}"`) + P('M22 3L35 9V44L22 41Z', `fill="${Y}"`) + line('M4 23H16M11 17L17 23L11 29', 4, W), 'sg')
+  };
+})(globalThis.NG = globalThis.NG || {});
+
+/* The five deals and seven opponents. Every option carries a rupee value for each side.
    `me` and `them` are base values with 0 at the worst option. Each match multiplies
    the non-price issues by a hidden scale, so priorities differ from match to match.
    Options are listed from best for the player to worst for the player. */
@@ -830,30 +937,30 @@ td.n,th.n{text-align:right}
     return { strong: 'I have a very good alternative, so I can walk.', fair: 'I have another option. It is all right, nothing special.', weak: 'Honestly, my other option is not great.' }[a.level];
   };
 
-  const swap = (g, from, to) => { const a = []; for (let i = 0; i < g.nI; i++) { const x = g.opt[i][from], y = g.opt[i][to]; if (x !== y) a.push(cardTerm(g, i, y) + ' instead of ' + g.sc.issues[i].labels[x].toLowerCase().replace(/ l$/, ' L')); } return a; };
   const package_ = (g, d) => list(g.sc.issues.map((x, i) => cardTerm(g, i, g.opt[i][d])));
+  /* The terms that differ between two packages, for drawing. `up` means the change helps the player. */
+  G.changes = (g, from, to) => g.sc.issues.map((is, i) => { const x = from < 0 ? -1 : g.opt[i][from], y = g.opt[i][to]; return x === y ? null : { name: is.name, from: x < 0 ? '' : is.labels[x], to: is.labels[y], up: x < 0 || g.myVal[i][y] > g.myVal[i][x] }; }).filter(Boolean);
 
-  /* One scorecard entry in plain words. */
+  /* One scorecard entry: what happened, the better move in a few words, and the terms it would have changed. */
   G.explain = function (g, ply, t, money) {
-    const m = ply.mv, n = ply.n, L = t.line, what = [];
+    const m = ply.mv, n = ply.n, L = t.line, what = [], from = m.t === 'offer' ? m.d : m.t === 'accept' ? n.deal : -1;
     const worth = d => g.my[d] >= 0 ? money(g.my[d]) + ' over your walk-away' : money(-g.my[d]) + ' under your walk-away';
-    if (m.t === 'pass') what.push('You asked them to open.');
+    if (m.t === 'pass') what.push('You let them open.');
     if (m.t === 'walk') what.push('You walked away.');
-    if (m.t === 'accept') what.push('You accepted their offer, ' + worth(n.deal) + '.');
-    if (m.t === 'offer') what.push((ply.s.mine.length ? 'You offered a package ' : 'You opened with a package ') + worth(m.d) + (n.status === 'deal' ? ', and they signed.' : n.status === 'left' ? ', and they left the table.' : '.'));
+    if (m.t === 'accept') what.push('You took their offer, ' + worth(n.deal) + '.');
+    if (m.t === 'offer') what.push('You asked for ' + worth(m.d) + (n.status === 'deal' ? '. They signed.' : n.status === 'left' ? '. They left.' : '.'));
     if (m.say) what.push(m.say.t === 'final' ? 'You called it final.' : m.say.t === 'priority' ? 'You said ' + g.sc.issues[m.say.i].name.toLowerCase() + ' mattered most.' : m.say.over ? 'You overstated your alternative.' : 'You told them your real walk-away.');
-    let better = '';
+    let better = '', diff = [];
     if (t.small) {
-      const from = m.t === 'offer' ? m.d : m.t === 'accept' ? n.deal : -1;
-      if (L.kind === 'sign') { const c = from >= 0 ? swap(g, from, L.d) : []; better = 'They would have signed this on the spot: ' + (c.length && c.length < 4 ? list(c) : package_(g, L.d)) + '.'; }
-      else if (L.kind === 'wait') better = (from >= 0 && n.status === 'deal' ? 'Holding out paid more. By round ' + L.q + ' they would have signed ' : 'The best line from here ran to round ' + L.q + ', where they sign ') + package_(g, L.d) + '.';
-      else if (L.kind === 'waitTake') better = 'The best line from here ran to round ' + L.q + ', where they offer ' + package_(g, L.d) + '.';
-      else if (L.kind === 'accept') better = 'The offer already on the table was the best you could still get. Taking it was the move.';
-      else if (L.kind === 'walk') better = 'Your fallback was worth more than anything left here.';
-      const add = { time: L.kind.startsWith('wait') ? '' : 'This round changed little, so what you lost is mostly the 4% it cost.', talk: 'What you said did more harm than the offer itself.', pushed: 'They had run out of patience with offers that did not move.', gave: 'The step was bigger than it had to be.', stalled: 'They needed to see some movement.', walked: 'There was still a gain to be had.' }[t.why];
-      if (add) better += ' ' + add;
-    } else better = t.why === 'settled' || n.status === 'deal' ? 'Nothing better was left to find.' : 'No real cost.';
-    return { what: what.join(' '), better };
+      if (L.kind === 'sign') better = 'They would have signed this, right then';
+      else if (L.kind === 'wait') better = 'By round ' + L.q + ' they would have signed this';
+      else if (L.kind === 'waitTake') better = 'By round ' + L.q + ' they would have offered this';
+      else if (L.kind === 'accept') better = 'Best move: take the offer on the table';
+      else if (L.kind === 'walk') better = 'Best move: walk away';
+      else better = 'Nothing better was left';
+      if (L.d !== undefined && L.kind !== 'accept') diff = G.changes(g, from, L.d);
+    } else better = t.why === 'settled' || n.status === 'deal' ? 'Nothing better was left' : 'No real cost';
+    return { what: what.join(' '), better, diff };
   };
   Object.assign(G, { term, cardTerm, list, cap, package_ });
 })(globalThis.NG = globalThis.NG || {});
@@ -897,78 +1004,81 @@ td.n,th.n{text-align:right}
     const deal = run.price ? `<rect x="-7" y="-7" width="14" height="14" fill="#F2B705" stroke="#0F1720" stroke-width="2.5" transform="translate(${x(run.round)} ${y(run.price)}) rotate(45)"/><text x="${x(run.round) + 14}" y="${y(run.price) + 5}" font-weight="700">₹${run.price / 1000}k</text>` : '';
     return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price offered by each side in every round">${g}${line(run.you, '#1540BF')}${line(run.them, '#C4202B')}${deal}</svg><p class="mute cap">Price by round. Blue squares are your offers, red dots are theirs.</p>`;
   }
+  /* A bare line of one side's prices. */
+  const spark = a => `<svg class="spk" viewBox="0 0 120 50" aria-hidden="true"><path d="M${a.map((p, i) => (4 + i * 16) + ' ' + (4 + (110000 - p) / 22000 * 42).toFixed(1)).join('L')}" fill="none" stroke="#C4202B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   const wire = (el, f) => { el.addEventListener('input', f); f(); };
   const val = (el, id) => +el.querySelector('#' + id).value, out = (el, id, t) => { el.querySelector(`output[for=${id}]`).textContent = t; };
 
   /* The opponents in the guessing game, and the uneven offers they react to. */
   G.QUIZ = { ids: ['pleaser', 'mirror', 'wall', 'bluffer', 'theorist'], start: 78000, steps: [0, 5000, 0, 0, 5000, 0, 0, 0] };
 
+  const nameOf = id => G.OPPONENTS.find(o => o.id === id).name;
   const PATTERNS = { big: ['Big steps first', [8, 5, 3, 2, 1, 1, 0]], even: ['Even steps', [3, 3, 3, 3, 3, 3, 2]], small: ['Small steps', [1, 1, 1, 1, 1, 1, 1]], stall: ['Hold, then rush', [0, 1, 1, 2, 3, 5, 8]] };
 
   G.LESSONS = [
-    { id: 'walkaway', title: 'Know your walk-away',
+    { id: 'walkaway', lead: 'Your fallback sets your limit. They have a limit too. The deal lives between them.', title: 'Know your walk-away',
       idea: ['Before you argue about a price, work out what you will do if there is no deal. That fallback sets your limit. Any deal better than it is worth signing, and any deal worse than it is not, however long you have been talking.',
         'The other side has a limit too. If the two limits overlap, there is a range of prices that leaves both of you better off. Bargaining is about where in that range you land.'],
       toy(el) {
-        el.innerHTML = '<h2>One bike, two limits</h2><p>You would pay up to ₹1,02,000. The seller would take ₹84,000 or more. Move the price.</p>' + range('p1', 'Price', 70000, 120000, 1000, 112000) + '<div class="zone"><i></i><b style="left:28%">Their limit</b><b style="left:64%">Your limit</b></div><div id="r1"></div><p class="say1" aria-live="polite"></p>';
-        wire(el, () => { const p = val(el, 'p1'), a = 102000 - p, b = p - 84000; out(el, 'p1', inr(p)); el.querySelector('#r1').innerHTML = bar('b', a / 360, a >= 0 ? 'You gain ' + inr(a) : 'You lose ' + inr(-a)) + bar('t', b / 360, b >= 0 ? 'They gain ' + inr(b) : 'They lose ' + inr(-b));
-          el.querySelector('.say1').textContent = a < 0 ? 'You should walk. Your fallback is better than this.' : b < 0 ? 'They would walk. You cannot buy it at this price.' : 'Both of you would sign. Together you gain ₹18,000, whatever the price. The price only decides who gets it.'; });
+        el.innerHTML = '<h2>Drag the price</h2><div class="road"><div class="who1"></div><div class="bikeat">' + G.dealArt('bike') + '</div><div class="who2"></div></div>' + range('p1', 'Price', 70000, 120000, 1000, 112000) + '<div class="zone"><i></i><b style="left:28%">Seller’s limit</b><b style="left:64%">Your limit</b></div><div id="r1"></div><p class="say1" aria-live="polite"></p>';
+        wire(el, () => { const p = val(el, 'p1'), a = 102000 - p, b = p - 84000; out(el, 'p1', inr(p)); el.querySelector('.bikeat').style.left = (p - 70000) / 500 + '%'; el.querySelector('.who1').innerHTML = G.face('you', a > 0 ? 'happy' : 'cross') + '<b>You</b>'; el.querySelector('.who2').innerHTML = G.face('person', b > 0 ? 'happy' : 'cross') + '<b>Seller</b>'; el.querySelector('#r1').innerHTML = bar(a >= 0 ? 'b' : 'x', Math.abs(a) / 360, a >= 0 ? 'You gain ' + inr(a) : 'You lose ' + inr(-a)) + bar(b >= 0 ? 't' : 'x', Math.abs(b) / 360, b >= 0 ? 'They gain ' + inr(b) : 'They lose ' + inr(-b));
+          el.querySelector('.say1').textContent = a < 0 ? 'You should walk.' : b < 0 ? 'They would walk.' : 'You would both sign. There is ₹18,000 to share, and the price decides who gets it.'; });
       },
       so: 'In a real match you only know your own limit. Finding theirs is the skill.',
       match: { sc: 'bike', opp: 'pleaser' }, goal: 'sign any deal above your walk-away', pass: M => M.a.end.status === 'deal' && M.a.got > 0,
       src: 'Fisher and Ury, Getting to Yes (1981), who named the idea BATNA.' },
 
-    { id: 'open', title: 'Open well, not wildly',
+    { id: 'open', lead: 'The first number pulls the last one toward it. Go too far, though, and nobody listens.', title: 'Open well, not wildly',
       idea: ['The first number pulls the rest of the conversation toward it. In experiments, whoever made the first offer ended with a better price, and the first number was a strong guide to the last one.',
         'There is a limit to this. If your opening is so far out that the other side does not treat it as real, your next few moves do not count as movement, and you have spent your rounds on nothing.'],
       toy(el) {
         const runs = []; for (let p = 70000; p <= 100000; p += 2000) runs.push(G.plannedBuyer('mirror', 3, p, () => 2000)); const mx = Math.max(...runs.map(r => r.gain));
-        el.innerHTML = '<h2>Same buyer, sixteen openings</h2><p>This buyer adds ₹2,000 every round against The Mirror. Only the opening changes. Find the opening that pays best.</p>' + range('p2', 'Your opening', 0, 15, 1, 11) + '<div id="c2"></div><h3>What you gain from each opening</h3><div class="cols"></div><p class="say1" aria-live="polite"></p>';
+        el.innerHTML = '<h2>Find the best opening</h2><p>You add ₹2,000 a round. Only the opening changes.</p>' + range('p2', 'Your opening', 0, 15, 1, 11) + '<div id="c2"></div><h3>What you gain from each opening</h3><div class="cols"></div><p class="say1" aria-live="polite"></p>';
         wire(el, () => { const k = val(el, 'p2'), r = runs[k], best = r.gain > mx - 1; out(el, 'p2', inr(r.you[0])); el.querySelector('#c2').innerHTML = chart(r); el.querySelector('.cols').innerHTML = runs.map((q, i) => `<i class="${i === k ? 'on' : ''}" style="height:${(q.gain / mx * 100).toFixed(0)}%" title="${inr(q.you[0])}: ${inr(q.gain)}"></i>`).join('');
-          el.querySelector('.say1').textContent = `Open at ${inr(r.you[0])} and you pay ${inr(r.price)} in round ${r.round}, a gain of ${inr(Math.round(r.gain / 100) * 100)} after the cost of time. ` + (best ? 'That is the best of the sixteen.' : k < 4 ? 'Too low. The Mirror did not treat your early moves as movement.' : k > 7 ? 'You gave away ground before you started.' : 'Close to the best.'); });
+          el.querySelector('.say1').textContent = (best ? 'The best of the sixteen.' : k < 4 ? 'Too wild. The Mirror ignored your first moves.' : k > 7 ? 'Too kind. You gave ground before you started.' : 'Close to the best.') + ` You gain ${inr(Math.round(r.gain / 100) * 100)}.`; });
       },
       so: 'Open at the edge of what you can defend. Then make moves they notice.',
-      match: { sc: 'bike', opp: 'mirror' }, goal: 'keep at least 60% of what is reachable', pass: M => M.a.capture >= .6,
+      match: { sc: 'bike', opp: 'mirror' }, goal: 'keep at least 60% of what you could win', pass: M => M.a.capture >= .6,
       src: 'Galinsky and Mussweiler, First offers as anchors (2001).' },
 
-    { id: 'steps', title: 'Let your steps speak',
+    { id: 'steps', lead: 'Every step you take tells them how much you have left.', title: 'Let your steps speak',
       idea: ['People read your concessions. A big early step says there is plenty more where that came from. Small steps say you are near your limit, even if you are not.',
         'But moving slowly is not the same as standing still. Some people leave if nothing changes. The right pace depends on who is across the table.'],
       toy(el) {
-        el.innerHTML = '<h2>Four ways to give ground</h2><p>The buyer opens at ₹78,000 every time. Change how it moves and who it faces.</p>' + radios('pt', 'Your steps', Object.keys(PATTERNS).map(k => [k, PATTERNS[k][0]]), 'big') + radios('po', 'Opponent', [['reader', 'The Reader'], ['mirror', 'The Mirror'], ['judge', 'The Judge']], 'reader') + '<div id="c3"></div><p class="say1" aria-live="polite"></p>';
+        el.innerHTML = '<h2>Change your steps, then your opponent</h2>' + radios('pt', 'Your steps', Object.keys(PATTERNS).map(k => [k, PATTERNS[k][0]]), 'big') + radios('po', 'Opponent', ['reader', 'mirror', 'judge'].map(o => [o, G.face(o) + nameOf(o)]), 'reader') + '<div id="c3"></div><p class="say1" aria-live="polite"></p>';
         wire(el, () => { const k = el.querySelector('[name=pt]:checked').value, o = el.querySelector('[name=po]:checked').value, f = q => G.plannedBuyer(o, 2, 78000, i => 1000 * (PATTERNS[q][1][i] || 0)), r = f(k), all = Object.keys(PATTERNS).map(q => [q, f(q).gain]).sort((a, b) => b[1] - a[1]);
-          el.querySelector('#c3').innerHTML = chart(r); el.querySelector('.say1').textContent = (r.price ? `You pay ${inr(r.price)} in round ${r.round} and gain ${inr(Math.round(r.gain / 100) * 100)} after the cost of time. ` : 'They left the table, so you gain nothing. ') + (all[0][0] === k ? 'This is the best of the four against this opponent.' : `“${PATTERNS[all[0][0]][0]}” does better against this opponent.`); });
+          el.querySelector('#c3').innerHTML = chart(r); el.querySelector('.say1').textContent = (r.price ? `You gain ${inr(Math.round(r.gain / 100) * 100)}. ` : 'They left. You gain nothing. ') + (all[0][0] === k ? `Nothing here beats this against ${nameOf(o)}.` : 'Something else works better on ' + nameOf(o) + '.'); });
       },
       so: 'Against someone who studies you, move in small steps. Against someone who returns what you give, give enough to be returned. Never go silent on someone who is losing patience.',
-      match: { sc: 'freelance', opp: 'reader' }, goal: 'keep at least half of what is reachable', pass: M => M.a.capture >= .5,
+      match: { sc: 'freelance', opp: 'reader' }, goal: 'keep at least half of what you could win', pass: M => M.a.capture >= .5,
       src: 'Hindriks and Tykhonov (2008) and Faratin and others (1998), whose models play the opponents here.' },
 
-    { id: 'trade', title: 'Trade, do not split',
+    { id: 'trade', lead: 'Meeting in the middle on everything feels fair. It wastes money.', title: 'Trade, do not split',
       idea: ['Most people assume that whatever the other side wins, they lose. With one issue that is true. With several, it rarely is, because the two of you care about different things by different amounts.',
         'Meeting in the middle on every term feels fair and wastes money. It is better to give each term to whoever values it more, then use the price to balance things out.'],
       toy(el) {
         const V = { lock: [12000, 60000], fix: [70000, 20000] }, seg = [['1', 'Your way'], ['.5', 'Split'], ['0', 'Their way']];
-        el.innerHTML = '<h2>A flat, two terms</h2><p>A short lock-in is worth ₹12,000 to you, and a long one ₹60,000 to the owner. Having repairs paid for is worth ₹70,000 to you and ₹20,000 to them.</p>' + radios('t1', 'Lock-in period', seg, '.5') + radios('t2', 'Repairs', seg, '.5') + '<div id="r4"></div><p class="say1" aria-live="polite"></p>';
+        el.innerHTML = '<h2>Make the black bar as long as you can</h2><div class="worth"><div><b>Lock-in period</b><i class="b" style="width:12%"></i><i class="t" style="width:60%"></i></div><div><b>Repairs</b><i class="b" style="width:70%"></i><i class="t" style="width:20%"></i></div><p class="mute">How much each one matters to you (blue) and to the owner (red).</p></div>' + radios('t1', 'Lock-in period', seg, '.5') + radios('t2', 'Repairs', seg, '.5') + '<div id="r4"></div><p class="say1" aria-live="polite"></p>';
         wire(el, () => { const a = +el.querySelector('[name=t1]:checked').value, b = +el.querySelector('[name=t2]:checked').value, y = a * V.lock[0] + b * V.fix[0], t = (1 - a) * V.lock[1] + (1 - b) * V.fix[1];
           el.querySelector('#r4').innerHTML = bar('b', y / 1300, 'You ' + inr(y)) + bar('t', t / 1300, 'Them ' + inr(t)) + bar('k', (y + t) / 1300, 'Together ' + inr(y + t));
-          el.querySelector('.say1').textContent = a === .5 && b === .5 ? 'You split both terms evenly. Now give one away and keep the other.' : y + t === 130000 ? 'You are both better off than if you had split. That is ₹49,000 made out of nothing but a trade.' : a === 1 && b === 0 ? 'You each won the term that matters least to you. Together you have far less than if you had split.' : y + t < 81000 ? 'Worse than splitting. One of these terms went to the side that values it less.' : 'Better. One of these terms can still move to the side that values it more.'; });
+          el.querySelector('.say1').textContent = a === .5 && b === .5 ? 'An even split. You can both do better.' : y + t === 130000 ? 'Both of you beat the even split. The trade made ₹49,000 out of nothing.' : a === 1 && b === 0 ? 'You each won the wrong thing.' : y + t < 81000 ? 'Worse than splitting.' : 'Better. Keep going.'; });
       },
       so: 'You cannot see their values in a match, so look for what they refuse to move on, ask, and offer packages instead of single terms.',
       match: { sc: 'flat', opp: 'mirror' }, goal: 'sign a deal that leaves almost no trade unmade', pass: M => M.a.end.status === 'deal' && M.a.got > 0 && (!M.a.trade || M.a.trade.gain <= .1 * M.g.joint),
       src: 'Thompson and Hastie, Social perception in negotiation (1990), on the fixed-pie mistake.' },
 
-    { id: 'read', title: 'Read moves, not manners',
+    { id: 'read', lead: 'Everyone gives ground in their own shape. Learn to see it.', title: 'Read moves, not manners',
       idea: ['How someone concedes tells you how they will keep conceding. Some drop early and then run dry. Some hold until the deadline. Some only move when you do.',
         'Once you know the pattern, you know whether to wait, to move or to sign.'],
       toy(el) {
         const q = G.QUIZ, order = q.ids.slice(); let n = 0, right = 0; for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
         const name = id => G.OPPONENTS.find(o => o.id === id).name;
         const draw = () => {
-          if (n >= order.length) { el.innerHTML = `<h2>You named ${right} of ${order.length}</h2><p>${right === order.length ? 'You can read all five. Now do it live.' : 'The next round is live, with a hidden opponent. The descriptions below will help.'}</p><ul class="who">${q.ids.map(id => `<li><b>${name(id)}</b> ${G.OPPONENTS.find(o => o.id === id).how}</li>`).join('')}</ul><button class="btn" type="button" id="q0">Play it again</button>`; el.querySelector('#q0').addEventListener('click', () => G.LESSONS[4].toy(el)); return; }
+          if (n >= order.length) { el.innerHTML = `<h2>You named ${right} of ${order.length}</h2><p>Now do it live, with the face hidden.</p><ul class="who">${q.ids.map(id => `<li>${G.face(id, 'happy')}<b>${name(id)}</b>${spark(G.plannedBuyer(id, 2, q.start, i => q.steps[i]).them)}</li>`).join('')}</ul><button class="btn" type="button" id="q0">Play it again</button>`; el.querySelector('#q0').addEventListener('click', () => G.LESSONS[4].toy(el)); return; }
           const id = order[n], r = G.plannedBuyer(id, 2, q.start, i => q.steps[i]);
-          el.innerHTML = `<h2>Who is this? (${n + 1} of ${order.length})</h2><p>Your offers are in blue. Name the opponent from the red line.</p>${chart({ you: r.you, them: r.them })}<div class="guess">${q.ids.map(o => `<button class="btn" type="button" data-o="${o}">${name(o)}</button>`).join('')}</div><p class="say1" aria-live="polite"></p>`;
+          el.innerHTML = `<h2>Who is this? (${n + 1} of ${order.length})</h2><p>Read the red line.</p>${chart({ you: r.you, them: r.them })}<div class="guess">${q.ids.map(o => `<button class="btn fc" type="button" data-o="${o}">${G.face(o)}${name(o)}</button>`).join('')}</div><p class="say1" aria-live="polite"></p>`;
           el.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => { const ok = b.dataset.o === id; if (ok) right++; el.querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === id) x.classList.add('solid'); });
-            el.querySelector('.say1').innerHTML = `${ok ? 'Yes.' : 'No, this is ' + name(id) + '.'} ${{ pleaser: 'It gives up most of its ground at the start, then slows down.', mirror: 'It holds while you hold and moves after you move.', wall: 'It stays flat, then falls as the deadline gets close.', bluffer: 'Its price falls steadily, apart from the two rounds where it claims to be final.', theorist: 'It starts near the end point and hardly moves.' }[id]} <button class="txt" type="button" id="qn">Next one</button>`; const nx = el.querySelector('#qn'); nx.focus(); nx.addEventListener('click', () => { n++; draw(); }); }));
+            el.querySelector('.say1').innerHTML = `${ok ? 'Yes.' : 'No, this is ' + name(id) + '.'} ${{ pleaser: 'Drops early, then slows.', mirror: 'Moves only after you move.', wall: 'Flat, then falls at the deadline.', bluffer: 'Falls in jumps, with two false stops.', theorist: 'Starts near the end and hardly moves.' }[id]} <button class="txt" type="button" id="qn">Next one</button>`; const nx = el.querySelector('#qn'); nx.focus(); nx.addEventListener('click', () => { n++; draw(); }); }));
         };
         draw();
       },
@@ -976,59 +1086,62 @@ td.n,th.n{text-align:right}
       match: { sc: 'job', opp: 'blind' }, goal: 'name your opponent correctly after the match', pass: M => M.guess === M.g.opp.id, needsGuess: true,
       src: 'Faratin, Sierra and Jennings (1998), for the shapes of the concession curves.' },
 
-    { id: 'talk', title: 'Price what they say',
+    { id: 'talk', lead: 'Saying “final offer” is free. So how often is it true?', title: 'Price what they say',
       idea: ['“Final offer” costs nothing to say. If a person who is bluffing and a person who is not would both say it, hearing it tells you little.',
         'What it is worth depends on how often people bluff. You can put a number on that with Bayes’ rule, and the number is often lower than it feels.'],
       toy(el) {
-        el.innerHTML = '<h2>A hundred sellers</h2><p>Some are truly at their limit, and all of those say “final offer”. The others say it only when they bluff.</p>' + range('p6', 'Truly at their limit', 5, 60, 5, 20) + range('q6', 'Others who bluff', 0, 100, 5, 60) + '<div class="hun"></div><div class="key"><span><i style="background:var(--red)"></i>Says it, true</span><span><i class="st"></i>Says it, bluffing</span><span><i style="background:var(--line)"></i>Says nothing</span></div><p class="say1" aria-live="polite"></p>';
+        el.innerHTML = '<h2>Who really means it?</h2>' + range('p6', 'Really at their limit', 5, 60, 5, 20) + range('q6', 'The rest, who bluff', 0, 100, 5, 60) + '<div class="hun"></div><div class="key"><span><i style="background:var(--red)"></i>Says it, true</span><span><i class="st"></i>Says it, bluffing</span><span><i style="background:var(--line)"></i>Says nothing</span></div><p class="say1" aria-live="polite"></p>';
         wire(el, () => { const a = val(el, 'p6'), q = val(el, 'q6'), bl = Math.round((100 - a) * q / 100), p = G.trueFinal(a / 100, q / 100); out(el, 'p6', a + ' of 100'); out(el, 'q6', q + '%');
-          el.querySelector('.hun').innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${i < a ? 't' : i < a + bl ? 'st' : ''}"></i>`).join(''); el.querySelector('.say1').textContent = q === 0 ? 'Nobody bluffs, so “final offer” is always true.' : `${a + bl} of them say “final offer”. It is true for ${a}, so when you hear it, the chance that it is real is ${Math.round(p * 100)}%.`; });
+          el.querySelector('.hun').innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${i < a ? 't' : i < a + bl ? 'st' : ''}"></i>`).join(''); el.querySelector('.say1').textContent = q === 0 ? 'Nobody bluffs. “Final offer” is always true.' : `When you hear “final offer”, it is true ${Math.round(p * 100)}% of the time.`; });
       },
       so: 'Test it cheaply. Make one more small offer. If they were truly finished, you will find out, and if not, their price will move.',
-      match: { sc: 'freelance', opp: 'bluffer' }, goal: 'keep at least 55% of what is reachable', pass: M => M.a.capture >= .55,
+      match: { sc: 'freelance', opp: 'bluffer' }, goal: 'keep at least 55% of what you could win', pass: M => M.a.capture >= .55,
       src: 'Crawford and Sobel, Strategic information transmission (1982).' },
 
-    { id: 'fair', title: 'Fairness has a price',
+    { id: 'fair', lead: 'People turn down money when a split insults them. Greed is a gamble.', title: 'Fairness has a price',
       idea: ['In the ultimatum game, one person splits a sum of money and the other says yes or no. If they say no, both get nothing. Pure self-interest says to accept any amount above zero. Real people turn down insulting offers all the time.',
         'So a greedy offer is a gamble. You keep more if they accept, and nothing if they are insulted.'],
       toy(el) {
-        el.innerHTML = '<h2>Split ₹1,000</h2><p>Ten people will answer you. They differ in how much they mind being treated unfairly, in the proportions Fehr and Schmidt worked out from experiments. What should a selfish person offer?</p>' + range('p7', 'You offer them', 0, 500, 10, 100) + '<div class="ten"></div><div id="r7"></div><p class="say1" aria-live="polite"></p>';
+        el.innerHTML = '<h2>Split ₹1,000 with ten people</h2><p>If they refuse, neither of you gets anything. Keep as much as you can.</p>' + range('p7', 'You offer them', 0, 500, 10, 100) + '<div class="ten"></div><div id="r7"></div><p class="say1" aria-live="polite"></p>';
         let best = 0; for (let x = 0; x <= 500; x += 10) best = Math.max(best, G.ultimatum(x / 1000).keep);
-        wire(el, () => { const x = val(el, 'p7'), u = G.ultimatum(x / 1000), n = Math.round(u.rate * 10); out(el, 'p7', inr(x)); el.querySelector('.ten').innerHTML = u.yes.map(y => `<i class="${y ? 'y' : ''}">${y ? 'Yes' : 'No'}</i>`).join('');
-          el.querySelector('#r7').innerHTML = bar('b', u.keep * 100, 'You keep ' + inr(u.keep * 1000) + ' on average'); el.querySelector('.say1').textContent = `${n} of 10 accept. ` + (u.keep >= best - 1e-9 ? 'This is the most a selfish person can expect. Being purely selfish still means giving away about a third.' : u.rate === 1 ? 'Everyone accepts. You pay a little extra for certainty.' : 'You can do better.'); });
+        wire(el, () => { const x = val(el, 'p7'), u = G.ultimatum(x / 1000), n = Math.round(u.rate * 10); out(el, 'p7', inr(x)); el.querySelector('.ten').innerHTML = u.yes.map(y => G.face('person', y ? 'happy' : 'cross', y ? 'Accepts' : 'Refuses')).join('');
+          el.querySelector('#r7').innerHTML = bar('b', u.keep * 100, 'You keep ' + inr(u.keep * 1000) + ' on average'); el.querySelector('.say1').textContent = `${n} of 10 accept. ` + (u.keep >= best - 1e-9 ? 'This is the best a selfish person can do, and it gives away a third.' : u.rate === 1 ? 'Everyone is in. You paid a little extra for that.' : 'You can do better.'); });
       },
       so: 'Give people a reason the split is reasonable. If your alternative is strong, say so, because it changes what counts as fair.',
-      match: { sc: 'job', opp: 'judge' }, goal: 'sign a deal that keeps at least 55% of what is reachable', pass: M => M.a.end.status === 'deal' && M.a.capture >= .55,
+      match: { sc: 'job', opp: 'judge' }, goal: 'sign a deal that keeps at least 55% of what you could win', pass: M => M.a.end.status === 'deal' && M.a.capture >= .55,
       src: 'Güth, Schmittberger and Schwarze (1982) for the game. Fehr and Schmidt (1999) for the ten people.' },
 
-    { id: 'time', title: 'Whoever can wait, wins',
+    { id: 'time', lead: 'If waiting hurts you less, you get more.', title: 'Whoever can wait, wins',
       idea: ['Suppose two people take turns proposing how to split a sum, and every round of delay shrinks it. Ariel Rubinstein showed that if both think it through, they agree at once, and the split depends only on how much each of them loses by waiting.',
         'Your offer has to give them only what they would get by refusing and waiting one more round. If waiting hurts them more than you, that is not much.'],
       toy(el) {
-        el.innerHTML = '<h2>The price of impatience</h2><p>Set what each side loses for every round of delay. You propose first.</p>' + range('p8', 'You lose per round', 1, 40, 1, 10) + range('q8', 'They lose per round', 1, 40, 1, 10) + '<div class="split"><i></i><b></b></div><p class="say1" aria-live="polite"></p>';
-        wire(el, () => { const a = val(el, 'p8') / 100, b = val(el, 'q8') / 100, s = G.firstShare(a, b); out(el, 'p8', Math.round(a * 100) + '%'); out(el, 'q8', Math.round(b * 100) + '%'); const i = el.querySelector('.split i'), j = el.querySelector('.split b'); i.style.width = s * 100 + '%'; i.textContent = 'You ' + Math.round(s * 100) + '%'; j.textContent = 'Them ' + (100 - Math.round(s * 100)) + '%';
-          el.querySelector('.say1').textContent = a === b ? (a < .06 ? 'Both of you are patient, so it is close to an even split.' : 'You are equally patient, and you still get a little more, because you propose first.') : a < b ? 'You can wait more cheaply, so you get the larger share.' : 'Waiting hurts you more, and they know it.'; });
+        el.innerHTML = '<h2>Whose pile melts faster?</h2><div class="melt"><div></div><div></div></div>' + range('p8', 'You lose per round', 1, 40, 1, 10) + range('q8', 'They lose per round', 1, 40, 1, 10) + '<div class="split"><i></i><b></b></div><p class="say1" aria-live="polite"></p>';
+        wire(el, () => { const a = val(el, 'p8') / 100, b = val(el, 'q8') / 100, s = G.firstShare(a, b); out(el, 'p8', Math.round(a * 100) + '%'); out(el, 'q8', Math.round(b * 100) + '%'); el.querySelectorAll('.melt div').forEach((m, q) => { m.innerHTML = Array.from({ length: 8 }, (_, k) => `<i class="${q ? 't' : 'b'}" style="height:${(Math.pow(1 - (q ? b : a), k) * 100).toFixed(1)}%"></i>`).join(''); }); const i = el.querySelector('.split i'), j = el.querySelector('.split b'); i.style.width = s * 100 + '%'; i.textContent = 'You ' + Math.round(s * 100) + '%'; j.textContent = 'Them ' + (100 - Math.round(s * 100)) + '%';
+          el.querySelector('.say1').textContent = a === b ? 'Equal patience, nearly equal shares. Going first helps a little.' : s > .5 ? 'You can wait longer, so you get more.' : 'Waiting hurts you more, and they know it.'; });
       },
       so: 'In the gym both sides lose 4% a round, so the calculated split is close to even. Against someone who has done this sum, haggling only burns money. Sign early.',
-      match: { sc: 'seed', opp: 'theorist' }, goal: 'sign by round 3 and keep at least 60% of what is reachable', pass: M => M.a.end.status === 'deal' && M.a.end.dealRound <= 3 && M.a.capture >= .6,
+      match: { sc: 'seed', opp: 'theorist' }, goal: 'sign by round 3 and keep at least 60% of what you could win', pass: M => M.a.end.status === 'deal' && M.a.end.dealRound <= 3 && M.a.capture >= .6,
       src: 'Rubinstein, Perfect equilibrium in a bargaining model (1982).' }
   ];
 })(globalThis.NG = globalThis.NG || {});
 
-/* Screens: home (choose a match), match (bargain), scorecard (what each move cost). */
+/* Screens: home (choose a match), lesson, match (bargain), scorecard (what each move cost). */
 (function (G) {
   const app = document.getElementById('app'), live = document.getElementById('live');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = (q, r) => (r || app).querySelector(q), $$ = (q, r) => [...(r || app).querySelectorAll(q)];
+  const on = (q, f) => { const e = $(q); if (e) e.addEventListener('click', f); };
   const money = x => { const a = Math.abs(x), s = x < -.5 ? '−' : ''; return s + (M && M.g.sc.id === 'seed' ? (a >= 9.95e6 ? '₹' + (a / 1e7).toFixed(2) + ' Cr' : '₹' + (a / 1e5).toFixed(a >= 1e6 ? 0 : 1) + ' L') : '₹' + (Math.round(a / 100) * 100).toLocaleString('en-IN')); };
+  const plus = x => (x >= -.5 ? '+' : '') + money(x);
   const pct = x => Math.round(x * 100) + '%';
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('gym.' + k)) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('gym.' + k, JSON.stringify(v)); } catch (e) { /* private mode: play without a record */ } } };
   const newSeed = () => 100 + Math.floor(Math.random() * 9900);
+  const deal = id => G.SCENARIOS.find(s => s.id === id), opp = id => G.OPPONENTS.find(o => o.id === id);
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  let pickd = store.get('pick', { sc: 'bike', opp: 'pleaser' }), M = null;
-  const oppName = m => m.blind && !m.guess ? 'someone you have to work out' : m.g.opp.name;
+  let pickd = store.get('pick', { sc: 'bike', opp: 'pleaser' }), M = null, playing = 0;
 
-  function show(html) { app.innerHTML = html; }
+  function show(html) { clearInterval(playing); app.innerHTML = html; }
   /* The address bar keeps the place, so the browser's back button works. */
   function mark(h) { if (location.hash !== h) history.pushState(null, '', h || location.pathname + location.search); }
   function route() { const m = /^#lesson-([1-8])$/.exec(location.hash), v = store.get('live', null); if (m) lesson(m[1] - 1); else if (location.hash === '#match' && v) resume(v); else home(); }
@@ -1036,59 +1149,57 @@ td.n,th.n{text-align:right}
 
   /* ---------- home ---------- */
   function home() {
-    mark(''); M = null; const rec = store.get('rec', []), saved = store.get('live', null);
-    const radio = (name, id, a, b, on) => `<label><input type="radio" name="${name}" value="${id}"${on ? ' checked' : ''}><b>${esc(a)}</b><span>${esc(b)}</span></label>`;
-    const done = store.get('done', []), nx = G.LESSONS.findIndex(l => !done.includes(l.id));
-    show(`<header class="wrap home-head"><h1>Negotiation Gym</h1><div><p>Learn to bargain by doing it, against opponents that play by game theory. After every match, each move you made gets a price, so you can see where the money went.</p><p><button type="button" class="btn solid" data-l="${nx < 0 ? 0 : nx}">${done.length ? nx < 0 ? 'Take the course again' : 'Continue with lesson ' + (nx + 1) : 'New to this? Start with lesson 1'}</button></p></div></header>
+    mark(''); M = null; const rec = store.get('rec', []), saved = store.get('live', null), done = store.get('done', []), nx = G.LESSONS.findIndex(l => !done.includes(l.id));
+    const tile = (name, id, pic, label, sel) => `<label class="tile"><input type="radio" name="${name}" value="${id}"${sel ? ' checked' : ''}>${pic}<b>${esc(label)}</b></label>`;
+    show(`<header class="wrap home-head"><h1>Negotiation Gym</h1><div><p>Bargain. Then see what every move cost you.</p><button type="button" class="btn solid" data-l="${nx < 0 ? 0 : nx}">${done.length ? nx < 0 ? 'Take the course again' : 'Continue with lesson ' + (nx + 1) : 'New here? Start with lesson 1'}</button></div></header>
     <form><div class="poster">
-      <section class="side b"><div><h2>Pick the deal</h2><div class="pick" role="radiogroup" aria-label="Deal">${G.SCENARIOS.map(s => radio('sc', s.id, s.name, s.size, s.id === pickd.sc)).join('')}</div><div class="about" id="aSc"></div>
-        <div class="how"><h3>How a match works</h3><ul><li>Every term is worth some rupees to you. Their numbers are hidden, and so are yours.</li><li>You have eight rounds to make offers. Each one costs both of you 4% of what you would gain.</li><li>With no deal, you take your fallback. Anything above it is your gain.</li></ul></div></div></section>
-      <section class="side r"><div><h2>Pick the opponent</h2><div class="pick" role="radiogroup" aria-label="Opponent">${G.OPPONENTS.map(o => radio('opp', o.id, o.name, o.line, o.id === pickd.opp)).join('')}${radio('opp', 'blind', 'Hide who it is', 'Work it out from their moves.', pickd.opp === 'blind')}</div><div class="about" id="aOpp"></div></div></section>
+      <section class="side b"><div><h2>Pick the deal</h2><div class="tiles deals" role="radiogroup" aria-label="Deal">${G.SCENARIOS.map(s => tile('sc', s.id, G.dealArt(s.id), s.name, s.id === pickd.sc)).join('')}</div><p class="about" id="aSc"></p></div></section>
+      <section class="side r"><div><h2>Pick the opponent</h2><div class="tiles opps" role="radiogroup" aria-label="Opponent">${G.OPPONENTS.map(o => tile('opp', o.id, G.face(o.id), o.name, o.id === pickd.opp)).join('')}${tile('opp', 'blind', G.face('hidden'), 'Surprise me', pickd.opp === 'blind')}</div><p class="about" id="aOpp"></p></div></section>
     </div>
-    <div class="start"><div class="wrap"><p class="big" id="bill"></p><div class="acts" style="margin:0;align-items:center">${saved ? '<button type="button" class="txt" id="resume">Continue your last match</button>' : ''}<button class="btn">Start the match</button></div></div></div></form>
-    <div class="wrap under"><section><h2>Learn it in eight lessons</h2><p>Each one gives you an idea, something to play with and a match that tests it.</p>
-      <ol class="course">${G.LESSONS.map((l, i) => `<li><button type="button" data-l="${i}"><span class="num">${i + 1}</span><b>${esc(l.title)}</b><span>${done.includes(l.id) ? 'Passed' : ''}</span></button></li>`).join('')}</ol></section>
-      <section>${record(rec)}</section></div>`);
+    <div class="signs"><ul class="wrap"><li>${G.sign.hidden}<span>Their numbers are hidden</span></li><li>${G.sign.rounds}<span>8 rounds, and each one melts 4%</span></li><li>${G.sign.door}<span>No deal? You keep your fallback</span></li></ul></div>
+    <div class="start"><div class="wrap"><div class="bill" id="bill"></div><div class="acts">${saved ? '<button type="button" class="txt" id="resume">Continue your last match</button>' : ''}<button class="btn">Start the match</button></div></div></div></form>
+    <div class="wrap under"><section><h2>Eight lessons</h2><ol class="course">${G.LESSONS.map((l, i) => `<li><button type="button" data-l="${i}"${done.includes(l.id) ? ' class="won"' : ''}>${G.lessonArt(l.id)}<b>${i + 1}. ${esc(l.title)}</b>${done.includes(l.id) ? '<span>Passed</span>' : ''}</button></li>`).join('')}</ol></section>
+      <section class="rec">${record(rec)}</section></div>`);
     $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l)));
     const f = $('form');
     const upd = () => {
       const d = new FormData(f); pickd = { sc: d.get('sc'), opp: d.get('opp') }; store.set('pick', pickd);
-      const s = G.SCENARIOS.find(x => x.id === pickd.sc), o = G.OPPONENTS.find(x => x.id === pickd.opp);
-      $('#aSc').innerHTML = `<p>${esc(s.brief)}</p><p>Trains: ${esc(s.teaches[0].toLowerCase() + s.teaches.slice(1))}</p>`;
-      $('#aOpp').innerHTML = o ? `<p>${esc(o.how)}</p><p>${esc(o.math)}</p>` : '<p>One of the seven, chosen at random. After the match you name them, then find out.</p>';
-      $('#bill').textContent = `${G.cap(s.you)} against ${o ? o.name.replace('The', 'the') : 'an unknown ' + s.them}`;
+      const s = deal(pickd.sc), o = opp(pickd.opp);
+      $('#aSc').textContent = s.brief; $('#aOpp').textContent = o ? o.line : 'One of the seven. Work out who from their moves.';
+      $('#bill').innerHTML = `${G.face('you')}<p class="big">You, the ${esc(s.you)}</p>${G.face(o ? o.id : 'hidden')}<p class="big">${o ? esc(o.name) : 'Someone hidden'}</p>`;
     };
     f.addEventListener('change', upd); upd();
     f.addEventListener('submit', e => { e.preventDefault(); begin(pickd.sc, pickd.opp, newSeed()); });
-    if (saved) $('#resume').addEventListener('click', () => resume(saved));
+    on('#resume', () => resume(saved));
     const t = $('#train'); if (t) t.addEventListener('click', () => begin(t.dataset.sc, t.dataset.opp, newSeed()));
   }
   function sumLeaks(rec) { const l = {}; rec.forEach(r => { for (const k in r.leaks) l[k] = (l[k] || 0) + r.leaks[k] / rec.length; }); return Object.entries(l).filter(x => G.LEAKS[x[0]] && x[1] > .005).sort((a, b) => b[1] - a[1]); }
   function record(rec) {
-    if (!rec.length) return '<h2>Your record</h2><p>Play a match and your habits show up here: how much of each deal you keep, and the mistakes that cost you most. The motorbike against The Pleaser is the gentlest place to start.</p>';
-    const L = sumLeaks(rec).slice(0, 4), mx = L.length ? L[0][1] : 1, avg = rec.reduce((a, r) => a + r.cap, 0) / rec.length;
-    return `<h2>You keep ${pct(avg)} of what is reachable</h2><p>Over ${rec.length} ${rec.length === 1 ? 'match' : 'matches'}. The rest goes to these habits, as a share of the reachable gain.</p>
-      <div class="leaks">${L.map(([k, v]) => `<span>${G.LEAKS[k].name}</span><i style="width:${(v / mx * 100).toFixed(1)}%"></i><span>${pct(v)}</span>`).join('')}</div>
-      ${L.length ? `<p>${G.LEAKS[L[0][0]].tip}</p><p><button type="button" class="btn" id="train" data-sc="${rec[0].sc}" data-opp="${G.LEAKS[L[0][0]].opp}">Train this against ${G.OPPONENTS.find(o => o.id === G.LEAKS[L[0][0]].opp).name}</button></p>` : ''}
-      <div class="recent">${rec.slice(0, 5).map(r => `<span>${esc(G.SCENARIOS.find(s => s.id === r.sc).name)}, ${esc(G.OPPONENTS.find(o => o.id === r.opp).name)}</span><span>${pct(r.cap)}</span>`).join('')}</div>`;
+    if (!rec.length) return `<h2>Your record</h2><div class="empty">${G.face('you', 'happy')}<p>Play one match and your habits show up here, with what each one costs you.</p></div>`;
+    const L = sumLeaks(rec).slice(0, 4), avg = rec.reduce((a, r) => a + r.cap, 0) / rec.length, who = L.length ? opp(G.LEAKS[L[0][0]].opp) : null;
+    return `<h2>You keep ${pct(avg)}</h2><div class="stack" role="img" aria-label="${pct(avg)} kept, the rest lost"><i class="b" style="flex:${avg.toFixed(3)}"></i>${L.map(x => `<i class="x" style="flex:${x[1].toFixed(3)}"></i>`).join('')}<i style="flex:${Math.max(0, 1 - avg - L.reduce((a, x) => a + x[1], 0)).toFixed(3)}"></i></div>
+      <div class="leaks">${L.map(([k, v]) => `<span>${G.LEAKS[k].name}</span><i style="width:${(v / L[0][1] * 100).toFixed(1)}%"></i><b>${pct(v)}</b>`).join('')}</div>
+      ${who ? `<button type="button" class="btn fc" id="train" data-sc="${rec[0].sc}" data-opp="${who.id}">${G.face(who.id)}<span>Fix “${G.LEAKS[L[0][0]].name.toLowerCase()}” against ${who.name}</span></button>` : ''}
+      <ul class="recent" aria-label="Recent matches">${rec.slice(0, 6).map(r => `<li>${G.face(r.opp, r.cap > .6 ? 'cross' : 'happy', opp(r.opp).name)}<b>${pct(r.cap)}</b><span>${esc(deal(r.sc).name)}</span></li>`).join('')}</ul>`;
   }
 
   /* ---------- lesson ---------- */
   function lesson(i) {
-    M = null; const L = G.LESSONS[i]; mark('#lesson-' + (i + 1));
-    show(`<div class="posts"><div class="wrap less"><section><p class="mute">Lesson ${i + 1} of ${G.LESSONS.length}</p><h1>${esc(L.title)}</h1>${L.idea.map(t => `<p>${esc(t)}</p>`).join('')}<p class="so">${esc(L.so)}</p><p class="mute">Source: ${esc(L.src)}</p></section><section class="toy" aria-label="Try the idea"></section></div></div>
-    <div class="next"><div class="wrap"><div><p class="big">Now try it for real</p><p>${esc(G.SCENARIOS.find(s => s.id === L.match.sc).name)} against ${L.match.opp === 'blind' ? 'a hidden opponent' : esc(G.OPPONENTS.find(o => o.id === L.match.opp).name)}. Your goal is to ${esc(L.goal)}.</p></div><div class="acts"><button class="btn solid" id="go">Start the match</button>${i ? '<button class="btn" id="prev">Previous lesson</button>' : ''}${i < G.LESSONS.length - 1 ? '<button class="btn" id="nxt">Next lesson</button>' : ''}<button class="btn" id="home">All lessons</button></div></div></div>`);
+    M = null; const L = G.LESSONS[i], hid = L.match.opp === 'blind'; mark('#lesson-' + (i + 1));
+    show(`<nav class="steps wrap" aria-label="Lessons">${G.LESSONS.map((l, k) => `<button type="button" data-l="${k}" aria-label="Lesson ${k + 1}, ${esc(l.title)}"${k === i ? ' aria-current="step"' : ''}${store.get('done', []).includes(l.id) ? ' class="won"' : ''}>${k + 1}</button>`).join('')}<button type="button" class="txt" id="home">Back to the gym</button></nav>
+    <div class="posts"><div class="wrap less"><section><div class="pic">${G.lessonArt(L.id)}</div><h1>${esc(L.title)}</h1><p class="lead">${esc(L.lead)}</p><details class="more"><summary>Read more</summary>${L.idea.map(t => `<p>${esc(t)}</p>`).join('')}<p><b>In a match.</b> ${esc(L.so)}</p><p class="mute">${esc(L.src)}</p></details></section><section class="toy" aria-label="Try the idea"></section></div></div>
+    <div class="next"><div class="wrap"><div class="bill">${G.face('you')}<span class="vs">against</span>${G.face(hid ? 'hidden' : L.match.opp)}<div><p class="big">${hid ? 'Someone hidden' : esc(opp(L.match.opp).name)}</p><p>Goal: ${esc(L.goal)}.</p></div></div><div class="acts"><button class="btn solid" id="go">Start the match</button>${i < G.LESSONS.length - 1 ? '<button class="btn" id="nxt">Next lesson</button>' : ''}</div></div></div>`);
     L.toy($('.toy')); top();
-    const on = (q, f) => { const e = $(q); if (e) e.addEventListener('click', f); };
-    on('#go', () => begin(L.match.sc, L.match.opp, newSeed(), L.id)); on('#prev', () => lesson(i - 1)); on('#nxt', () => lesson(i + 1)); on('#home', () => { home(); top(); });
+    on('#go', () => begin(L.match.sc, L.match.opp, newSeed(), L.id)); on('#nxt', () => lesson(i + 1)); on('#home', () => { home(); top(); });
+    $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l)));
   }
   const lessonOf = m => m.lesson ? G.LESSONS.find(l => l.id === m.lesson) : null;
 
   /* ---------- match ---------- */
-  function begin(sc, opp, seed, less) {
-    const blind = opp === 'blind'; if (blind) opp = G.OPPONENTS[Math.floor(Math.random() * G.OPPONENTS.length)].id;
-    const g = G.newGame(sc, opp, seed);
-    M = { g, blind, guess: null, s: G.startState(g), plies: [], draft: g.sc.issues.map(i => 0), say: 'none', sayI: 1, asked: {}, talk: null, retry: false, lesson: less || null };
+  function begin(sc, o, seed, less) {
+    const blind = o === 'blind'; if (blind) o = G.OPPONENTS[Math.floor(Math.random() * G.OPPONENTS.length)].id;
+    const g = G.newGame(sc, o, seed);
+    M = { g, blind, guess: null, s: G.startState(g), plies: [], draft: g.sc.issues.map(() => 0), say: 'none', sayI: 1, asked: {}, talk: null, retry: false, lesson: less || null };
     mark('#match'); save(); match(); top();
   }
   function save() { if (M) store.set('live', M.s.status === 'open' ? { sc: M.g.sc.id, opp: M.g.opp.id, seed: M.g.seed, blind: M.blind, retry: M.retry, lesson: M.lesson, asked: M.asked, mv: M.plies.map(p => p.mv) } : null); }
@@ -1105,34 +1216,46 @@ td.n,th.n{text-align:right}
   }
   const draftD = () => G.encode(M.g, M.draft);
   const now = x => G.decay(M.g, x, Math.min(M.s.r, M.g.R));
-  const over = x => x >= 0 ? money(x) + ' over your walk-away' : money(-x) + ' below your walk-away';
   const at = (i, k) => { const n = M.g.sc.issues[i].labels.length - 1; return `calc(var(--thumb)/2 + (100% - var(--thumb))*${(k / n).toFixed(4)})`; };
+  /* How the opponent looks after the last exchange. Only shows what their words already say. */
+  function mood() {
+    const s = M.s; if (!M.plies.length) return 'calm';
+    if (s.status === 'deal') return 'happy';
+    if (s.status === 'left' || s.warned || ['insult', 'caughtFinal', 'caughtClaim'].includes(s.note)) return 'cross';
+    if (s.bluffed) return 'sly';
+    const m = s.mine; return m.length > 1 && M.plies[M.plies.length - 1].mv.t === 'offer' && M.g.my[m[m.length - 2]] - M.g.my[m[m.length - 1]] > .12 * M.g.joint ? 'happy' : 'calm';
+  }
+  const portrait = md => G.face(M.blind && !M.guess ? 'hidden' : M.g.opp.id, md);
+
+  const SAY = [['none', 'Say nothing'], ['final', '“Final offer.”'], ['priority', '“This matters most to me.”'], ['alt', '“I have an alternative.”'], ['over', '“I have a great one.” (a lie)']];
+  const ASK = [['most', 'What matters most?'], ['least', 'What matters least?'], ['alt', 'Got another offer?']];
 
   function match() {
-    const { g, s } = M, sc = g.sc, last = s.r > g.R, solo = g.nI === 1;
-    show(`<div class="posts"><div class="wrap bar"><div><h1>${esc(sc.name)}</h1><p class="mute">You are the ${esc(sc.you)}, facing ${esc(oppName(M))}. ${solo ? `Your fallback means you should not pay more than ${G.inr(120000 - g.myBat)}.` : `Your fallback is worth ${money(g.myBat)} on this sheet.`}</p>${lessonOf(M) ? `<p class="goal">Your goal: ${esc(lessonOf(M).goal)}.</p>` : ''}</div>
-      <div class="rounds"><b>${last ? 'Time is up' : 'Round ' + s.r + ' of ' + g.R}</b><div class="pips" aria-hidden="true">${Array.from({ length: g.R }, (_, i) => `<i class="${i + 1 < s.r ? 'on' : i + 1 === s.r ? 'now' : ''}"></i>`).join('')}</div></div></div>
-      <div class="ring"><div class="wrap"><div class="ends"><div>Your pick</div><div><span>Best for you</span><span>Worst for you</span></div><div>Their ask</div></div>${sc.issues.map((is, i) => `<div class="rope" data-i="${i}"><div class="cell mine"><h3>${esc(is.name)}</h3><p><b class="pickl"></b> <span class="val"></span></p></div><div class="track"></div><div class="cell them"></div></div>`).join('')}</div></div>
-      <div class="wrap corners"><section class="corner b" aria-label="Your corner"><h2>Your offer</h2><p class="sum" id="sum"></p><p class="sub" id="sub"></p>
-        ${last ? '<p class="sub">No rounds are left. Take their last offer or leave with your fallback.</p>' : `<div class="links">${s.standing ? '<button class="txt" id="copy">Start from their offer</button>' : ''}${s.mine.length ? '<button class="txt" id="back">Back to my last offer</button>' : ''}${s.standing && !solo ? '<button class="txt" id="swap">Same value to me, closer to them</button>' : ''}</div>
-        <div class="say"><label for="say">Say with it</label><select id="say"><option value="none">Nothing</option><option value="final">“This is my final offer.”</option>${solo ? '' : '<option value="priority">“This term matters most to me.”</option>'}<option value="alt">“I have an alternative.” (the truth)</option><option value="over">“I have a great alternative.” (overstated)</option></select>${solo ? '' : `<label for="sayi" hidden>Which term</label><select id="sayi" hidden>${sc.issues.map((x, i) => x.price ? '' : `<option value="${i}">${esc(x.name)}</option>`).join('')}</select>`}</div>
+    const { g, s } = M, sc = g.sc, last = s.r > g.R, solo = g.nI === 1, less = lessonOf(M), asked = !!M.asked[s.r];
+    M.vmax = Math.max(...g.myVal.map(v => Math.max(...v)));
+    show(`${less ? `<p class="goal"><span class="wrap">Goal: ${esc(less.goal)}</span></p>` : ''}<div class="posts"><div class="wrap bar"><div class="ttl">${G.dealArt(sc.id)}<div><h1>${esc(sc.name)}</h1><p>You are the ${esc(sc.you)}. ${solo ? `Never pay over ${G.inr(120000 - g.myBat)}.` : ''}</p></div></div>
+      <div class="rounds"><b>${last ? 'Time is up' : 'Round ' + s.r + ' of ' + g.R}</b><div class="melting" aria-hidden="true">${Array.from({ length: g.R }, (_, i) => `<i class="${i + 1 < s.r ? 'on' : i + 1 === s.r ? 'now' : ''}" style="height:${(Math.pow(g.delta, i) * 46).toFixed(1)}px"></i>`).join('')}</div></div></div>
+      <div class="ring"><div class="wrap"><div class="ends"><div>Your offer</div><div><span>Best for you</span><span>Worst for you</span></div><div>They ask</div></div>${sc.issues.map((is, i) => `<div class="rope" data-i="${i}"><div class="cell mine"><h3>${esc(is.name)}</h3><b class="pickl"></b><div class="worthbar" title="What this term is worth to you"></div></div><div class="track"></div><div class="cell them"></div></div>`).join('')}</div></div>
+      <div class="wrap"><div class="gauge" id="gauge"></div></div>
+      <div class="wrap corners"><section class="corner b" aria-label="Your corner"><p class="sum" id="sum"></p><p class="sub" id="sub" aria-live="polite"></p>
+        ${last ? '<p class="sub">No rounds left. Take their offer or walk.</p>' : `${s.standing || s.mine.length ? `<div class="tools">${s.standing && !solo ? '<button class="btn sm" id="swap" title="Finds a package worth the same to you that sits nearer to what they asked for">Same for me, nicer for them</button>' : ''}${s.standing ? '<button class="btn sm" id="copy">Copy theirs</button>' : ''}${s.mine.length ? '<button class="btn sm" id="back">My last offer</button>' : ''}</div>` : ''}
+        <fieldset class="chips"><legend>Say with it</legend>${SAY.filter(x => !solo || x[0] !== 'priority').map(x => `<label><input type="radio" name="say" value="${x[0]}"${M.say === x[0] ? ' checked' : ''}><span>${x[1]}</span></label>`).join('')}</fieldset>${solo ? '' : `<fieldset class="chips" id="sayi" hidden><legend>Which one?</legend>${sc.issues.map((x, i) => x.price ? '' : `<label><input type="radio" name="sayi" value="${i}"${M.sayI === i ? ' checked' : ''}><span>${esc(x.name)}</span></label>`).join('')}</fieldset>`}
         <div class="acts"><button class="btn blue" id="send">Send offer</button>${s.r === 1 ? '<button class="btn" id="pass">Let them open</button>' : ''}</div>`}</section>
-      <section class="corner t" aria-label="Their corner"><h2>${M.blind ? esc(sc.theirName) : esc(g.opp.name)}</h2><p class="quote">${esc(M.talk || (M.blind ? 'Make me an offer, or ask me to open.' : g.opp.line))}</p>
-        ${s.standing ? `<p class="sum">Their offer: ${over(G.decay(g, g.my[s.standing.d], s.standing.r))}</p>` : '<p class="sub">No offer from them yet.</p>'}
-        <div class="acts"><button class="btn red" id="accept"${s.standing ? '' : ' disabled'}>Accept their offer</button><button class="btn" id="walk">Walk away</button></div>
-        ${last ? '' : `<div class="askrow"><p class="mute">${M.asked[s.r] ? 'You can ask again next round.' : 'Ask one question this round. It is free, but the answer may not be true.'}</p><div class="links">${(solo ? [] : [['most', 'What matters most to you?'], ['least', 'What matters least?']]).concat([['alt', 'What is your alternative like?']]).map(q => `<button class="txt ask" data-q="${q[0]}"${M.asked[s.r] ? ' disabled' : ''}>${q[1]}</button>`).join('')}</div></div>`}</section></div>
-      ${last ? '' : '<div class="dock"><span id="dsum"></span><button class="btn blue" id="dsend">Send offer</button></div>'}<div class="wrap"><details class="log"${M.logOpen ? ' open' : ''}><summary>Everything said so far</summary>${log()}</details></div></div>`);
+      <section class="corner t" aria-label="Their corner"><div class="talk"><figure>${portrait(mood())}<figcaption>${M.blind ? esc(sc.theirName) : esc(g.opp.name)}</figcaption></figure><p class="quote">${esc(M.talk || (M.blind ? 'Make me an offer.' : g.opp.line))}</p></div>
+        ${last ? '' : `<div class="chips asks"><p>${asked ? 'Ask again next round' : 'Ask one thing. They may lie.'}</p>${ASK.filter(q => !solo || q[0] === 'alt').map(q => `<button class="ask${asked && M.asked[s.r].q === q[0] ? ' used' : ''}" data-q="${q[0]}"${asked ? ' disabled' : ''}>${q[1]}</button>`).join('')}</div>`}
+        <div class="acts"><button class="btn red" id="accept"${s.standing ? '' : ' disabled'}>Accept their offer</button><button class="btn" id="walk">Walk away</button></div></section></div>
+      ${last ? '' : '<div class="dock"><span id="dsum"></span><button class="btn blue" id="dsend">Send offer</button></div>'}<div class="wrap"><details class="log"${M.logOpen ? ' open' : ''}><summary>What was said</summary>${log()}</details></div></div>`);
     $$('.rope').forEach(r => rope(r, +r.dataset.i, last)); totals();
-    const on = (q, f) => { const e = $(q); if (e) e.addEventListener('click', f); };
     on('#dsend', () => $('#send').click());
     on('#send', () => { const say = M.say === 'none' ? null : M.say === 'final' ? { t: 'final' } : M.say === 'priority' ? { t: 'priority', i: M.sayI } : { t: 'alt', over: M.say === 'over' }; go({ t: 'offer', d: draftD(), say }); });
     on('#pass', () => go({ t: 'pass' })); on('#accept', () => go({ t: 'accept' })); on('#walk', () => go({ t: 'walk' }));
     on('#copy', () => set(G.decode(g, s.standing.d))); on('#back', () => set(G.decode(g, s.mine[s.mine.length - 1])));
-    on('#swap', () => { const d = closer(); if (d === draftD()) $('#sub').textContent = 'Nothing closer to them is worth this much to you.'; else set(G.decode(g, d)); });
-    const sy = $('#say'), si = $('#sayi');
-    if (sy) { sy.value = M.say; const vis = () => { if (si) { si.hidden = M.say !== 'priority'; si.previousElementSibling.hidden = si.hidden; M.sayI = +si.value; } }; sy.addEventListener('change', () => { M.say = sy.value; vis(); }); if (si) si.addEventListener('change', vis); vis(); }
+    on('#swap', () => { const d = closer(); if (d === draftD()) $('#sub').textContent = 'Nothing nicer for them is worth this much to you.'; else set(G.decode(g, d)); });
+    const vis = () => { const e = $('#sayi'); if (e) e.hidden = M.say !== 'priority'; }; vis();
+    $$('[name=say]').forEach(e => e.addEventListener('change', () => { M.say = e.value; vis(); }));
+    $$('[name=sayi]').forEach(e => e.addEventListener('change', () => { M.sayI = +e.value; }));
     $$('button.ask').forEach(b => b.addEventListener('click', () => { const a = G.ask(g, s, b.dataset.q); M.asked[s.r] = { q: b.dataset.q, mode: a.mode, text: G.answer(g, a, M.blind) }; M.talk = M.asked[s.r].text; live.textContent = M.talk; save(); redraw(); }));
-    $('.log').addEventListener('toggle', e => { M.logOpen = e.target.open; });
+    $('.log').addEventListener('toggle', e => { if (M) M.logOpen = e.target.open; });
   }
   function redraw() { const y = window.scrollY; match(); window.scrollTo(0, y); }
   function set(c) { M.draft = c; $$('.rope').forEach(r => rope(r, +r.dataset.i, M.s.r > M.g.R)); totals(); }
@@ -1162,30 +1285,38 @@ td.n,th.n{text-align:right}
     if (inp) { $$('span', tr).forEach(x => x.remove()); inp.insertAdjacentHTML('beforebegin', h); inp.value = k; }
     else { tr.innerHTML = h + `<input type="range" min="0" max="${n}" step="1" value="${k}" aria-label="${esc(is.name)}, your offer"${locked ? ' disabled' : ''}>`; $('input', tr).addEventListener('input', e => { M.draft[i] = +e.target.value; rope(el, i, locked); totals(); }); }
     $('input', tr).setAttribute('aria-valuetext', is.labels[k] + ', worth ' + money(g.myVal[i][k]) + ' to you');
-    $('.pickl', el).textContent = is.labels[k]; $('.val', el).textContent = 'worth ' + money(g.myVal[i][k]);
-    let mv = '';
-    if (s.theirs.length > 1) { const f = g.opt[i][s.theirs[0]]; mv = f === a ? 'has not moved' : 'opened at ' + is.labels[f].replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()); }
-    $('.them', el).innerHTML = a === null ? '<p>No ask yet</p>' : `<b>${esc(is.labels[a])}</b><p>${a === k ? 'same as yours' : a < k ? 'better than you ask' : mv || 'worth ' + money(g.myVal[i][a]) + ' to you'}</p>`;
+    const v = g.myVal[i], w = x => (x / M.vmax * 100).toFixed(1) + '%';
+    $('.pickl', el).textContent = is.labels[k];
+    $('.worthbar', el).innerHTML = `<span><i class="full" style="width:${w(Math.max(...v))}"></i><i class="mine" style="width:${w(v[k])}"></i>${a === null ? '' : `<i class="tk" style="left:${w(v[a])}"></i>`}</span><em>${money(v[k])}</em>`;
+    $('.them', el).innerHTML = a === null ? '<span class="none">?</span>' : `<b${a <= k ? ' class="met"' : ''}>${esc(is.labels[a])}</b>${a === k ? '<p>agreed</p>' : a < k ? '<p>you can have this</p>' : ''}`;
+  }
+
+  /* One line of money. Zero is the walk-away. What time has already melted is hatched on the right. */
+  function gauge(x, ask) {
+    const { g, s } = M, el = $('#gauge'), hi = Math.max(...g.my), lo = -Math.max(.18 * hi, Math.min(.5 * hi, Math.max(-x, -(ask === null ? 0 : ask), 0) * 1.1)), P = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)), z = P(0), m = P(now(hi));
+    const pin = (cls, v, who) => { const p = P(v).toFixed(2); return `<div class="pin ${cls}" style="left:${p}%"></div><div class="flag ${cls}" style="left:${p}%;transform:translateX(-${p}%)">${who} <b>${plus(v)}</b></div>`; };
+    const html = `<div class="line"><i class="bad" style="width:${z}%"></i><i class="good" style="left:${z}%;width:${m - z}%"></i>${m < 99.9 ? `<i class="gone" style="left:${m}%"></i>` : ''}</div><div class="zero" style="left:${z}%"></div>${pin('b', x, 'You ask')}${ask === null ? '' : pin('t', ask, 'They offer')}<span class="zl" style="left:0;width:${z}%">Walk</span>${s.r > 2 ? `<span class="ml">Melted by time: ${pct(1 - Math.pow(g.delta, Math.min(s.r, g.R) - 1))}</span>` : ''}`;
+    el.innerHTML = html; el.setAttribute('role', 'img'); el.setAttribute('aria-label', `Your offer is worth ${money(x)} against your walk-away.${ask === null ? '' : ` Theirs is worth ${money(ask)} to you.`}`);
   }
   function totals() {
-    const { g, s } = M, x = g.my[draftD()], el = $('#sum'); el.textContent = G.cap(over(now(x))); if ($('#dsum')) $('#dsum').textContent = el.textContent;
-    let t = '';
-    if (s.mine.length) { const p = g.my[s.mine[s.mine.length - 1]] - x; t = Math.abs(p) < 1 ? 'Worth the same to you as your last offer.' : p > 0 ? `You give up ${money(p)} compared with your last offer.` : `You ask for ${money(-p)} more than last time.`; }
-    else t = s.r <= g.R ? 'Move the blue handles to build your opening.' : '';
-    if (x < 0) t = 'Your fallback is better than this. ' + (s.mine.length ? t : '');
-    if (s.r > 1 && s.r <= g.R && x > 0) t += ` Time has already taken ${pct(1 - Math.pow(g.delta, s.r - 1))}.`;
+    const { g, s } = M, x = g.my[draftD()], nx = now(x), ask = s.standing ? G.decay(g, g.my[s.standing.d], s.standing.r) : null;
+    gauge(nx, ask);
+    $('#sum').innerHTML = `<b>${plus(nx)}</b> ${nx < 0 ? 'worse than walking' : 'for you'}`; $('#sum').classList.toggle('neg', nx < 0);
+    if ($('#dsum')) $('#dsum').textContent = plus(nx) + (nx < 0 ? ', worse than walking' : ' for you');
+    let t = s.mine.length || s.r > g.R ? '' : 'Drag the blue handles.';
+    if (s.mine.length && s.r <= g.R) { const p = g.my[s.mine[s.mine.length - 1]] - x; t = Math.abs(p) < 1 ? 'Same value as your last offer' : p > 0 ? `You give up ${money(p)} more` : `You ask for ${money(-p)} more`; }
     $('#sub').textContent = t;
   }
   function log() {
-    if (!M.plies.length) return '<p class="mute" style="margin-top:.6rem">Nothing yet.</p>';
+    if (!M.plies.length) return '<p class="mute">Nothing yet.</p>';
     const g = M.g;
-    return '<ol>' + M.plies.map(p => { const a = M.asked[p.s.r]; return `<li><b>Round ${Math.min(p.s.r, g.R)}</b>${a ? `<p><i class="t"></i>${esc(a.text)}</p>` : ''}<p><i></i>${p.mv.t === 'offer' ? esc(G.cap(G.package_(g, p.mv.d))) + '.' : p.mv.t === 'pass' ? 'You asked them to open.' : p.mv.t === 'accept' ? 'You accepted.' : 'You walked away.'}</p><p><i class="t"></i>${esc(G.reply(g, p.s, p.mv, p.n, M.blind))}</p></li>`; }).join('') + '</ol>';
+    return '<ol>' + M.plies.map(p => { const a = M.asked[p.s.r]; return `<li><b>Round ${Math.min(p.s.r, g.R)}</b>${a ? `<p class="t">${esc(a.text)}</p>` : ''}<p>${p.mv.t === 'offer' ? esc(G.cap(G.package_(g, p.mv.d))) + '.' : p.mv.t === 'pass' ? 'You asked them to open.' : p.mv.t === 'accept' ? 'You accepted.' : 'You walked away.'}</p><p class="t">${esc(G.reply(g, p.s, p.mv, p.n, M.blind))}</p></li>`; }).join('') + '</ol>';
   }
   function go(mv) {
     const s = M.s, n = G.step(M.g, s, mv); M.plies.push({ s, mv, n }); M.s = n; M.talk = G.reply(M.g, s, mv, n, M.blind); M.say = 'none'; live.textContent = M.talk; save();
     if (n.status === 'open') { redraw(); return; }
-    show(`<div class="posts wait"><p class="big">${n.status === 'deal' ? 'Deal signed' : n.status === 'left' ? 'They left the table' : 'You walked away'}</p><p class="quote bye" style="display:inline-block;margin-top:1.4rem">${esc(M.talk)}</p><p class="mute">Pricing every move…</p></div>`); top();
-    setTimeout(() => { M.a = G.analyse(M.g, M.plies); if (!M.retry) { const L = {}; for (const k in M.a.leaks) L[k] = M.a.leaks[k] / (M.a.reachable || 1); const rec = store.get('rec', []); rec.unshift({ sc: M.g.sc.id, opp: M.g.opp.id, cap: Math.max(0, M.a.capture), leaks: L }); store.set('rec', rec.slice(0, 40)); } score(); top(); }, 700);
+    show(`<div class="posts wait">${portrait(mood())}<p class="big">${n.status === 'deal' ? 'Deal signed' : n.status === 'left' ? 'They left' : 'You walked away'}</p><p class="quote bye">${esc(M.talk)}</p></div>`); top();
+    setTimeout(() => { M.a = G.analyse(M.g, M.plies); if (!M.retry) { const L = {}; for (const k in M.a.leaks) L[k] = M.a.leaks[k] / (M.a.reachable || 1); const rec = store.get('rec', []); rec.unshift({ sc: M.g.sc.id, opp: M.g.opp.id, cap: Math.max(0, M.a.capture), leaks: L }); store.set('rec', rec.slice(0, 40)); } M.sel = undefined; score(); top(); }, 900);
   }
 
   /* ---------- scorecard ---------- */
@@ -1193,86 +1324,111 @@ td.n,th.n{text-align:right}
     const L = lessonOf(M); if (!L || (L.needsGuess && !M.guess)) return '';
     const i = G.LESSONS.indexOf(L), met = L.pass(M), ok = met && !M.retry, done = store.get('done', []);
     if (ok && !done.includes(L.id)) store.set('done', done.concat(L.id));
-    const last = G.LESSONS.every(l => store.get('done', []).includes(l.id));
-    return `<section class="result ${ok ? 'ok' : ''}"><div class="wrap"><div><p class="big">${ok ? last ? 'You passed the whole course' : 'Lesson ' + (i + 1) + ' passed' : met ? 'Goal met on a replay' : 'Not yet'}</p><p>The goal was to ${esc(L.goal)}. ${ok ? last ? 'Next, hide your opponent and see how well you do.' : '' : met ? 'Do it on new cards to pass the lesson.' : L.needsGuess ? 'It was ' + esc(M.g.opp.name) + '. The map below shows how its offers moved.' : 'The scorecard below shows what to change. Replay a round to test it, then try again on new cards.'}</p></div><div class="acts">${ok && i < G.LESSONS.length - 1 ? `<button class="btn solid" data-l="${i + 1}">Go to lesson ${i + 2}</button>` : ''}${ok ? '' : '<button class="btn solid" id="retry">Try again, new cards</button>'}<button class="btn" data-l="${i}">Read the lesson again</button></div></div></section>`;
+    const all = G.LESSONS.every(l => store.get('done', []).includes(l.id));
+    return `<section class="result ${ok ? 'ok' : ''}"><div class="wrap"><div class="bill">${G.lessonArt(L.id)}<div><p class="big">${ok ? all ? 'You passed the whole course' : 'Lesson ' + (i + 1) + ' passed' : met ? 'Goal met on a replay' : 'Not yet'}</p><p>${met && !ok ? 'Do it on new cards to pass.' : 'Goal: ' + esc(L.goal) + '.'}</p></div></div><div class="acts">${ok && i < G.LESSONS.length - 1 ? `<button class="btn solid" data-l="${i + 1}">Go to lesson ${i + 2}</button>` : ''}${ok ? '' : '<button class="btn solid" id="retry">Try again, new cards</button>'}<button class="btn" data-l="${i}">Back to the lesson</button></div></div></section>`;
   }
+  /* How the whole gain was divided: blue to you, red to them, hatched to nobody. */
+  function pie(mine, theirs, joint) {
+    const a = Math.max(0, mine), b = Math.max(0, theirs), n = Math.max(0, joint - a - b), w = v => (v / Math.max(joint, a + b) * 100).toFixed(2);
+    return `<div class="pie" role="img" aria-label="You ${money(a)}, them ${money(b)}, nobody ${money(n)}"><i class="b" style="width:${w(a)}%"></i><i class="t" style="width:${w(b)}%"></i><i class="x" style="width:${w(n)}%"></i></div><p class="pk"><span class="b">You ${money(mine)}</span><span class="t">Them ${money(b)}</span>${n > .005 * joint ? `<span class="x">Nobody ${money(n)}</span>` : ''}</p>`;
+  }
+  const arrow = '<svg class="ar" viewBox="0 0 28 14" aria-label="to"><path d="M1 7H24M18 1.500L25 7L18 12.500" fill="none" stroke="#0F1720" stroke-width="2.500"/></svg>';
+  const diff = rows => `<ul class="diff">${rows.map(d => `<li><span>${esc(d.name)}</span>${d.from ? `<s>${esc(d.from)}</s>${arrow}` : ''}<b class="${d.up ? 'up' : 'dn'}">${esc(d.to)}</b></li>`).join('')}</ul>`;
+
   function score() {
     const { g, a, plies } = M, e = a.end, sc = g.sc, cap = Math.max(0, a.capture), hidden = M.blind && !M.guess;
-    const head = e.status === 'deal' ? (a.got >= 0 ? `You kept ${money(a.got)} of a reachable ${money(a.reachable)}` : `You signed ${money(-a.got)} below your walk-away`) : e.status === 'left' ? `They left. ${money(a.reachable)} was reachable` : a.reachable > 0 ? `You walked. ${money(a.reachable)} was reachable` : 'You were right to walk';
-    const sub = e.status === 'deal' ? `${plies[plies.length - 1].mv.t === 'accept' ? 'You took the offer they made in round ' + e.dealRound : 'They signed in round ' + e.dealRound}: ${G.package_(g, e.deal)}. They gained ${money(a.theirs)}.` : 'No deal, so you take your fallback and gain nothing over it.';
+    const head = e.status === 'deal' ? (a.got >= 0 ? `You kept ${money(a.got)} of ${money(a.reachable)}` : `You signed ${money(-a.got)} below your walk-away`) : a.reachable > 0 ? `${e.status === 'left' ? 'They left' : 'You walked'}. ${money(a.reachable)} was there to win` : 'You were right to walk';
     const L = Object.entries(a.leaks).sort((x, y) => y[1] - x[1])[0], lk = L && L[1] > .02 * a.reachable ? G.LEAKS[L[0]] : null;
-    show(`${lessonResult()}<div class="posts"><div class="wrap score"><p class="big pct">${pct(cap)}</p><div><h1>${head}</h1><p>${esc(sub)}</p><p class="mute">Reachable means playing with their cards face up, so 100% is out of range. ${cap >= .8 ? 'This was close to the best play there was.' : cap >= .55 ? 'More than half is solid work without seeing their cards.' : 'The rounds below show where the rest went.'}${M.retry ? ' This was a replay, so it does not count in your record.' : ''}</p></div></div>
+    const worst = a.turns.reduce((b, t, i) => t.cost > a.turns[b].cost ? i : b, 0), sel = M.sel === undefined ? worst : M.sel, h = v => (Math.max(0, v) / (a.reachable || 1) * 100).toFixed(2);
+    const md = e.status === 'deal' ? (a.theirs > a.got ? 'happy' : 'calm') : e.status === 'left' ? 'cross' : 'calm';
+    show(`${lessonResult()}<div class="posts"><div class="wrap score"><p class="big pct">${pct(cap)}</p><div><h1>${head}</h1>
+      <div class="who2x">${G.face('you', cap >= .5 ? 'happy' : 'cross')}<div>${pie(a.got, a.theirs, g.joint)}</div>${portrait(md)}</div>
+      ${e.status === 'deal' ? `<ul class="terms">${sc.issues.map((is, i) => `<li><span>${esc(is.name)}</span><b>${esc(is.labels[g.opt[i][e.deal]])}</b></li>`).join('')}</ul>` : ''}
+      <details class="more"><summary>What does ${pct(cap)} mean?</summary><p>It is your share of the most you could have gained in this match, playing with their cards face up. Nobody reaches 100% without seeing the cards. Above 55% is solid.${M.retry ? ' This was a replay, so it does not count in your record.' : ''}</p></details></div></div>
     <div class="wrap">
-    ${hidden ? `<section class="sec"><h2>Who were you facing?</h2><p class="mute">Name them from the way they moved.</p><div class="guess">${G.OPPONENTS.map(o => `<button class="btn" data-g="${o.id}">${o.name}</button>`).join('')}</div></section>` : ''}
-    <section class="sec"><h2>What each move cost</h2><p class="mute">Before and after every move, the engine plays out dozens of continuations against this exact opponent and notes the most you could still have gained. The drop is the price of the move, and the drops add up to everything you missed.</p>
-      <div class="key"><span><i style="background:var(--blue)"></i>Still reachable</span><span><i style="background:repeating-linear-gradient(135deg,var(--ink) 0 3px,var(--mat) 3px 6px);border:1px solid var(--ink)"></i>Lost on this move</span></div>
-      <ol class="fall">${a.turns.map((t, i) => { const x = G.explain(g, plies[i], t, money), w = v => (Math.max(0, v) / (a.reachable || 1) * 100).toFixed(2), r = Math.min(t.r, g.R); return `<li><div class="n">${t.r > g.R ? 'Last call' : 'Round ' + r}</div><div><div class="bars" role="img" aria-label="${money(t.after)} still reachable, ${money(t.cost)} lost"><i class="keep" style="width:${w(t.after)}%"></i>${t.cost > .001 * a.reachable ? `<i class="lost" style="left:${w(t.after)}%;width:${w(Math.min(t.cost, a.reachable - Math.max(0, t.after)))}%"></i>` : ''}</div><div class="amt"><span>${t.small ? 'Cost ' + money(t.cost) + (t.why ? ', ' + G.LEAKS[t.why].name.toLowerCase() : '') : 'Cost almost nothing'}</span>${t.r <= g.R ? `<button class="txt" data-r="${i}">Replay from here</button>` : ''}</div></div><div class="words"><p class="why">${esc(x.what)}</p><p class="why mute">${esc(x.better)}</p></div></li>`; }).join('')}</ol></section>
-    <section class="sec"><h2>Every deal you could have made</h2><p class="mute">Each dot is one possible package. Up is better for you, right is better for them. Point at a dot to read it.</p>
-      <div class="mapgrid"><div><div class="map"><canvas id="map" role="img" aria-label="Map of all possible deals with the offers made by both sides"></canvas><div class="tip"></div></div><div class="key" style="margin-top:.7rem"><span><i style="background:var(--blue)"></i>Your offers</span><span><i style="background:var(--red);border-radius:50%"></i>Their offers</span>${e.status === 'deal' ? '<span><i style="background:#F2B705;border:2px solid var(--ink);transform:rotate(45deg)"></i>The deal</span>' : ''}<span><i style="height:3px;vertical-align:4px;background:var(--ink)"></i>No waste: nobody can gain without the other losing</span></div></div><div>${mapText()}</div></div></section>
-    <section class="sec"><h2>Their cards, face up</h2><p class="mute">What each term was worth across its whole range. Give where their number is larger than yours, and hold where yours is larger.</p><div class="tbl">${cards()}</div>${talkText()}</section>
-    ${hidden ? '' : `<section class="sec"><h2>${M.blind ? (M.guess === g.opp.id ? 'Right, it was ' : 'It was ') + g.opp.name : 'How to beat ' + g.opp.name}</h2><p style="max-width:70ch">${esc(g.opp.how)} ${esc(g.opp.beat)}</p><p class="mute" style="margin:.6rem 0 0">${esc(g.opp.math)}</p></section>`}
+    ${hidden ? `<section class="sec"><h2>Who was it?</h2><div class="tiles guess">${G.OPPONENTS.map(o => `<button class="tile" data-g="${o.id}">${G.face(o.id)}<b>${o.name}</b></button>`).join('')}</div></section>` : ''}
+    <section class="sec"><h2>Where the money went</h2><div class="key"><span><i class="kb"></i>Still winnable</span><span><i class="kx"></i>Lost on that move</span><span class="mute">Tap a round</span></div>
+      <ol class="fall">${a.turns.map((t, i) => `<li><button type="button" data-t="${i}" aria-label="${t.r > g.R ? 'Last call' : 'Round ' + t.r}: ${money(t.after)} still winnable, ${money(t.cost)} lost"><span class="colm"><i class="keep" style="height:${h(t.after)}%"></i>${t.cost > .01 * a.reachable ? `<i class="lost" style="bottom:${h(t.after)}%;height:${h(Math.min(t.cost, a.reachable - Math.max(0, t.after)))}%"></i>` : ''}${t.small ? `<em style="bottom:${Math.min(100, +h(t.after) + +h(Math.min(t.cost, a.reachable)))}%">−${money(t.cost)}</em>` : ''}</span><b>${t.r > g.R ? 'End' : t.r}</b></button></li>`).join('')}</ol><div class="turn" aria-live="polite"></div></section>
+    <section class="sec"><h2>Every deal there was</h2><div class="mapgrid"><div><div class="map"><canvas id="map" role="img" aria-label="Map of all possible deals with the offers made by both sides"></canvas><div class="tip"></div></div><div class="key"><span><i class="kb"></i>You</span><span><i class="kt"></i>Them</span>${e.status === 'deal' ? '<span><i class="kd"></i>Signed</span>' : ''}<span><i class="kn"></i>Balanced deal</span><span><i class="kl"></i>No waste</span>${calm ? '' : '<button class="btn sm" id="play">Play it back</button>'}</div></div><div>${mapSide()}</div></div></section>
+    <section class="sec"><h2>Their cards, face up</h2><p class="mute">Give where red is longer. Hold where blue is longer.</p>${cards()}${talkText()}</section>
+    ${hidden ? '' : `<section class="sec foe">${G.face(g.opp.id, 'calm')}<div><h2>${M.blind ? (M.guess === g.opp.id ? 'Right, it was ' : 'It was ') + g.opp.name : 'How to beat ' + g.opp.name}</h2><p>${esc(g.opp.beat)}</p><details class="more"><summary>How it thinks</summary><p>${esc(g.opp.how)}</p><p class="mute">${esc(g.opp.math)}</p></details></div></section>`}
     </div></div>
-    <div class="next"><div class="wrap"><div><p class="big">${lk ? 'Biggest leak: ' + lk.name.toLowerCase() : 'Nothing big leaked'}</p><p>${lk ? lk.tip : 'Try a harder opponent, or hide who you are facing.'}</p></div><div class="acts"><button class="btn solid" id="again">Rematch, same cards</button><button class="btn" id="fresh">New cards</button><button class="btn" id="home">Choose another match</button></div></div></div>`);
-    $('#again').addEventListener('click', () => { const b = M.blind && hidden; begin(sc.id, g.opp.id, g.seed, M.lesson); M.retry = true; M.blind = b; save(); match(); });
+    <div class="next"><div class="wrap"><div><p class="big">${lk ? 'Biggest leak: ' + lk.name.toLowerCase() : 'Nothing big leaked'}</p><p>${lk ? lk.tip : 'Try a harder opponent, or a hidden one.'}</p></div><div class="acts"><button class="btn solid" id="again">Rematch, same cards</button><button class="btn" id="fresh">New cards</button><button class="btn" id="home">Choose another match</button></div></div></div>`);
+    on('#again', () => { const b = M.blind && hidden; begin(sc.id, g.opp.id, g.seed, M.lesson); M.retry = true; M.blind = b; save(); match(); });
     const fresh = () => begin(sc.id, M.blind ? 'blind' : g.opp.id, newSeed(), M.lesson);
-    $('#fresh').addEventListener('click', fresh); if ($('#retry')) $('#retry').addEventListener('click', fresh);
-    $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l))); $('#home').addEventListener('click', () => { home(); top(); });
-    $$('[data-r]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.r; M.s = plies[i].s; M.plies = plies.slice(0, i); M.retry = true; for (const r in M.asked) if (+r >= M.s.r) delete M.asked[r]; const p = M.plies[i - 1]; M.talk = p ? G.reply(g, p.s, p.mv, p.n, M.blind) : null; M.draft = M.s.mine.length ? G.decode(g, M.s.mine[M.s.mine.length - 1]) : sc.issues.map(() => 0); M.guess = null; M.a = null; mark('#match'); save(); match(); top(); }));
+    on('#fresh', fresh); on('#retry', fresh); on('#home', () => { home(); top(); });
+    $$('[data-l]').forEach(b => b.addEventListener('click', () => lesson(+b.dataset.l)));
+    $$('[data-t]').forEach(b => b.addEventListener('click', () => turn(+b.dataset.t)));
     $$('[data-g]').forEach(b => b.addEventListener('click', () => { M.guess = b.dataset.g; const y = window.scrollY; score(); window.scrollTo(0, y); live.textContent = 'It was ' + g.opp.name; }));
-    map();
+    turn(sel); map();
   }
-  function mapText() {
+  function turn(i) {
+    const { g, a, plies } = M, t = a.turns[i], x = G.explain(g, plies[i], t, money); M.sel = i;
+    $$('[data-t]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === i));
+    $('.turn').innerHTML = `<div><h3>${t.r > g.R ? 'Last call' : 'Round ' + t.r}</h3><p class="big">${t.small ? '−' + money(t.cost) : 'No real cost'}</p>${t.small && t.why ? `<p>${G.LEAKS[t.why].name}</p>` : ''}</div><div><p>${esc(x.what)}</p>${t.small ? `<p class="bt">${esc(x.better)}${x.diff.length ? ':' : '.'}</p>${x.diff.length ? diff(x.diff) : ''}` : ''}</div>${t.r <= g.R ? '<button class="btn" data-r="' + i + '">Replay from here</button>' : ''}`;
+    on('[data-r]', () => { M.s = plies[i].s; M.plies = plies.slice(0, i); M.retry = true; for (const r in M.asked) if (+r >= M.s.r) delete M.asked[r]; const p = M.plies[i - 1]; M.talk = p ? G.reply(g, p.s, p.mv, p.n, M.blind) : null; M.draft = M.s.mine.length ? G.decode(g, M.s.mine[M.s.mine.length - 1]) : g.sc.issues.map(() => 0); M.guess = null; M.a = null; mark('#match'); save(); match(); top(); });
+  }
+  function mapSide() {
     const { g, a } = M, out = [], e = a.end;
     if (e.status === 'deal') {
       const t = a.trade;
-      if (t && t.gain > .01 * g.joint) out.push(`<p><b>The trade you both missed.</b> ${esc(G.cap(G.list(t.changed.map(i => G.cardTerm(g, i, g.opt[i][t.d])))))} would have given you ${money(t.gain)} more${t.theirs > 1 ? ' and them ' + money(t.theirs) + ' more' : ' at no cost to them'}.</p>`);
-      else out.push('<p><b>No waste.</b> No swap of one or two terms could have helped you without hurting them.</p>');
+      if (t && t.gain > .01 * g.joint) out.push(`<h3>The trade you both missed</h3>${diff(G.changes(g, e.deal, t.d))}<p class="pk"><span class="b">You +${money(t.gain)}</span><span class="t">Them ${t.theirs > 1 ? '+' + money(t.theirs) : 'lose nothing'}</span></p>`);
+      else out.push('<h3>No trade was left to make</h3><p>Nothing could have helped you without hurting them.</p>');
       const both = []; for (let i = 0; i < g.nI; i++) if (g.flipped[i] && g.opt[i][e.deal] !== 0) both.push(g.sc.issues[i].name.toLowerCase());
-      if (both.length) out.push(`<p><b>You wanted the same thing.</b> On ${G.list(both)}, your best option was also theirs, and you still settled for something else.</p>`);
-      const s = g.my[e.deal] + g.op[e.deal]; if (g.my[e.deal] > 0) out.push(`<p>Of the gain this deal created, you took ${pct(g.my[e.deal] / s)} and they took ${pct(g.op[e.deal] / s)}.</p>`);
+      if (both.length) out.push(`<p>You both wanted the same ${G.list(both)}, and signed something else.</p>`);
     }
-    if (a.nash >= 0) out.push(`<p>The balanced deal by Nash’s rule, which maximises the two gains multiplied together, was ${esc(G.package_(g, a.nash))}. It was worth ${money(g.my[a.nash])} to you and ${money(g.op[a.nash])} to them.</p>`);
+    if (a.nash >= 0) out.push(`<h3>The balanced deal, if signed in round 1</h3>${pie(g.my[a.nash], g.op[a.nash], g.joint)}<details class="more"><summary>What is in it?</summary><p>${esc(G.cap(G.package_(g, a.nash)))}. It makes the two gains, multiplied together, as large as they can be. This is Nash’s rule.</p></details>`);
     return out.join('');
   }
+  /* What each term was worth over its whole range, back to back. */
   function cards() {
-    const { g, a } = M, e = a.end, d = e.status === 'deal' ? e.deal : null, mx = v => Math.max(...v);
-    return `<table><thead><tr><th>Term</th><th class="n">Worth to you</th><th class="n">Worth to them</th><th>Their best option</th><th>${d === null ? 'Balanced deal' : 'You signed'}</th></tr></thead><tbody>${g.sc.issues.map((is, i) => { const v = g.opVal[i], b = v.indexOf(mx(v)), k = g.opt[i][d === null ? a.nash : d]; return `<tr><th>${esc(is.name)}</th><td class="n">${money(mx(g.myVal[i]))}</td><td class="n">${money(mx(v))}</td><td>${esc(is.labels[b])}${g.flipped[i] ? ', same as yours' : ''}</td><td>${esc(is.labels[k])}</td></tr>`; }).join('')}<tr><th>Fallback</th><td class="n">${money(g.myBat)}</td><td class="n">${money(g.opBat)}</td><td></td><td></td></tr></tbody></table>`;
+    const { g, a } = M, e = a.end, d = e.status === 'deal' ? e.deal : null, mx = v => Math.max(...v), top = Math.max(...g.myVal.map(mx), ...g.opVal.map(mx));
+    return `<ul class="deck">${g.sc.issues.map((is, i) => { const m = mx(g.myVal[i]), o = mx(g.opVal[i]); return `<li><div class="l"><em>${money(m)}</em><i style="width:${(m / top * 100).toFixed(1)}%"></i></div><div class="c"><b>${esc(is.name)}</b>${g.flipped[i] ? '<span>you both want ' + esc(is.labels[0].toLowerCase()) + '</span>' : d === null ? '' : `<span>${esc(is.labels[g.opt[i][d]])}</span>`}</div><div class="rr"><i style="width:${(o / top * 100).toFixed(1)}%"></i><em>${money(o)}</em></div></li>`; }).join('')}</ul>`;
   }
   function talkText() {
-    const out = [], lies = Object.values(M.asked).filter(x => x.mode === 'lie');
-    if (lies.length) out.push(`They lied to you: ${lies.map(x => '“' + x.text + '”').join(' ')}`);
-    if (M.a.bluffs.length) out.push(`The “final offer” in round ${G.list(M.a.bluffs.map(String))} was a bluff.`);
-    return out.length ? `<p style="margin-top:1rem;max-width:70ch">${esc(out.join(' '))}</p>` : '';
+    const out = Object.values(M.asked).filter(x => x.mode === 'lie').map(x => [x.text, 'A lie']).concat(M.a.bluffs.map(r => ['Final offer.', 'A bluff, round ' + r]));
+    return out.length ? `<ul class="lies">${out.map(x => `<li>${portrait('sly')}<p class="quote">${esc(x[0])}</p><b>${x[1]}</b></li>`).join('')}</ul>` : '';
   }
 
   /* The map of all deals, drawn on canvas because there can be 7,500 dots. */
   function map() {
-    const { g, a } = M, c = $('#map'), W = 720, H = 520, dpr = Math.min(2, window.devicePixelRatio || 1), x = c.getContext('2d'), pad = { l: 26, r: 18, t: 18, b: 30 };
-    c.width = W * dpr; c.height = H * dpr; x.scale(dpr, dpr);
+    const { g, a, plies } = M, c = $('#map'), W = 720, H = 520, dpr = Math.min(2, window.devicePixelRatio || 1), x = c.getContext('2d'), pad = { l: 26, r: 18, t: 18, b: 30 };
+    c.width = W * dpr; c.height = H * dpr;
     const J = g.joint, pts = a.end.mine.concat(a.end.theirs), lo = v => Math.max(Math.min(-.35 * J, ...v), -1.6 * J), hi = v => Math.min(Math.max(1.15 * J, ...v), 2.4 * J);
     const X0 = lo(pts.map(d => g.op[d])), X1 = hi(pts.map(d => g.op[d])) * 1.04, Y0 = lo(pts.map(d => g.my[d])), Y1 = hi(pts.map(d => g.my[d])) * 1.04;
     const cl = (v, p, q) => Math.max(p, Math.min(q, v)), px = v => pad.l + (cl(v, X0, X1) - X0) / (X1 - X0) * (W - pad.l - pad.r), py = v => H - pad.b - (cl(v, Y0, Y1) - Y0) / (Y1 - Y0) * (H - pad.t - pad.b);
     const inn = d => g.op[d] >= X0 && g.op[d] <= X1 && g.my[d] >= Y0 && g.my[d] <= Y1;
-    x.fillStyle = '#FFF3C9'; x.fillRect(px(0), pad.t, W - pad.r - px(0), py(0) - pad.t);
-    x.fillStyle = 'rgba(76,88,100,' + (g.N > 1000 ? .22 : .5) + ')'; const rad = g.N > 1000 ? 1.3 : 3;
-    for (let d = 0; d < g.N; d++) if (inn(d)) { x.beginPath(); x.arc(px(g.op[d]), py(g.my[d]), rad, 0, 7); x.fill(); }
-    x.strokeStyle = '#0F1720'; x.lineWidth = 1; x.beginPath(); x.moveTo(px(0), pad.t); x.lineTo(px(0), H - pad.b); x.moveTo(pad.l, py(0)); x.lineTo(W - pad.r, py(0)); x.stroke();
-    x.lineWidth = 2.5; x.beginPath(); let on = false; a.frontier.forEach(d => { if (!inn(d)) { on = false; return; } on ? x.lineTo(px(g.op[d]), py(g.my[d])) : x.moveTo(px(g.op[d]), py(g.my[d])); on = true; }); x.stroke();
     const halo = (t, X, Y, al) => { x.textAlign = al || 'left'; x.lineWidth = 4; x.strokeStyle = '#F7F9FA'; x.strokeText(t, X, Y); x.fillStyle = '#0F1720'; x.fillText(t, X, Y); };
     const path = (ds, col, round) => { x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); ds.forEach((d, i) => i ? x.lineTo(px(g.op[d]), py(g.my[d])) : x.moveTo(px(g.op[d]), py(g.my[d]))); x.stroke(); ds.forEach(d => { const X = px(g.op[d]), Y = py(g.my[d]); x.beginPath(); round ? x.arc(X, Y, 5.5, 0, 7) : x.rect(X - 5, Y - 5, 10, 10); x.fillStyle = col; x.fill(); x.lineWidth = 2; x.strokeStyle = '#F7F9FA'; x.stroke(); }); };
-    path(a.end.mine, '#1540BF'); path(a.end.theirs, '#C4202B', true);
-    if (a.end.status === 'deal') { const X = px(g.op[a.end.deal]), Y = py(g.my[a.end.deal]); x.save(); x.translate(X, Y); x.rotate(Math.PI / 4); x.fillStyle = '#F2B705'; x.strokeStyle = '#0F1720'; x.lineWidth = 2.5; x.fillRect(-7, -7, 14, 14); x.strokeRect(-7, -7, 14, 14); x.restore(); }
+    /* The parts that never change are drawn once and kept. */
+    const base = document.createElement('canvas'); base.width = c.width; base.height = c.height;
+    { const y = base.getContext('2d'); y.scale(dpr, dpr);
+      y.fillStyle = '#FFF3C9'; y.fillRect(px(0), pad.t, W - pad.r - px(0), py(0) - pad.t);
+      y.fillStyle = 'rgba(76,88,100,' + (g.N > 1000 ? .22 : .5) + ')'; const rad = g.N > 1000 ? 1.3 : 3;
+      for (let d = 0; d < g.N; d++) if (inn(d)) { y.beginPath(); y.arc(px(g.op[d]), py(g.my[d]), rad, 0, 7); y.fill(); }
+      y.strokeStyle = '#0F1720'; y.lineWidth = 1; y.beginPath(); y.moveTo(px(0), pad.t); y.lineTo(px(0), H - pad.b); y.moveTo(pad.l, py(0)); y.lineTo(W - pad.r, py(0)); y.stroke();
+      y.lineWidth = 2.5; y.beginPath(); let pen = false; a.frontier.forEach(d => { if (!inn(d)) { pen = false; return; } pen ? y.lineTo(px(g.op[d]), py(g.my[d])) : y.moveTo(px(g.op[d]), py(g.my[d])); pen = true; }); y.stroke(); }
+    const seq = []; plies.forEach(p => { if (p.mv.t === 'offer') seq.push('m'); if (p.n.theirs.length > p.s.theirs.length) seq.push('t'); }); if (a.end.status === 'deal') seq.push('d');
     /* The canvas shrinks to fit a phone, so its labels grow to stay at least 11px on screen. */
     const k = Math.max(1, 11 / 14 * W / (c.clientWidth || W));
-    x.font = 14 * k + 'px Archivo, Arial, sans-serif'; halo('Your walk-away', pad.l, py(0) + 3 + 14 * k); halo('Their gain', W - pad.r, H - 9, 'right'); halo('Your gain', pad.l, pad.t - 6 + 14 * k);
-    x.save(); x.translate(px(0) - 7, H - pad.b - 4); x.rotate(-Math.PI / 2); halo('Their walk-away', 0, 0); x.restore();
+    const draw = n => {
+      const now = seq.slice(0, n), m = now.filter(v => v === 'm').length, t = now.filter(v => v === 't').length;
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.drawImage(base, 0, 0); x.scale(dpr, dpr);
+      if (a.nash >= 0) { x.beginPath(); x.arc(px(g.op[a.nash]), py(g.my[a.nash]), 9, 0, 7); x.fillStyle = '#F7F9FA'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#0F1720'; x.stroke(); }
+      path(a.end.mine.slice(0, m), '#1540BF'); path(a.end.theirs.slice(0, t), '#C4202B', true);
+      if (now.includes('d')) { x.save(); x.translate(px(g.op[a.end.deal]), py(g.my[a.end.deal])); x.rotate(Math.PI / 4); x.fillStyle = '#F2B705'; x.strokeStyle = '#0F1720'; x.lineWidth = 2.5; x.fillRect(-7, -7, 14, 14); x.strokeRect(-7, -7, 14, 14); x.restore(); }
+      x.font = '600 ' + 14 * k + 'px Archivo, Arial, sans-serif'; halo('You win more', pad.l, pad.t - 6 + 14 * k); halo('They win more', W - pad.r, H - 9, 'right'); halo('Your walk-away', pad.l, py(0) + 3 + 14 * k);
+      x.save(); x.translate(px(0) - 7, H - pad.b - 4); x.rotate(-Math.PI / 2); halo('Their walk-away', 0, 0); x.restore();
+    };
+    draw(seq.length);
+    on('#play', () => { clearInterval(playing); let n = 0; draw(0); playing = setInterval(() => { draw(++n); if (n >= seq.length) clearInterval(playing); }, 420); });
     const tip = $('.tip'), box = $('.map');
     const move = ev => {
       const r = c.getBoundingClientRect(), mx = (ev.clientX - r.left) / r.width * W, my = (ev.clientY - r.top) / r.height * H; let b = -1, bv = 500;
       const test = (d, bonus) => { const q = (px(g.op[d]) - mx) ** 2 + (py(g.my[d]) - my) ** 2 - bonus; if (q < bv) { bv = q; b = d; } };
-      for (let d = 0; d < g.N; d++) if (inn(d)) test(d, 0); pts.forEach(d => test(d, 100));
+      for (let d = 0; d < g.N; d++) if (inn(d)) test(d, 0); pts.forEach(d => test(d, 100)); if (a.nash >= 0) test(a.nash, 120);
       if (b < 0) { tip.style.display = 'none'; return; }
-      tip.textContent = `${G.cap(G.package_(g, b))}. You: ${money(g.my[b])}. Them: ${money(g.op[b])}.`; tip.style.display = 'block';
+      tip.innerHTML = `<b>You ${money(g.my[b])}</b><b>Them ${money(g.op[b])}</b>${g.sc.issues.map((is, i) => `<span>${esc(is.name)}</span><span>${esc(is.labels[g.opt[i][b]])}</span>`).join('')}`; tip.style.display = 'grid';
       const X = ev.clientX - r.left, Y = ev.clientY - r.top; tip.style.left = cl(X + 14, 0, Math.max(0, box.clientWidth - tip.offsetWidth)) + 'px'; tip.style.top = (Y > r.height / 2 ? Y - tip.offsetHeight - 12 : Y + 16) + 'px';
     };
     c.addEventListener('pointermove', move); c.addEventListener('pointerdown', move); c.addEventListener('pointerleave', () => { tip.style.display = 'none'; });

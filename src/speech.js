@@ -93,30 +93,30 @@
     return { strong: 'I have a very good alternative, so I can walk.', fair: 'I have another option. It is all right, nothing special.', weak: 'Honestly, my other option is not great.' }[a.level];
   };
 
-  const swap = (g, from, to) => { const a = []; for (let i = 0; i < g.nI; i++) { const x = g.opt[i][from], y = g.opt[i][to]; if (x !== y) a.push(cardTerm(g, i, y) + ' instead of ' + g.sc.issues[i].labels[x].toLowerCase().replace(/ l$/, ' L')); } return a; };
   const package_ = (g, d) => list(g.sc.issues.map((x, i) => cardTerm(g, i, g.opt[i][d])));
+  /* The terms that differ between two packages, for drawing. `up` means the change helps the player. */
+  G.changes = (g, from, to) => g.sc.issues.map((is, i) => { const x = from < 0 ? -1 : g.opt[i][from], y = g.opt[i][to]; return x === y ? null : { name: is.name, from: x < 0 ? '' : is.labels[x], to: is.labels[y], up: x < 0 || g.myVal[i][y] > g.myVal[i][x] }; }).filter(Boolean);
 
-  /* One scorecard entry in plain words. */
+  /* One scorecard entry: what happened, the better move in a few words, and the terms it would have changed. */
   G.explain = function (g, ply, t, money) {
-    const m = ply.mv, n = ply.n, L = t.line, what = [];
+    const m = ply.mv, n = ply.n, L = t.line, what = [], from = m.t === 'offer' ? m.d : m.t === 'accept' ? n.deal : -1;
     const worth = d => g.my[d] >= 0 ? money(g.my[d]) + ' over your walk-away' : money(-g.my[d]) + ' under your walk-away';
-    if (m.t === 'pass') what.push('You asked them to open.');
+    if (m.t === 'pass') what.push('You let them open.');
     if (m.t === 'walk') what.push('You walked away.');
-    if (m.t === 'accept') what.push('You accepted their offer, ' + worth(n.deal) + '.');
-    if (m.t === 'offer') what.push((ply.s.mine.length ? 'You offered a package ' : 'You opened with a package ') + worth(m.d) + (n.status === 'deal' ? ', and they signed.' : n.status === 'left' ? ', and they left the table.' : '.'));
+    if (m.t === 'accept') what.push('You took their offer, ' + worth(n.deal) + '.');
+    if (m.t === 'offer') what.push('You asked for ' + worth(m.d) + (n.status === 'deal' ? '. They signed.' : n.status === 'left' ? '. They left.' : '.'));
     if (m.say) what.push(m.say.t === 'final' ? 'You called it final.' : m.say.t === 'priority' ? 'You said ' + g.sc.issues[m.say.i].name.toLowerCase() + ' mattered most.' : m.say.over ? 'You overstated your alternative.' : 'You told them your real walk-away.');
-    let better = '';
+    let better = '', diff = [];
     if (t.small) {
-      const from = m.t === 'offer' ? m.d : m.t === 'accept' ? n.deal : -1;
-      if (L.kind === 'sign') { const c = from >= 0 ? swap(g, from, L.d) : []; better = 'They would have signed this on the spot: ' + (c.length && c.length < 4 ? list(c) : package_(g, L.d)) + '.'; }
-      else if (L.kind === 'wait') better = (from >= 0 && n.status === 'deal' ? 'Holding out paid more. By round ' + L.q + ' they would have signed ' : 'The best line from here ran to round ' + L.q + ', where they sign ') + package_(g, L.d) + '.';
-      else if (L.kind === 'waitTake') better = 'The best line from here ran to round ' + L.q + ', where they offer ' + package_(g, L.d) + '.';
-      else if (L.kind === 'accept') better = 'The offer already on the table was the best you could still get. Taking it was the move.';
-      else if (L.kind === 'walk') better = 'Your fallback was worth more than anything left here.';
-      const add = { time: L.kind.startsWith('wait') ? '' : 'This round changed little, so what you lost is mostly the 4% it cost.', talk: 'What you said did more harm than the offer itself.', pushed: 'They had run out of patience with offers that did not move.', gave: 'The step was bigger than it had to be.', stalled: 'They needed to see some movement.', walked: 'There was still a gain to be had.' }[t.why];
-      if (add) better += ' ' + add;
-    } else better = t.why === 'settled' || n.status === 'deal' ? 'Nothing better was left to find.' : 'No real cost.';
-    return { what: what.join(' '), better };
+      if (L.kind === 'sign') better = 'They would have signed this, right then';
+      else if (L.kind === 'wait') better = 'By round ' + L.q + ' they would have signed this';
+      else if (L.kind === 'waitTake') better = 'By round ' + L.q + ' they would have offered this';
+      else if (L.kind === 'accept') better = 'Best move: take the offer on the table';
+      else if (L.kind === 'walk') better = 'Best move: walk away';
+      else better = 'Nothing better was left';
+      if (L.d !== undefined && L.kind !== 'accept') diff = G.changes(g, from, L.d);
+    } else better = t.why === 'settled' || n.status === 'deal' ? 'Nothing better was left' : 'No real cost';
+    return { what: what.join(' '), better, diff };
   };
   Object.assign(G, { term, cardTerm, list, cap, package_ });
 })(globalThis.NG = globalThis.NG || {});

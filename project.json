@@ -8,9 +8,9 @@
   "use": [
     "New to negotiation? Start with lesson 1. Each lesson has an idea, something to play with, and a match with a goal.",
     "Pick a deal and an opponent. Or hide the opponent and work out who it is.",
-    "Drag the blue handles to build an offer. Each option shows what it is worth to you in rupees. Their numbers are hidden, and yours are hidden from them.",
+    "Drag the blue handles to build an offer. A bar shows what each term is worth to you, and one line of money shows both offers against your walk-away. Their numbers are hidden, and yours are hidden from them.",
     "You have eight rounds, and each one costs both sides 4% of what they would gain. You can attach a statement, true or not, and ask one question a round. The answer may be a lie.",
-    "Read the scorecard, then replay from any round to try a different move against the same opponent."
+    "Read the scorecard. Each round is a column, with what that move lost hatched on top. Then replay from any round to try a different move against the same opponent."
   ],
   "built": [
     "Each opponent follows its own rule. One concedes early, one waits for the deadline, one copies your last concession, one rejects lopsided deals, one bluffs, one works out your limits from your offers, and one plays the equilibrium.",
@@ -24,6 +24,10 @@
     {
       "name": "Plain JavaScript",
       "why": "runs the whole app, with no dependencies"
+    },
+    {
+      "name": "SVG",
+      "why": "draws the opponents, whose faces react to your moves, and the pictures for each deal and lesson"
     },
     {
       "name": "Canvas 2D",

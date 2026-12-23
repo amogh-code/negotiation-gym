@@ -13,9 +13,9 @@ It is one HTML page. There is no server, no account and no language model. Every
 New to negotiation? Start with lesson 1. Each lesson has an idea, something to play with, and a match with a goal.
 
 1. Pick a deal (motorbike, flat, freelance project, job offer or seed round) and an opponent. Or hide the opponent and work out who it is.
-2. Drag the blue handles to build an offer. Each option shows what it is worth to you in rupees. Their numbers are hidden, and yours are hidden from them.
+2. Drag the blue handles to build an offer. A bar shows what each term is worth to you, and one line of money shows both offers against your walk-away. Their numbers are hidden, and yours are hidden from them.
 3. You have eight rounds. Each one costs both sides 4% of what they would gain. You can attach a statement (true or not) and ask one question a round (the answer may be a lie).
-4. Read the scorecard. Replay from any round to try a different move against the same opponent.
+4. Read the scorecard: a column for every round, with what that move lost hatched on top. Replay from any round to try a different move against the same opponent.
 
 ## The lessons
 
@@ -58,6 +58,7 @@ The map plots every possible deal, the efficient frontier, and the Nash bargaini
 
 | File | Job |
 |---|---|
+| `src/art.js` | The drawings: opponents and their moods, deals, lessons |
 | `src/scenarios.js` | The five deals and the seven opponents’ parameters |
 | `src/engine.js` | Dealing, beliefs, decision rules, one round of play |
 | `src/analysis.js` | Pricing of moves, frontier, missed trades |
